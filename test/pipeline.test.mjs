@@ -283,6 +283,19 @@ test('cli: builds the page from the command line, and the session hook writes to
   assert.equal(spawnSync(process.execPath, [cli, 'ledger-hook'], { env, input: 'not json' }).status, 0, 'bad input never fails the hook');
 });
 
+test('cli: with no Claude Code data it explains and writes nothing', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ccw-empty-'));
+  const cli = fileURLToPath(new URL('../src/cli.mjs', import.meta.url));
+  const work = path.join(root, 'work');
+  const out = path.join(root, 'page.html');
+  for (const cmd of ['all', 'stats']) {
+    const run = spawnSync(process.execPath, [cli, cmd, '--claude-dir', path.join(root, 'no-such-folder'), '--dir', work, '--out', out, '--no-open'], { env: { ...process.env, CC_WRAPPED_HOME: path.join(root, 'home') }, encoding: 'utf8' });
+    assert.equal(run.status, 1, cmd);
+    assert.match(run.stderr, /no Claude Code prompts found/, cmd);
+  }
+  assert.ok(!fs.existsSync(work) && !fs.existsSync(out), 'an empty result never replaces saved data');
+});
+
 test('hook and test script use no shell syntax, so they run the same in PowerShell, cmd and bash', () => {
   const hooks = JSON.parse(fs.readFileSync(new URL('../hooks/hooks.json', import.meta.url), 'utf8'));
   for (const group of Object.values(hooks.hooks).flat()) for (const h of group.hooks) {

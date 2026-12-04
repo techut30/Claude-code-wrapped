@@ -172,6 +172,10 @@ async function build(args) {
   const raw = await collect(window, { claudeDir: args.claudeDir, log: say });
   const refine = args.refine ? readJsonSafe(path.resolve(args.refine)) : null;
   const w = derive(raw, { refine, redact: Boolean(args.redact) });
+  // Stop before anything is written: an empty result must never replace a Wrapped that is already saved.
+  if (!w.facts.totals.prompts) {
+    throw new Error(`no Claude Code prompts found in ${claudeDir({ claudeDir: args.claudeDir })} for this period, so there is nothing to wrap yet. Nothing was written. If your Claude Code data is somewhere else, pass --claude-dir <folder> or set CLAUDE_CONFIG_DIR.`);
+  }
   w.timing = { seconds: +((Date.now() - t0) / 1000).toFixed(1) };
   return { w, raw, window };
 }
