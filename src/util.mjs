@@ -112,6 +112,32 @@ export function projectName(p) {
   return base || p;
 }
 
+// Masks credentials people paste into prompts (API keys, tokens, private keys, passwords),
+// so they never reach the page, the prompt sample Claude reads, or any JSON on disk.
+const SECRET_PATTERNS = [
+  /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)/g,
+  /\bsk-(?:ant-|proj-|live-)?[A-Za-z0-9_-]{16,}/g,
+  /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b/g,
+  /\bgithub_pat_[A-Za-z0-9_]{20,}/g,
+  /\bxox[abprs]-[A-Za-z0-9-]{10,}/g,
+  /\bAKIA[0-9A-Z]{16}\b/g,
+  /\bAIza[0-9A-Za-z_-]{30,}/g,
+  /\b(?:rk|pk|sk|whsec)_(?:live|test)?_?[A-Za-z0-9]{16,}/g,
+  /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,}/g,
+  /\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis|amqp):\/\/[^\s:@/]+:[^\s@/]+@\S+/gi,
+  /\b(?=[A-Za-z0-9_-]{32,}\b)(?=[A-Za-z0-9_-]*\d)(?=[A-Za-z0-9_-]*[A-Za-z])[A-Za-z0-9_-]{32,}\b/g,
+];
+const SECRET_ASSIGN = /\b(api[_-]?key|access[_-]?token|auth[_-]?token|secret|client[_-]?secret|password|passwd|pwd|token)(\s*[:=]\s*)(["']?)[^\s"']{6,}\3/gi;
+
+const SECRET_PROSE = /\b(password|passcode|passwd|passphrase|pwd)(\s+(?:is|was|=|:)\s+|\s*[:=]\s*)(["']?)[^\s"']{4,}\3/gi;
+
+export function scrubSecrets(s) {
+  if (!s) return s;
+  let out = String(s).replace(SECRET_ASSIGN, (_, k, sep) => `${k}${sep}[secret]`).replace(SECRET_PROSE, (_, k, sep) => `${k}${sep}[secret]`);
+  for (const re of SECRET_PATTERNS) out = out.replace(re, '[secret]');
+  return out;
+}
+
 export function fmtInt(n) {
   return Math.round(n).toLocaleString('en-US');
 }

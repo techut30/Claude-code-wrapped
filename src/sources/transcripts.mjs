@@ -3,7 +3,7 @@
 // The record format is undocumented: only a few record types are read, everything else is skipped.
 import fs from 'node:fs';
 import path from 'node:path';
-import { readLines, parseJson } from '../util.mjs';
+import { readLines, parseJson, scrubSecrets } from '../util.mjs';
 
 const MAX_PARSE = 4_000_000; // skip pathological lines rather than stall
 
@@ -76,7 +76,7 @@ export async function summarizeFile(file, s, window = null, { isSubagent = false
       }
     } else if (!isSubagent && line.includes('"type":"ai-title"')) {
       const d = parseJson(line);
-      if (d?.aiTitle) s.title = String(d.aiTitle).slice(0, 120);
+      if (d?.aiTitle) s.title = scrubSecrets(String(d.aiTitle)).slice(0, 120);
     } else if (!isSubagent && line.includes('"type":"cost-state"')) {
       const d = parseJson(line);
       if (!d) continue;

@@ -1,7 +1,7 @@
 // ~/.claude/history.jsonl: one line per prompt the person typed. Not removed by cleanupPeriodDays,
 // so this is the year-long backbone.
 import path from 'node:path';
-import { readLines, parseJson } from '../util.mjs';
+import { readLines, parseJson, scrubSecrets } from '../util.mjs';
 
 export async function loadHistory(claudeDir, window) {
   const file = path.join(claudeDir, 'history.jsonl');
@@ -15,7 +15,7 @@ export async function loadHistory(claudeDir, window) {
     if (earliest === null || ts < earliest) earliest = ts;
     if (ts < window.from || ts > window.to) continue;
     // Claude Code shows pasted blocks as placeholders like "[Pasted text #1 +20 lines]"; they are not the person's words.
-    const text = typeof r.display === 'string' ? r.display.replace(/\[(?:Pasted text|Image)\s*#\d+[^\]]*\]/gi, ' ').replace(/\s+/g, ' ').trim() : '';
+    const text = typeof r.display === 'string' ? scrubSecrets(r.display.replace(/\[(?:Pasted text|Image)\s*#\d+[^\]]*\]/gi, ' ')).replace(/\s+/g, ' ').trim() : '';
     const pasted = r.pastedContents && typeof r.pastedContents === 'object' ? Object.values(r.pastedContents) : [];
     prompts.push({
       ts,
