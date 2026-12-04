@@ -260,6 +260,29 @@ test('windows: the same year in Windows folders gives the same Wrapped', async (
   assert.ok(!html.includes('dana'), 'the page carries folder names, never the full path');
 });
 
+test('cli: builds the page from the command line, and the session hook writes to the ledger', async () => {
+  const f = makeClaudeHome(WIN);
+  const cli = fileURLToPath(new URL('../src/cli.mjs', import.meta.url));
+  const env = { ...process.env, CC_WRAPPED_HOME: f.home };
+  // Folders with a space in the name, as in "C:\Users\Dana Lee".
+  const out = path.join(f.root, 'out dir', 'page.html');
+  const work = path.join(f.root, 'work dir');
+  const run = spawnSync(process.execPath, [cli, 'all', '--year', '2026', '--claude-dir', f.cdir, '--dir', work, '--out', out, '--no-open'], { env, encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  const html = fs.readFileSync(out, 'utf8');
+  assert.ok(html.includes('id="art"') && html.length > 50000, 'a full page was written');
+  assert.ok(fs.existsSync(path.join(work, 'wrapped.json')));
+
+  const transcript = path.join(f.cdir, 'projects', '-tmp-demo', 's1.jsonl');
+  const input = JSON.stringify({ session_id: 's1', transcript_path: transcript, cwd: WIN.demo, hook_event_name: 'SessionEnd', reason: 'other' });
+  const hook = spawnSync(process.execPath, [cli, 'ledger-hook'], { env, encoding: 'utf8', input });
+  assert.equal(hook.status, 0, hook.stderr);
+  const saved = await loadLedger(f.home, window);
+  assert.equal(saved.length, 1);
+  assert.equal(saved[0].sessionId, 's1');
+  assert.equal(spawnSync(process.execPath, [cli, 'ledger-hook'], { env, input: 'not json' }).status, 0, 'bad input never fails the hook');
+});
+
 test('hook and test script use no shell syntax, so they run the same in PowerShell, cmd and bash', () => {
   const hooks = JSON.parse(fs.readFileSync(new URL('../hooks/hooks.json', import.meta.url), 'utf8'));
   for (const group of Object.values(hooks.hooks).flat()) for (const h of group.hooks) {
