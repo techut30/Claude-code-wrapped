@@ -1,5 +1,7 @@
 # Claude Code Wrapped
 
+[![tests](https://github.com/techut30/Claude-code-wrapped/actions/workflows/test.yml/badge.svg)](https://github.com/techut30/Claude-code-wrapped/actions/workflows/test.yml)
+
 A Spotify-Wrapped-style year in review built from your own local Claude Code data. It is a tap-through story with music. It covers your personality type, the chapters of your year, what you are heading toward next year, and how to get more out of Claude Code. Save any screen as an image, or the whole story as a video.
 
 Everything is read from files on your computer. Nothing is uploaded.
@@ -58,7 +60,9 @@ The screen PNGs and the video show everything on the screens, including quotes f
 
 ## Get your Wrapped
 
-You need Claude Code and Node 18.17 or newer. There are no other dependencies.
+You need Claude Code and Node 18.17 or newer. There are no other dependencies. It runs on Windows, macOS and Linux, and the tests run on all three for every change.
+
+On Windows, use PowerShell, Command Prompt or Git Bash. Check Node with `node --version`; if that fails, install Node from nodejs.org and open a new terminal.
 
 ### As a Claude Code plugin (recommended)
 
@@ -92,7 +96,8 @@ Options: `/wrapped --year 2026`, `/wrapped --since 180d`, `/wrapped --redact`.
 ### Without Claude
 
 ```bash
-git clone https://github.com/techut30/Claude-code-wrapped && cd Claude-code-wrapped
+git clone https://github.com/techut30/Claude-code-wrapped
+cd Claude-code-wrapped
 node src/cli.mjs                # last 365 days
 node src/cli.mjs --year 2026    # a calendar year
 node src/cli.mjs --redact       # hide project names and session titles
@@ -202,7 +207,7 @@ test/                  node:test suites
 ## Development
 
 ```bash
-npm test                          # 27 tests: parsers, privacy, injection, coaching, narrative checks, personality
+npm test                          # 33 tests: parsers, privacy, injection, coaching, narrative checks, Windows paths, the CLI, personality
 node src/cli.mjs stats --explain
 claude plugin validate .
 ```
