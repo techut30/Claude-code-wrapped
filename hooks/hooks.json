@@ -1,0 +1,16 @@
+{
+  "description": "Saves a small summary of each finished session to ~/.claude-wrapped/ledger.jsonl, so next year's Wrapped still has detail after Claude Code cleans up old transcripts.",
+  "hooks": {
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 && node \"${CLAUDE_PLUGIN_ROOT}/src/cli.mjs\" ledger-hook || true",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
