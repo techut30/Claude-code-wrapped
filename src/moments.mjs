@@ -1,10 +1,10 @@
 // The personal bits: your first prompt, your 3am prompt, your words, your chapters, your comebacks.
 import os from 'node:os';
 import { STOPWORDS, TOPICS } from './lexicon.mjs';
-import { topN, inc, truncate, projectName, DAY_MS, MONTHS } from './util.mjs';
+import { topN, inc, truncate, projectName, samePath, DAY_MS, MONTHS } from './util.mjs';
 
 // URLs and file paths are not words: drop them before counting.
-const stripRefs = (s) => s.replace(/https?:\/\/\S+/gi, ' ').replace(/(?:~|\.{0,2})?\/?(?:[\w.@-]+\/)+[\w.@-]*/g, ' ').replace(/\b[\w.-]+\.(?:com|io|co|ai|dev|app|org|net|json|md|ts|tsx|js|py|html|css)\b/gi, ' ');
+export const stripRefs = (s) => s.replace(/https?:\/\/\S+/gi, ' ').replace(/(?:\b[a-z]:)?(?:[\w.@~-]*\\)+[\w.@-]*/gi, ' ').replace(/(?:~|\.{0,2})?\/?(?:[\w.@-]+\/)+[\w.@-]*/g, ' ').replace(/\b[\w.-]+\.(?:com|io|co|ai|dev|app|org|net|json|md|ts|tsx|js|py|html|css)\b/gi, ' ');
 const normalize = (s) => stripRefs(s).toLowerCase().replace(/[^\p{L}\p{N}\s']/gu, ' ').replace(/\s+/g, ' ').trim();
 const tokens = (s) => normalize(s).split(' ').filter(Boolean);
 const isWordy = (w) => w.length >= 3 && !STOPWORDS.has(w) && !/^\d+$/.test(w) && !/^[0-9a-f]{8,}$/.test(w);
@@ -109,7 +109,14 @@ export function computeMoments(prompts, facts, { redact = false } = {}) {
   // from "app" into "app/dashboard" is not "dropping" app.
   // Generic container folders (home, Desktop, a drive root) do not make their children one project.
   const slash = (p) => String(p || '').replace(/\\/g, '/');
-  const isContainer = (p) => slash(p) === slash(os.homedir()) || slash(p).split('/').filter(Boolean).length <= 2 || /\/(desktop|downloads|documents|projects|dev|code|src|repos|workspace|github)$/i.test(slash(p));
+  const isContainer = (p) => {
+    const parts = slash(p).split('/').filter(Boolean);
+    if (samePath(p, os.homedir())) return true;
+    // On Windows the drive is not a folder: "D:\\app" is a project, but "D:\\" and "C:\\Users\\name" are not.
+    if (/^[a-z]:$/i.test(parts[0] || '')) { if (parts.length <= 1 || (/^users$/i.test(parts[1]) && parts.length <= 3)) return true; }
+    else if (parts.length <= 2) return true;
+    return /\/(desktop|downloads|documents|projects|dev|code|src|repos|workspace|github)$/i.test(slash(p));
+  };
   const related = (a, b) => {
     const [x, y] = [slash(a), slash(b)];
     return x === y || (x.startsWith(y + '/') && !isContainer(b)) || (y.startsWith(x + '/') && !isContainer(a));

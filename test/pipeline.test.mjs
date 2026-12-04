@@ -224,6 +224,42 @@ test('time: short gaps count in full, a long gap ends the sitting, parallel sess
   assert.ok(w.facts.time.minutes > 0 && w.facts.time.days >= 0, 'the facts carry the estimate');
 });
 
+// ---------- Windows ----------
+// These run on every system. On the Windows test machine they also prove the real thing end to end.
+const WIN = { demo: 'C:\\Users\\dana\\code\\demo', other: 'C:\\Users\\dana\\code\\other' };
+
+test('windows: backslash paths and drive letters give the right project names', async () => {
+  const { projectName, samePath } = await import('../src/util.mjs');
+  const home = 'C:\\Users\\dana';
+  assert.equal(projectName('C:\\Users\\dana\\code\\my shop', home), 'my shop');
+  assert.equal(projectName('C:\\Users\\dana\\code\\my shop\\', home), 'my shop');
+  assert.equal(projectName('c:\\users\\Dana\\', home), 'Home folder');
+  assert.equal(projectName('C:/Users/dana', home), 'Home folder');
+  assert.equal(projectName('D:\\', home), 'D:');
+  assert.equal(projectName('/Users/me/app/', '/Users/me'), 'app');
+  assert.equal(projectName('/Users/me', '/Users/me'), 'Home folder');
+  assert.ok(!samePath('/Users/Me', '/Users/me'), 'paths without a drive letter stay case-sensitive');
+});
+
+test('windows: paths typed into prompts are not counted as words', async () => {
+  const { stripRefs } = await import('../src/moments.mjs');
+  const out = stripRefs('open C:\\Users\\dana\\code\\shop\\cart.tsx and .\\src\\api\\orders.ts then fix checkout');
+  for (const piece of ['dana', 'Users', 'cart', 'orders', 'api']) assert.ok(!out.includes(piece), piece);
+  assert.match(out, /^open\s+and\s+then fix checkout$/);
+  assert.match(stripRefs('look at src/app/page.tsx please'), /^look at\s+please$/, 'Unix paths still go too');
+});
+
+test('windows: the same year in Windows folders gives the same Wrapped', async () => {
+  const fw = makeClaudeHome(WIN);
+  const ww = derive(await collect(window, { claudeDir: fw.cdir, wrappedHome: fw.home }));
+  assert.deepEqual(ww.facts.projects.map((p) => p.name).sort(), w.facts.projects.map((p) => p.name).sort());
+  assert.deepEqual(ww.facts.totals, w.facts.totals);
+  assert.equal(ww.personality.primary.id, w.personality.primary.id);
+  assert.equal(ww.moments.first.project, 'demo');
+  const html = renderHtml(ww, fallbackNarrative(ww));
+  assert.ok(!html.includes('dana'), 'the page carries folder names, never the full path');
+});
+
 test('hook and test script use no shell syntax, so they run the same in PowerShell, cmd and bash', () => {
   const hooks = JSON.parse(fs.readFileSync(new URL('../hooks/hooks.json', import.meta.url), 'utf8'));
   for (const group of Object.values(hooks.hooks).flat()) for (const h of group.hooks) {

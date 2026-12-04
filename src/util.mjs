@@ -105,10 +105,21 @@ export function truncate(s, n) {
   return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s;
 }
 
-export function projectName(p) {
+// Paths are handled as text, so "/Users/me/app" and "C:\\Users\\me\\app" both work on any system.
+const trimSlashes = (p) => String(p ?? '').replace(/[\\/]+$/, '');
+const forward = (p) => trimSlashes(p).replace(/\\/g, '/');
+const isDrivePath = (p) => /^[a-z]:/i.test(String(p ?? ''));
+
+// Windows paths compare without regard to case or slash direction ("c:\\Users\\Me" is "C:/users/me").
+export function samePath(a, b) {
+  if (!a || !b) return false;
+  return isDrivePath(a) || isDrivePath(b) ? forward(a).toLowerCase() === forward(b).toLowerCase() : forward(a) === forward(b);
+}
+
+export function projectName(p, home = os.homedir()) {
   if (!p) return 'unknown';
-  if (p.replace(/[\\/]+$/, '') === os.homedir()) return 'Home folder';
-  const base = path.basename(p.replace(/[\\/]+$/, ''));
+  if (samePath(p, home)) return 'Home folder';
+  const base = trimSlashes(p).split(/[\\/]/).pop();
   return base || p;
 }
 

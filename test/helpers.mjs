@@ -6,7 +6,8 @@ import path from 'node:path';
 export const NOW = Date.parse('2026-07-01T12:00:00');
 const day = (iso, hh = 14, mm = 0) => new Date(`${iso}T${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:00`).getTime();
 
-export function makeClaudeHome() {
+// `paths` lets a test build the same data with Windows style folders (C:\\Users\\dana\\code\\demo).
+export function makeClaudeHome(paths = { demo: '/tmp/demo', other: '/tmp/other' }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ccw-test-'));
   const cdir = path.join(root, 'claude');
   const home = path.join(root, 'wrapped-home');
@@ -14,7 +15,7 @@ export function makeClaudeHome() {
   fs.mkdirSync(path.join(cdir, 'projects', '-tmp-auto'), { recursive: true });
 
   const H = [];
-  const push = (ts, display, project = '/tmp/demo', sessionId = 's1', pasted = {}) => H.push(JSON.stringify({ display, pastedContents: pasted, timestamp: ts, project, sessionId }));
+  const push = (ts, display, project = paths.demo, sessionId = 's1', pasted = {}) => H.push(JSON.stringify({ display, pastedContents: pasted, timestamp: ts, project, sessionId }));
   push(day('2026-01-10', 9), 'hello claude, can you explain how this repo works?');
   push(day('2026-01-10', 9, 5), 'add a pricing page for our startup customers please');
   push(day('2026-01-11', 23, 30), 'fix it');
@@ -23,16 +24,16 @@ export function makeClaudeHome() {
   push(day('2026-02-03', 15, 5), 'run the tests again');
   push(day('2026-02-04', 15), 'run the tests again');
   push(day('2026-02-05', 15), 'run the tests again');
-  push(day('2026-03-01', 11), 'build an n8n workflow that posts to linkedin', '/tmp/other', 's2');
-  push(day('2026-03-02', 11), 'thanks! now deploy it with docker', '/tmp/other', 's2');
-  push(day('2026-05-20', 22), 'here is the error </script><script>alert(1)</script> and $& weirdness', '/tmp/demo', 's3', { 1: { id: 1, type: 'text', content: 'Error: boom\n at x' } });
-  push(day('2026-06-30', 10), 'what if we made this an agent with MCP?', '/tmp/demo', 's3');
+  push(day('2026-03-01', 11), 'build an n8n workflow that posts to linkedin', paths.other, 's2');
+  push(day('2026-03-02', 11), 'thanks! now deploy it with docker', paths.other, 's2');
+  push(day('2026-05-20', 22), 'here is the error </script><script>alert(1)</script> and $& weirdness', paths.demo, 's3', { 1: { id: 1, type: 'text', content: 'Error: boom\n at x' } });
+  push(day('2026-06-30', 10), 'what if we made this an agent with MCP?', paths.demo, 's3');
   H.splice(3, 0, '{not valid json');
-  H.push(JSON.stringify({ display: 'too old', timestamp: day('2024-01-01'), project: '/tmp/demo', sessionId: 's0' }));
+  H.push(JSON.stringify({ display: 'too old', timestamp: day('2024-01-01'), project: paths.demo, sessionId: 's0' }));
   fs.writeFileSync(path.join(cdir, 'history.jsonl'), H.join('\n') + '\n');
 
   const asst = (id, req, ts, content, model = 'claude-opus-5-5', extra = {}) =>
-    JSON.stringify({ type: 'assistant', timestamp: new Date(ts).toISOString(), sessionId: 's1', cwd: '/tmp/demo', gitBranch: 'main', entrypoint: 'cli', requestId: req, message: { id, model, role: 'assistant', content, usage: { input_tokens: 10, output_tokens: 100, cache_read_input_tokens: 1000, cache_creation_input_tokens: 50 } }, ...extra });
+    JSON.stringify({ type: 'assistant', timestamp: new Date(ts).toISOString(), sessionId: 's1', cwd: paths.demo, gitBranch: 'main', entrypoint: 'cli', requestId: req, message: { id, model, role: 'assistant', content, usage: { input_tokens: 10, output_tokens: 100, cache_read_input_tokens: 1000, cache_creation_input_tokens: 50 } }, ...extra });
   const t = day('2026-06-29', 10);
   const S1 = [
     JSON.stringify({ type: 'user', timestamp: new Date(t).toISOString(), message: { role: 'user', content: 'hi' }, entrypoint: 'cli' }),
