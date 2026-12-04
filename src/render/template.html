@@ -6,140 +6,172 @@
 <meta name="color-scheme" content="dark">
 <title>__TITLE__</title>
 <style>
+  /* Colors come from the current screen's theme (set as custom properties on the stage and each slide). */
   :root, .export-root {
-    --ink: #fff;
-    --ink-2: rgba(255,255,255,.78);
-    --ink-3: rgba(255,255,255,.56);
-    --glass: rgba(255,255,255,.12);
-    --glass-2: rgba(255,255,255,.2);
+    --bg: #0d0d12; --ink: #fff7e8; --ink-2: rgba(255,247,232,.82); --ink-3: rgba(255,247,232,.62);
+    --track: rgba(255,247,232,.16); --chip: rgba(255,247,232,.13); --bar: #c6f432;
+    --card: #1e1e2a; --card-ink: #fff7e8; --card-ink-2: rgba(255,247,232,.8); --card-ink-3: rgba(255,247,232,.58); --card-track: rgba(255,247,232,.16); --card-chip: rgba(255,247,232,.14);
+    --accent: #c6f432; --accent-ink: #0d0d12; --accent-ink-2: rgba(13,13,18,.8); --accent-ink-3: rgba(13,13,18,.6); --accent-track: rgba(13,13,18,.16);
+    --on1: #0d0d12;
     --ease-out: cubic-bezier(.22,1,.36,1);
     --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --display: "Avenir Next Condensed", "HelveticaNeue-CondensedBlack", Bahnschrift, "Roboto Condensed", "Arial Narrow", Impact, system-ui, sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: #0b0b10; color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  html, body { margin: 0; height: 100%; background: #08080c; color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
   body { display: grid; place-items: center; overflow: hidden; }
   button { font: inherit; color: inherit; }
   .export-root { width: 450px; height: 800px; color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
 
   /* The stage is a container, so type scales with the story frame rather than the browser window. */
-  .stage { position: relative; width: min(100vw, 480px); height: min(100dvh, 900px); overflow: hidden; border-radius: 0; background: #111; box-shadow: 0 30px 80px rgba(0,0,0,.5); container-type: inline-size; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .stage { position: relative; width: min(100vw, 480px); height: min(100dvh, 900px); overflow: hidden; border-radius: 0; background: var(--bg); color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.5); container-type: inline-size; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   @media (min-width: 520px) and (min-height: 700px) { .stage { border-radius: 28px; height: min(94dvh, 900px); } }
-  /* Fixed 9:16 frame used to draw PNGs and video frames (rendered at 1080x1920). */
-  .stage.export { width: 450px; height: 800px; border-radius: 0; box-shadow: none; }
+  /* Fixed 9:16 frame used to draw PNGs and video frames (rendered at 1080x1920). Its backdrop is painted separately. */
+  .stage.export { width: 450px; height: 800px; border-radius: 0; box-shadow: none; background: transparent; }
   .export-host { position: fixed; left: -12000px; top: 0; pointer-events: none; }
   .export *, .export *::before, .export *::after { transition: none !important; animation: none !important; }
   .export .screen-only { display: none; }
+  #art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
   .progress { position: absolute; z-index: 5; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; gap: 4px; }
-  .progress i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.28); overflow: hidden; }
-  .progress i b { display: block; height: 100%; width: 0; background: #fff; }
+  .progress i { flex: 1; height: 3px; border-radius: 2px; background: var(--track); overflow: hidden; }
+  .progress i b { display: block; height: 100%; width: 0; background: var(--ink); }
   .progress i.done b { width: 100%; }
   .progress i.now b { width: 100%; transition: width .35s var(--ease-out); }
 
-  .brand { position: absolute; z-index: 5; top: calc(max(12px, env(safe-area-inset-top)) + 12px); left: 16px; right: 16px; display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; pointer-events: none; }
+  .brand { position: absolute; z-index: 5; top: calc(max(12px, env(safe-area-inset-top)) + 12px); left: 16px; right: 16px; display: flex; justify-content: space-between; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); font-weight: 800; pointer-events: none; }
   .export .brand { top: 24px; }
 
-  .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s var(--ease-out), visibility 0s linear .45s; }
-  .slide.active { opacity: 1; visibility: visible; transition: opacity .45s var(--ease-out), visibility 0s; }
+  .slide { position: absolute; inset: 0; visibility: hidden; color: var(--ink); transition: visibility 0s linear .14s; }
+  .slide.active { visibility: visible; transition: none; }
   /* No scrolling: .fit is scaled down until the whole slide fits inside .inner. */
   .inner { position: absolute; inset: 0; padding: calc(max(12px, env(safe-area-inset-top)) + 48px) 24px calc(max(16px, env(safe-area-inset-bottom)) + 64px); overflow: hidden; }
-  .export .inner { padding: 60px 24px 44px; }
+  .export .inner { padding: 60px 24px 92px; }
   .fit { display: flex; flex-direction: column; gap: 14px; transform-origin: 0 0; }
 
-  .rise { opacity: 0; transform: translateY(14px); }
-  .slide.active .rise { opacity: 1; transform: none; transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms + 80ms); }
+  /* Entrances: blocks rise, hero pieces grow slightly, headline words arrive one after another. */
+  .rise, .pop, .w { opacity: 0; transition: opacity .12s linear; }
+  .rise { transform: translateY(16px); }
+  /* While the page measures where a hero sits, entrances are switched off so they do not skew the result. */
+  .measuring .rise, .measuring .pop, .measuring .w { transform: none !important; transition: none !important; }
+  .pop { transform: scale(.94); }
+  .w { display: inline-block; max-width: 100%; overflow-wrap: anywhere; transform: translateY(.4em); }
+  .slide.active .rise, .slide.active .pop, .slide.active .w { opacity: 1; transform: none; transition: opacity .45s var(--ease-out), transform .6s var(--ease-out); transition-delay: calc(var(--i, 0) * 60ms + var(--w, 0) * 26ms + 160ms); }
 
-  .kicker { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--ink-2); }
-  h1 { font-size: clamp(34px, 9.5cqw, 46px); line-height: 1.02; margin: 0; letter-spacing: -.02em; font-weight: 800; }
-  h2 { font-size: clamp(26px, 7.2cqw, 34px); line-height: 1.08; margin: 0; letter-spacing: -.015em; font-weight: 800; overflow-wrap: anywhere; }
-  h3 { font-size: 17px; margin: 0; font-weight: 700; }
-  p { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+  .krow { display: flex; }
+  .kicker { display: inline-block; background: var(--ink); color: var(--bg); font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; font-weight: 800; padding: 6px 11px 5px; border-radius: 999px; transform: rotate(-2deg); transform-origin: left center; }
+  h2, .huge, .persona-name, .dial-num, .card .value, .goal .n, .words span, .chapter .t, .seal b { font-family: var(--display); font-weight: 900; text-transform: uppercase; }
+  h2 { font-size: clamp(32px, 9.6cqw, 46px); line-height: .94; margin: 0; }
+  h2.xl { font-size: clamp(38px, 11.6cqw, 56px); }
+  h3 { font-size: 17px; line-height: 1.2; margin: 0; font-weight: 800; letter-spacing: -.01em; }
+  p { margin: 0; font-size: 15.5px; line-height: 1.42; color: var(--ink-2); }
+  .lead { font-size: 17.5px; line-height: 1.34; font-weight: 650; color: var(--ink); }
   .small { font-size: 13px; color: var(--ink-3); line-height: 1.4; }
-  .huge { font-size: clamp(64px, 21cqw, 104px); font-weight: 900; line-height: .9; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-  .big { font-size: clamp(36px, 11.5cqw, 52px); font-weight: 850; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .num { font-variant-numeric: tabular-nums; }
+  .huge { line-height: .8; white-space: nowrap; }
+  .hl { background: var(--accent); color: var(--accent-ink); padding: .05em .16em 0; border-radius: .14em; }
 
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .card { background: var(--glass); border-radius: 18px; padding: 14px 16px; }
-  .card .label { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; margin-bottom: 6px; }
-  .card .value { font-size: 28px; font-weight: 850; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-  .quote { font-size: 19px; line-height: 1.35; font-weight: 650; color: var(--ink); overflow-wrap: anywhere; }
-  .quote::before { content: "\201C"; } .quote::after { content: "\201D"; }
+  /* Inside a card the ink variables switch to the card's own colors, so every child follows. */
+  .card { --bg: var(--card); --ink: var(--card-ink); --ink-2: var(--card-ink-2); --ink-3: var(--card-ink-3); --track: var(--card-track); --chip: var(--card-chip); --bar: var(--accent); background: var(--card); color: var(--card-ink); border-radius: 20px; padding: 14px 16px; }
+  .card.pop2 { --card: var(--accent); --card-ink: var(--accent-ink); --card-ink-2: var(--accent-ink-2); --card-ink-3: var(--accent-ink-3); --card-track: var(--accent-track); --card-chip: var(--accent-track); --bar: var(--accent-ink); }
+  .card .label { font-size: 11.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); font-weight: 800; margin-bottom: 6px; }
+  .card .value { font-size: 38px; line-height: .9; }
+  .card .small { margin-top: 4px; }
+  .quote { font-size: 19px; line-height: 1.3; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+  .quote::before { content: "\201C"; color: var(--bar); } .quote::after { content: "\201D"; color: var(--bar); }
   .meta { font-size: 13px; color: var(--ink-3); margin-top: 6px; }
 
-  .bars { display: flex; flex-direction: column; gap: 8px; }
-  .bar { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: baseline; }
-  .bar .name { font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }
-  .bar .count { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-  .bar .track { grid-column: 1 / -1; height: 8px; border-radius: 6px; background: rgba(255,255,255,.14); overflow: hidden; }
-  .bar .fill { height: 100%; border-radius: 6px; background: #fff; transform-origin: left; transform: scaleX(0); }
-  .slide.active .bar .fill { transform: scaleX(var(--w)); transition: transform .9s var(--ease-out) .25s; }
+  .bars { display: flex; flex-direction: column; gap: 9px; }
+  .bar { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; align-items: baseline; }
+  .bar .name { font-weight: 800; font-size: 15px; overflow-wrap: anywhere; }
+  .bar .count { font-size: 13px; font-weight: 650; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .bar .track { grid-column: 1 / -1; height: 10px; border-radius: 999px; background: var(--track); overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 999px; background: var(--bar); transform-origin: left; transform: scaleX(0); }
+  .slide.active .bar .fill { transform: scaleX(var(--v)); transition: transform .9s var(--ease-out) .3s; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { background: var(--glass-2); border-radius: 999px; padding: 7px 12px; font-size: 14px; font-weight: 650; }
-  .chip.dim { background: rgba(255,255,255,.08); color: var(--ink-3); }
+  .chip { background: var(--chip); border-radius: 999px; padding: 7px 12px; font-size: 13.5px; font-weight: 700; }
+  .chip.dim { opacity: .5; }
+  .chip.solid { background: var(--ink); color: var(--bg); }
 
-  .words { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
-  .words span { font-weight: 850; letter-spacing: -.02em; line-height: 1.05; }
+  .words { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+  .words span { line-height: .95; }
 
   .timeline { display: flex; flex-direction: column; gap: 12px; }
-  .chapter { display: grid; grid-template-columns: 46px 1fr; gap: 10px; align-items: start; }
-  .chapter .when { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding-top: 3px; }
-  .chapter .t { font-weight: 800; font-size: 16px; }
-  .chapter .l { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+  .chapter { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; }
+  .chapter .when { background: var(--ink); color: var(--bg); border-radius: 8px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; text-align: center; padding: 5px 0 4px; margin-top: 1px; }
+  .chapter .t { font-size: 21px; line-height: 1; }
+  .chapter .l { font-size: 13.5px; line-height: 1.38; color: var(--ink-2); margin-top: 3px; }
 
-  .tip, .goal { background: var(--glass); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 5px; }
-  .tip p { font-size: 15px; }
+  .tip { display: flex; flex-direction: column; gap: 5px; }
+  .tip p { font-size: 14.5px; }
   .tip .ev, .goal .why { font-size: 13px; color: var(--ink-3); line-height: 1.4; }
-  .goal .step { font-size: 14px; color: var(--ink); background: rgba(0,0,0,.18); border-radius: 12px; padding: 8px 10px; margin-top: 4px; line-height: 1.4; }
-  .goal .n { font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--ink-3); }
+  .goal { display: flex; gap: 12px; }
+  .goal .n { font-size: 44px; line-height: .86; color: var(--bar); }
+  .gbody { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .goal .step { font-size: 13.5px; background: var(--chip); border-radius: 12px; padding: 8px 10px; margin-top: 3px; line-height: 1.4; }
+  .goal .step b { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--bar); margin-right: 6px; }
 
-  .persona-name { font-size: clamp(42px, 13.5cqw, 64px); font-weight: 900; letter-spacing: -.035em; line-height: .95; }
-  .pct { display: inline-flex; align-items: baseline; gap: 0; background: rgba(0,0,0,.22); padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 14px; width: fit-content; }
+  /* Hero pieces. The backdrop canvas draws a disc and a ring of moving text exactly behind these. */
+  .dial { align-self: center; width: 70%; aspect-ratio: 1; display: grid; place-items: center; text-align: center; color: var(--on1); }
+  .dial.open { color: var(--ink); }
+  .dial-num { line-height: .8; white-space: nowrap; }
+  .dial-unit { font-size: 12.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; margin-top: 8px; }
+  .persona-name { line-height: .84; }
+  .sealrow { display: flex; align-items: center; gap: 14px; }
+  .seal { flex: none; width: 104px; aspect-ratio: 1; margin: 8px; display: grid; place-items: center; text-align: center; color: var(--accent-ink); }
+  .seal b { font-size: 31px; line-height: .8; display: block; }
+  .seal i { display: block; font-style: normal; font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
   ul.clean { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
-  ul.clean li { font-size: 15px; color: var(--ink-2); padding-left: 18px; position: relative; line-height: 1.35; }
-  ul.clean li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .7; }
+  ul.clean li { font-size: 14.5px; color: var(--ink-2); padding-left: 16px; position: relative; line-height: 1.35; }
+  ul.clean li::before { content: ""; position: absolute; left: 1px; top: .48em; width: 7px; height: 7px; border-radius: 50%; background: var(--bar); }
 
-  .note { font-size: 12px; color: var(--ink-3); border-top: 1px solid rgba(255,255,255,.16); padding-top: 10px; }
+  .note { font-size: 12px; color: var(--ink-3); border-top: 1px solid var(--track); padding-top: 10px; }
   svg { display: block; max-width: 100%; }
+  .chart rect { fill: currentColor; }
+  .chart rect.peak { fill: var(--bar); }
+  .chart text { fill: currentColor; opacity: .62; }
+  .heat rect { fill: var(--bar); }
 
   .nav { position: absolute; z-index: 6; bottom: max(14px, env(safe-area-inset-bottom)); left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
-  .nav button { pointer-events: auto; border: 0; background: rgba(0,0,0,.25); cursor: pointer; display: grid; place-items: center; transition: transform .15s ease, background .15s ease; }
-  .nav > button { width: 40px; height: 40px; border-radius: 50%; font-size: 18px; }
-  .nav button:active { transform: scale(.94); }
+  .nav button { pointer-events: auto; border: 0; background: var(--ink); color: var(--bg); cursor: pointer; display: grid; place-items: center; transition: transform .14s var(--ease-out), opacity .15s ease; }
+  .nav > button { width: 42px; height: 42px; border-radius: 50%; font-size: 18px; font-weight: 800; }
+  .nav button:active { transform: scale(.96); }
   .nav button:disabled { opacity: .5; cursor: progress; }
-  @media (hover: hover) { .nav button:hover { background: rgba(0,0,0,.4); } }
+  @media (hover: hover) and (pointer: fine) { .nav button:hover, .btn:hover { opacity: .86; } }
   .navmid { display: flex; align-items: center; gap: 8px; }
-  .nav .count { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; min-width: 38px; text-align: center; }
+  .nav .count { background: var(--ink); color: var(--bg); height: 36px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; min-width: 62px; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .iconbtn { width: 36px; height: 36px; border-radius: 50%; }
-  .pill { height: 36px; padding: 0 13px 0 10px; border-radius: 999px; display: inline-flex !important; align-items: center; gap: 6px; font-size: 13px; font-weight: 750; }
-  .ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pill { height: 36px; padding: 0 13px 0 10px; border-radius: 999px; display: inline-flex !important; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; }
+  .ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
   .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  .btn { border: 0; background: #fff; color: #111; font-weight: 800; padding: 12px 18px; border-radius: 999px; cursor: pointer; font-size: 15px; transition: transform .15s ease; }
-  .btn.ghost { background: var(--glass-2); color: #fff; }
+  .btn { border: 0; background: var(--ink); color: var(--bg); font-weight: 800; padding: 12px 18px; border-radius: 999px; cursor: pointer; font-size: 15px; transition: transform .14s var(--ease-out), opacity .15s ease; }
+  .btn.ghost { background: var(--chip); color: var(--ink); }
   .btn:active { transform: scale(.97); }
   canvas.share { width: 100%; max-width: 250px; aspect-ratio: 9 / 16; border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.35); align-self: center; }
 
-  .toast { position: absolute; z-index: 15; left: 16px; right: 16px; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 52px); background: rgba(0,0,0,.72); border-radius: 14px; padding: 10px 14px; font-size: 13px; text-align: center; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+  .toast { position: absolute; z-index: 15; left: 16px; right: 16px; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 56px); background: rgba(13,13,18,.92); color: #fff7e8; border-radius: 14px; padding: 10px 14px; font-size: 13px; font-weight: 600; text-align: center; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
   .toast.show { opacity: 1; }
 
-  .overlay { position: absolute; inset: 0; z-index: 20; background: rgba(8,8,14,.94); display: grid; place-items: center; padding: 24px; }
+  .overlay { --bg: #0d0d12; --ink: #fff7e8; --ink-3: rgba(255,247,232,.62); --chip: rgba(255,247,232,.14); position: absolute; inset: 0; z-index: 20; background: rgba(8,8,14,.95); color: #fff7e8; display: grid; place-items: center; padding: 24px; }
   .overlay[hidden] { display: none; }
   .ov-card { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; text-align: center; }
   .ov-canvas { height: min(52vh, 430px); aspect-ratio: 9 / 16; width: auto; border-radius: 14px; background: #000; box-shadow: 0 16px 40px rgba(0,0,0,.4); }
   .ov-bar { width: 100%; max-width: 260px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden; }
-  .ov-bar b { display: block; height: 100%; width: 0; background: #fff; transition: width .2s linear; }
+  .ov-bar b { display: block; height: 100%; width: 0; background: #c6f432; transition: width .2s linear; }
 
+  /* Reduced motion: keep the fades, drop the movement. The backdrop is drawn as a still. */
   @media (prefers-reduced-motion: reduce) {
-    .rise, .slide.active .rise { transform: none !important; transition: opacity .2s linear !important; transition-delay: 0s !important; }
+    .rise, .pop, .w, .slide.active .rise, .slide.active .pop, .slide.active .w { transform: none !important; transition: opacity .2s linear !important; transition-delay: 0s !important; }
     .slide.active .bar .fill { transition: none; }
   }
 </style>
 </head>
 <body>
 <main class="stage" id="stage" aria-live="polite">
+  <canvas id="art" aria-hidden="true"></canvas>
   <div class="progress" id="progress"></div>
   <div class="brand"><span>Claude Code Wrapped</span><span id="brandYear"></span></div>
   <div id="slides"></div>
@@ -156,7 +188,7 @@
 <script>
 const DATA = "__WRAPPED_DATA__";
 (() => {
-  const F = DATA.facts, N = DATA.narrative, P = DATA.personality, T = DATA.trajectory, S = DATA.signals;
+  const F = DATA.facts, N = DATA.narrative, P = DATA.personality, S = DATA.signals;
   const HIDE = new Set(N.hideMoments || []);
   const M = Object.fromEntries(Object.entries(DATA.moments).map(([k, v]) => [k, HIDE.has(k) ? (Array.isArray(v) ? [] : null) : v]));
   const nf = new Intl.NumberFormat('en-US');
@@ -165,9 +197,11 @@ const DATA = "__WRAPPED_DATA__";
   const pct = (x) => Math.round((x || 0) * 100) + '%';
   const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const DAYS_LONG = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   const dShort = (iso) => { if (!iso) return ''; const d = new Date(iso + 'T12:00:00'); return `${MONTHS[d.getMonth()]} ${d.getDate()}`; };
   const dLong = (ms) => { const d = new Date(ms); return `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
   const hourLabel = (h) => `${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}`;
+  const hm = (min) => { const hh = Math.floor(min / 60), mm = Math.round(min % 60); return hh ? `${hh}h ${String(mm).padStart(2, '0')}m` : `${mm}m`; };
   const prettyModel = (m) => {
     const s = String(m).replace(/^claude-/, '').replace(/-\d{8}$/, '');
     const parts = s.split('-');
@@ -175,8 +209,51 @@ const DATA = "__WRAPPED_DATA__";
     const ver = parts.filter((p) => /^\d+$/.test(p)).join('.');
     return fam.charAt(0).toUpperCase() + fam.slice(1) + (ver ? ' ' + ver : '');
   };
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-  // DOM helper: text only, never innerHTML for data.
+  // ---------- Color: ten bold themes, plus two made from the personality's own palette ----------
+  const INK = '#0d0d12', CREAM = '#fff7e8';
+  const isHex = (c) => /^#[0-9a-f]{6}$/i.test(c || '');
+  const rgbOf = (hex) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const rgba = (hex, a) => `rgba(${rgbOf(hex).join(',')},${a})`;
+  const mix = (a, b, t) => { const A = rgbOf(a), B = rgbOf(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+  const lum = (hex) => { const [r, g, b] = rgbOf(hex).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const inkOn = (bg) => (contrast(bg, INK) >= contrast(bg, CREAM) ? INK : CREAM);
+  // bg: field color. c1 to c3: shapes. card and accent: surfaces. The rest is worked out for contrast.
+  const theme = (t) => {
+    const ink = inkOn(t.bg), light = ink === INK;
+    return { ...t, light, ink, bg2: light ? mix(t.bg, '#000000', 0.085) : mix(t.bg, '#ffffff', 0.1), on1: inkOn(t.c1), cardInk: inkOn(t.card), accentInk: inkOn(t.accent), bar: light ? ink : t.accent };
+  };
+  const LIME = '#c6f432', PINK = '#ff4d9d', SUN = '#ffd23f', BLUE = '#2b3fff', VIOLET = '#6c2bff', HOT = '#ff5a36', PLUM = '#34107a', TEAL = '#00c2a8', PAPER = '#fff1dc';
+  const TH = {
+    night: theme({ bg: INK, c1: LIME, c2: PINK, c3: VIOLET, card: '#1e1e2a', accent: LIME }),
+    acid: theme({ bg: LIME, c1: PINK, c2: VIOLET, c3: INK, card: INK, accent: PINK }),
+    cobalt: theme({ bg: BLUE, c1: LIME, c2: PINK, c3: SUN, card: INK, accent: LIME }),
+    cream: theme({ bg: PAPER, c1: HOT, c2: BLUE, c3: SUN, card: INK, accent: HOT }),
+    punch: theme({ bg: PINK, c1: SUN, c2: BLUE, c3: PAPER, card: INK, accent: SUN }),
+    plum: theme({ bg: PLUM, c1: SUN, c2: PINK, c3: LIME, card: '#1c0747', accent: LIME }),
+    sun: theme({ bg: SUN, c1: HOT, c2: VIOLET, c3: INK, card: INK, accent: PINK }),
+    teal: theme({ bg: TEAL, c1: PAPER, c2: PLUM, c3: SUN, card: INK, accent: SUN }),
+    ember: theme({ bg: HOT, c1: SUN, c2: PLUM, c3: PAPER, card: INK, accent: SUN }),
+    violet: theme({ bg: VIOLET, c1: LIME, c2: PINK, c3: SUN, card: INK, accent: LIME }),
+  };
+  const pal = (P.primary.palette || []).filter(isHex);
+  const [A0, A1] = pal.length >= 2 ? pal : [VIOLET, PINK];
+  const hue = (hex) => { const [r, g, b] = rgbOf(hex).map((v) => v / 255); const mx = Math.max(r, g, b), d = mx - Math.min(r, g, b); if (!d) return 0; return ((mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 + 360) % 360; };
+  // The accent has to stand out from the field: yellow on greens, lime on everything else.
+  const accentFor = (bg) => (hue(bg) >= 70 && hue(bg) < 170 ? SUN : LIME);
+  const cardOn = (bg) => (lum(bg) < 0.03 ? mix(bg, '#ffffff', 0.12) : INK);
+  const archTheme = (bg, other) => theme({ bg, c1: other, c2: PINK, c3: CREAM, card: cardOn(bg), accent: accentFor(bg) });
+  TH.arch = archTheme(A0, A1);
+  TH.arch2 = archTheme(A1, A0);
+  const themeVars = (t) => ({
+    '--bg': t.bg, '--ink': t.ink, '--ink-2': rgba(t.ink, 0.82), '--ink-3': rgba(t.ink, 0.62), '--track': rgba(t.ink, 0.16), '--chip': rgba(t.ink, 0.13), '--bar': t.bar,
+    '--card': t.card, '--card-ink': t.cardInk, '--card-ink-2': rgba(t.cardInk, 0.8), '--card-ink-3': rgba(t.cardInk, 0.58), '--card-track': rgba(t.cardInk, 0.16), '--card-chip': rgba(t.cardInk, 0.14),
+    '--accent': t.accent, '--accent-ink': t.accentInk, '--accent-ink-2': rgba(t.accentInk, 0.8), '--accent-ink-3': rgba(t.accentInk, 0.6), '--accent-track': rgba(t.accentInk, 0.16), '--on1': t.on1,
+  });
+
+  // ---------- DOM helpers: text only, never innerHTML for data ----------
   function h(tag, attrs, ...kids) {
     const el = document.createElementNS(tag.startsWith('svg:') ? 'http://www.w3.org/2000/svg' : 'http://www.w3.org/1999/xhtml', tag.replace('svg:', ''));
     for (const [k, v] of Object.entries(attrs || {})) {
@@ -193,210 +270,243 @@ const DATA = "__WRAPPED_DATA__";
     return el;
   }
   let riseIndex = 0;
-  const rise = (el) => { el.classList.add('rise'); el.style.setProperty('--i', riseIndex++); return el; };
-  const card = (label, value, sub) => h('div', { class: 'card' }, h('div', { class: 'label' }, label), h('div', { class: 'value', 'data-count': typeof value === 'number' ? value : null }, typeof value === 'number' ? fmt(value) : value), sub ? h('div', { class: 'small' }, sub) : null);
-  const bars = (items) => {
-    const max = Math.max(1, ...items.map((i) => i.value));
+  const enter = (cls) => (el) => { el.classList.add(cls); el.style.setProperty('--i', riseIndex++); return el; };
+  const rise = enter('rise'), pop = enter('pop');
+  const kick = (text) => rise(h('div', { class: 'krow' }, h('span', { class: 'kicker' }, text)));
+  const hl = (text) => h('span', { class: 'hl' }, text);
+  // A headline whose words arrive one after another. Strings are split into words; hl() pieces stay whole.
+  const title = (cls, ...parts) => {
+    const el = h('h2', { class: cls || null, style: { '--i': riseIndex++ } });
+    let w = 0;
+    const word = (node) => { node.classList.add('w'); node.style.setProperty('--w', w++); el.append(node, ' '); };
+    for (const part of parts.flat()) {
+      if (part === null || part === undefined || part === false) continue;
+      if (part instanceof Node) word(part);
+      else for (const t of String(part).split(/\s+/).filter(Boolean)) word(h('span', {}, t));
+    }
+    return el;
+  };
+  // Display type is sized so that its widest word fills the room it has (both in cqw, 1% of the frame width).
+  const TAU = Math.PI * 2;
+  const DISPLAY = '"Avenir Next Condensed", "HelveticaNeue-CondensedBlack", Bahnschrift, "Roboto Condensed", "Arial Narrow", Impact, system-ui, sans-serif';
+  const meas = document.createElement('canvas').getContext('2d');
+  const emWidth = (text) => { meas.font = `900 100px ${DISPLAY}`; return Math.max(0.2, ...String(text).toUpperCase().split(/\s+/).map((w) => meas.measureText(w).width / 100)); };
+  const sizeFor = (text, max, room = 88) => `${Math.min(max, room / emWidth(text)).toFixed(1)}cqw`;
+  const card = (label, value, sub, cls) => h('div', { class: 'card' + (cls ? ' ' + cls : '') }, h('div', { class: 'label' }, label), h('div', { class: 'value', 'data-count': typeof value === 'number' ? value : null }, typeof value === 'number' ? fmt(value) : value), sub ? h('div', { class: 'small' }, sub) : null);
+  const bars = (items, top) => {
+    const max = top || Math.max(1, ...items.map((i) => i.value));
     return h('div', { class: 'bars' }, items.map((i) => h('div', { class: 'bar' },
       h('span', { class: 'name' }, i.name),
       h('span', { class: 'count' }, i.label ?? fmt(i.value)),
-      h('div', { class: 'track' }, h('div', { class: 'fill', style: { '--w': Math.max(0.03, i.value / max).toFixed(3) } })))));
+      h('div', { class: 'track' }, h('div', { class: 'fill', style: { '--v': Math.max(0.03, i.value / max).toFixed(3) } })))));
+  };
+  const dial = (value, unit, open) => {
+    const text = typeof value === 'number' ? fmt(value) : String(value);
+    return pop(h('div', { class: 'dial' + (open ? ' open' : ''), 'data-anchor': 'dial' }, h('div', {},
+      h('div', { class: 'dial-num', style: { 'font-size': sizeFor(text, 27, 44) }, 'data-count': typeof value === 'number' ? value : null }, text),
+      h('div', { class: 'dial-unit' }, unit))));
   };
   const rangeNote = () => {
     const r = F.coverage.transcripts;
     if (!r) return 'No recent transcripts found.';
     return `From your last ${Math.max(1, Math.round((r.to - r.from) / 86400000))} days of transcripts (${dLong(r.from)} to ${dLong(r.to)}). Claude Code keeps detailed transcripts for ${F.coverage.cleanupPeriodDays} days.`;
   };
-  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-
-  // Gradients for slides without their own palette; the personality slides use the archetype's palette.
-  const G = [
-    ['#ff5f6d', '#6a1bff'], ['#0f9b8e', '#123b8a'], ['#1b1b3a', '#3e2a87'], ['#ff8a00', '#d6246e'], ['#2b5876', '#4e4376'],
-    ['#7f00ff', '#e100ff'], ['#11998e', '#38ef7d'], ['#f12711', '#f5af19'], ['#4568dc', '#b06ab3'], ['#0f2027', '#2c5364'],
-    ['#614385', '#516395'], ['#141e30', '#243b55'], ['#c94b4b', '#4b134f'], ['#1d976c', '#2c3e50'], ['#3a1c71', '#d76d77'],
-    ['#0b486b', '#f56217'],
-  ];
-  const archPalette = P.primary.palette || ['#6a1bff', '#ff5f6d'];
 
   const slides = [];
-  const add = (opts, ...kids) => { slides.push({ opts, build: () => kids.flatMap((k) => (typeof k === 'function' ? [k()] : [k])).flat(Infinity) }); };
+  const add = (opts, build) => { slides.push({ opts, th: TH[opts.theme] || TH.night, anchors: {}, build: () => [build()].flat(Infinity) }); };
+  const YEAR = F.window.label;
 
   // 1. Intro
-  add({ name: 'intro' }, () => [
-    rise(h('div', { class: 'kicker' }, 'Your year in Claude Code')),
-    rise(h('div', { class: 'huge' }, F.window.label)),
-    rise(h('h2', {}, N.headline)),
-    rise(h('p', {}, `Your history goes back to ${F.coverage.history ? dLong(F.coverage.history.from) : 'the start'}.`, h('span', { class: 'screen-only' }, ' Tap or press → to begin. The music starts when you do.'))),
-    rise(h('p', { class: 'small' }, DATA.redacted ? 'Project names are hidden in this copy.' : 'Everything here was read from files on your own computer. Nothing was uploaded.')),
+  add({ name: 'intro', theme: 'night', art: 'orbit', ring: `Claude Code Wrapped ${YEAR}` }, () => [
+    dial(String(YEAR), 'in Claude Code'),
+    kick('Your year, wrapped'),
+    title('', N.headline),
+    rise(h('p', { class: 'small' },
+      `${F.coverage.history ? `Your history goes back to ${dLong(F.coverage.history.from)}. ` : ''}${DATA.redacted ? 'Project names are hidden in this copy.' : 'Read from files on this computer. Nothing was uploaded.'}`,
+      h('span', { class: 'screen-only' }, ' Tap or press → to begin. The music starts when you do.'))),
   ]);
 
-  // 2. Year in numbers
-  add({ name: 'numbers' }, () => [
-    rise(h('div', { class: 'kicker' }, 'The year in numbers')),
-    rise(h('div', { class: 'huge', 'data-count': F.totals.prompts }, fmt(F.totals.prompts))),
-    rise(h('p', {}, 'prompts sent to Claude')),
+  // 2. The big number
+  const perDay = F.totals.activeDays ? Math.round(F.totals.prompts / F.totals.activeDays) : 0;
+  add({ name: 'numbers', theme: 'acid', art: 'bigtype', big: fmt(F.totals.prompts) }, () => [
+    kick('The big number'),
+    rise(h('div', { class: 'huge', style: { 'font-size': sizeFor(fmt(F.totals.prompts), 34) }, 'data-count': F.totals.prompts }, fmt(F.totals.prompts))),
+    title('', 'prompts sent.'),
+    perDay > 1 ? rise(h('p', { class: 'lead' }, `That is ${fmt(perDay)} for every day you showed up.`)) : null,
     rise(h('div', { class: 'grid2' },
       card('Sessions', F.totals.sessions), card('Active days', F.totals.activeDays),
       card('Projects', F.totals.projects), card('Words typed', F.totals.words))),
     F.automated?.sessions ? rise(h('p', { class: 'small' }, `Plus ${fmt(F.automated.sessions)} background sessions that plugins ran for you automatically (not counted above).`)) : null,
   ]);
 
-  // 3. Heatmap
-  add({ name: 'calendar' }, () => {
+  // 4. Heatmap
+  add({ name: 'calendar', theme: 'cream', art: 'dots' }, () => {
     const daily = F.daily;
     const end = new Date(F.window.to); end.setHours(12, 0, 0, 0);
     const start = new Date(end); start.setDate(start.getDate() - 364); start.setDate(start.getDate() - start.getDay());
     const vals = Object.values(daily).sort((a, b) => a - b);
     const q = (p) => vals[Math.floor(p * (vals.length - 1))] || 1;
     const levels = [q(.25), q(.5), q(.75), q(.92)];
-    const cell = 11, gap = 3, weeks = Math.ceil((end - start) / 86400000 / 7) + 1;
-    const svg = h('svg:svg', { viewBox: `0 0 ${weeks * (cell + gap)} ${7 * (cell + gap) + 14}`, role: 'img', 'aria-label': 'Activity calendar' });
-    const d = new Date(start);
-    let lastMonth = -1;
-    for (let w = 0; w < weeks; w++) {
-      for (let day = 0; day < 7; day++) {
-        if (d > end) break;
-        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        const v = daily[key] || 0;
-        const lvl = v === 0 ? 0 : 1 + levels.filter((l) => v > l).length;
-        const rect = h('svg:rect', { x: w * (cell + gap), y: 14 + day * (cell + gap), width: cell, height: cell, rx: 2.5, fill: '#fff', 'fill-opacity': [0.1, 0.3, 0.5, 0.72, 0.88, 1][lvl] });
-        rect.append(h('svg:title', {}, `${dShort(key)}: ${v} prompts`));
-        svg.append(rect);
-        if (day === 0 && d.getMonth() !== lastMonth && d.getDate() <= 7) {
-          lastMonth = d.getMonth();
-          svg.append(h('svg:text', { x: w * (cell + gap), y: 9, fill: 'rgba(255,255,255,.6)', 'font-size': 9, 'font-family': 'inherit' }, MONTHS[d.getMonth()]));
+    const cell = 11, gap = 3, weeks = Math.ceil((end - start) / 86400000 / 7) + 1, perRow = weeks;
+    const row = (w0) => {
+      const svg = h('svg:svg', { class: 'heat', viewBox: `0 0 ${perRow * (cell + gap) - gap} ${7 * (cell + gap) + 11}`, role: 'img', 'aria-label': 'Activity calendar' });
+      const d = new Date(start); d.setDate(d.getDate() + w0 * 7);
+      let lastMonth = -1;
+      for (let w = 0; w < perRow; w++) {
+        for (let day = 0; day < 7; day++) {
+          if (d > end) break;
+          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const v = daily[key] || 0;
+          const lvl = v === 0 ? 0 : 1 + levels.filter((l) => v > l).length;
+          const rect = h('svg:rect', { x: w * (cell + gap), y: 14 + day * (cell + gap), width: cell, height: cell, rx: 2.5, 'fill-opacity': [0.12, 0.34, 0.54, 0.74, 0.9, 1][lvl] });
+          rect.append(h('svg:title', {}, `${dShort(key)}: ${v} prompts`));
+          svg.append(rect);
+          if (day === 0 && d.getMonth() !== lastMonth && d.getDate() <= 7) {
+            lastMonth = d.getMonth();
+            svg.append(h('svg:text', { x: w * (cell + gap), y: 9, fill: 'currentColor', 'fill-opacity': 0.6, 'font-size': 9, 'font-family': 'inherit' }, MONTHS[d.getMonth()]));
+          }
+          d.setDate(d.getDate() + 1);
         }
-        d.setDate(d.getDate() + 1);
       }
-    }
+      return svg;
+    };
+    const since = Math.max(F.window.from, F.coverage.history?.from ?? F.window.from);
+    const span = Math.max(F.totals.activeDays, Math.round((F.window.to - since) / 86400000));
     return [
-      rise(h('div', { class: 'kicker' }, 'Your year, day by day')),
-      rise(h('h2', {}, `You showed up on ${fmt(F.totals.activeDays)} days.`)),
-      rise(h('div', { class: 'card', style: { padding: '12px' } }, svg)),
-      rise(h('p', {}, F.busiestDay ? `Your biggest day was ${dShort(F.busiestDay.date)}: ${fmt(F.busiestDay.prompts)} prompts${F.busiestDay.topProject ? `, mostly on ${F.busiestDay.topProject}` : ''}.` : '')),
+      kick('Day by day'),
+      title('xl', 'You showed up on', hl(`${fmt(F.totals.activeDays)} days.`)),
+      rise(h('div', { class: 'card' }, row(0))),
+      span ? rise(h('p', { class: 'lead' }, `That is ${pct(F.totals.activeDays / span)} of the ${fmt(span)} days since your first prompt.`)) : null,
+      F.busiestDay ? rise(h('p', {}, `Your biggest day was ${dShort(F.busiestDay.date)}: ${fmt(F.busiestDay.prompts)} prompts${F.busiestDay.topProject ? `, mostly on ${F.busiestDay.topProject}` : ''}.`)) : null,
     ];
   });
 
-  // 4. Streaks
-  add({ name: 'streaks' }, () => [
-    rise(h('div', { class: 'kicker' }, 'Streaks and big days')),
-    rise(h('div', { class: 'huge', 'data-count': F.streak.longest }, fmt(F.streak.longest))),
-    rise(h('p', {}, `days in a row was your longest streak${F.streak.from ? `, from ${dShort(F.streak.from)} to ${dShort(F.streak.to)}` : ''}.`)),
+  // 5. Streaks
+  add({ name: 'streaks', theme: 'punch', art: 'halo', ring: 'Days in a row' }, () => [
+    kick('On a roll'),
+    dial(F.streak.longest, F.streak.longest === 1 ? 'day straight' : 'days straight', true),
+    title('', F.streak.from && F.streak.longest > 1 ? `${dShort(F.streak.from)} to ${dShort(F.streak.to)}.` : null, hl('No days off.')),
     rise(h('div', { class: 'grid2' },
       F.busiestMonth ? card('Busiest month', MONTHS[Number(F.busiestMonth.month.slice(5)) - 1], `${fmt(F.busiestMonth.prompts)} prompts`) : null,
-      F.sessionStats.biggest ? card('Longest session', `${fmt(F.sessionStats.biggest.prompts)}`, `prompts on ${dShort(F.sessionStats.biggest.date)}`) : null,
+      F.sessionStats.biggest ? card('Longest session', F.sessionStats.biggest.prompts, `prompts on ${dShort(F.sessionStats.biggest.date)}`) : null,
       card('Current streak', F.streak.current, F.streak.current ? 'days and counting' : 'time for a comeback'),
       card('Typical session', Math.round(F.sessionStats.medianPrompts), 'prompts'))),
   ]);
 
-  // 5. When you work
-  add({ name: 'rhythm' }, () => {
+  // 6. When you work
+  add({ name: 'rhythm', theme: 'plum', art: 'blobs' }, () => {
     const max = Math.max(1, ...F.hours);
-    const svg = h('svg:svg', { viewBox: '0 0 240 90', role: 'img', 'aria-label': 'Prompts by hour of day' });
+    const svg = h('svg:svg', { class: 'chart', viewBox: '0 0 240 90', role: 'img', 'aria-label': 'Prompts by hour of day' });
     F.hours.forEach((v, i) => {
       const bh = Math.max(2, (v / max) * 70);
-      svg.append(h('svg:rect', { x: i * 10, y: 72 - bh, width: 7, height: bh, rx: 2, fill: '#fff', 'fill-opacity': i === M.peakHour ? 1 : 0.45 }));
+      svg.append(h('svg:rect', { class: i === M.peakHour ? 'peak' : null, x: i * 10, y: 72 - bh, width: 7, height: bh, rx: 2, 'fill-opacity': i === M.peakHour ? 1 : 0.4 }));
     });
-    [0, 6, 12, 18].forEach((hh) => svg.append(h('svg:text', { x: hh * 10, y: 86, fill: 'rgba(255,255,255,.6)', 'font-size': 8, 'font-family': 'inherit' }, hourLabel(hh))));
-    const nightShare = S.night?.value ?? 0.5;
-    const title = nightShare > 0.7 ? 'You are a night owl.' : (S.early?.value ?? 0) > 0.7 ? 'You are an early bird.' : `You peak around ${hourLabel(M.peakHour)}.`;
+    [0, 6, 12, 18].forEach((hh) => svg.append(h('svg:text', { x: hh * 10, y: 86, 'font-size': 8, 'font-family': 'inherit' }, hourLabel(hh))));
+    const night = (S.night?.value ?? 0.5) > 0.7, early = (S.early?.value ?? 0) > 0.7;
     return [
-      rise(h('div', { class: 'kicker' }, 'When you work')),
-      rise(h('h2', {}, title)),
-      rise(h('div', { class: 'card' }, svg)),
-      rise(bars(F.weekdays.map((v, i) => ({ name: DAYS[i], value: v })).sort((a, b) => b.value - a.value).slice(0, 3))),
-      rise(h('p', {}, `${DAYS[M.peakWeekday]} is your day. ${S.weekend ? cap(S.weekend.evidence) + '.' : ''}`)),
+      kick('Your clock'),
+      night ? title('', hl('Night owl.'), 'Confirmed.') : early ? title('', 'Up before', hl('the sun.')) : title('', 'You peak at', hl(`${hourLabel(M.peakHour)}.`)),
+      rise(h('div', { class: 'card' }, h('div', { class: 'label' }, `Prompts by hour. Peak: ${hourLabel(M.peakHour)}`), svg)),
+      rise(bars(F.weekdays.map((v, i) => ({ name: DAYS_LONG[i], value: v })).sort((a, b) => b.value - a.value).slice(0, 3))),
+      rise(h('p', {}, `${DAYS_LONG[M.peakWeekday]} is your day. ${S.weekend ? cap(S.weekend.evidence) + '.' : ''}`)),
     ];
   });
 
-  // 6. Chapters, split in two halves so every line stays readable.
+  // 7. Chapters, split in two halves so every line stays readable.
   const chapters = N.chapters.slice(-12);
+  const monthOf = (c) => MONTHS[Number(c.month.slice(5)) - 1];
   const timeline = (list) => h('div', { class: 'timeline' }, list.map((c) => h('div', { class: 'chapter' },
-    h('div', { class: 'when' }, MONTHS[Number(c.month.slice(5)) - 1]),
+    h('div', { class: 'when' }, monthOf(c)),
     h('div', {}, h('div', { class: 't' }, c.title), h('div', { class: 'l' }, c.line)))));
   const half = chapters.length > 6 ? Math.ceil(chapters.length / 2) : chapters.length;
-  if (chapters.length) add({ name: 'chapters', top: true }, () => [
-    rise(h('div', { class: 'kicker' }, 'The chapters of your year')),
-    rise(h('h2', {}, `${chapters.length} months, ${chapters.length} stories.`)),
+  if (chapters.length) add({ name: 'chapters', theme: 'sun', art: 'waves', top: true }, () => [
+    kick('The story so far'),
+    title('', `${chapters.length} ${chapters.length === 1 ? 'month' : 'months'}.`, hl(`${chapters.length} ${chapters.length === 1 ? 'chapter.' : 'chapters.'}`)),
     rise(timeline(chapters.slice(0, half))),
   ]);
-  if (chapters.length > half) add({ name: 'chapters-2', top: true, palette: ['#5b247a', '#b5179e'] }, () => {
+  if (chapters.length > half) add({ name: 'chapters-2', theme: 'teal', art: 'waves', top: true }, () => {
     const rest = chapters.slice(half);
-    const m = (c) => MONTHS[Number(c.month.slice(5)) - 1];
     return [
-      rise(h('div', { class: 'kicker' }, 'The chapters of your year')),
-      rise(h('h2', {}, `Part two: ${m(rest[0])} to ${m(rest[rest.length - 1])}.`)),
+      kick('The story so far'),
+      title('', 'Part two:', hl(`${monthOf(rest[0])} to ${monthOf(rest[rest.length - 1])}.`)),
       rise(timeline(rest)),
     ];
   });
 
-  // 7. Projects
-  add({ name: 'projects' }, () => [
-    rise(h('div', { class: 'kicker' }, 'Where your time went')),
-    rise(h('h2', {}, F.projects[0] ? `${F.projects[0].name} was your home base.` : 'Your projects')),
+  // 8. Projects
+  add({ name: 'projects', theme: 'ember', art: 'blobs' }, () => [
+    kick('Home base'),
+    F.projects[0] ? title('', hl(F.projects[0].name), 'got the most of you.') : title('', 'Your projects.'),
     rise(bars(F.projects.slice(0, 5).map((p) => ({ name: p.name, value: p.prompts, label: `${fmt(p.prompts)} prompts · ${p.activeDays}d` })))),
     M.comeback ? rise(h('div', { class: 'card' }, h('div', { class: 'label' }, 'Comeback of the year'), h('p', {}, `${M.comeback.name || 'One project'} went quiet for ${M.comeback.gapDays} days, then you came back on ${dShort(M.comeback.returnedOn)}.`))) : null,
     M.dropped ? rise(h('div', { class: 'card' }, h('div', { class: 'label' }, 'Gone but not forgotten'), h('p', {}, `${M.dropped.name || 'A project'} got ${fmt(M.dropped.prompts)} prompts, then nothing since ${dShort(M.dropped.lastDate)}.`))) : null,
   ]);
 
-  // 8. Words of the year
-  add({ name: 'words' }, () => {
-    const ws = M.wordsOfYear.slice(0, 12);
-    const max = Math.max(1, ...ws.map((w) => w.prompts));
+  // 9. Words of the year
+  const topWord = M.wordsOfYear[0];
+  add({ name: 'words', theme: 'violet', art: 'bigtype', big: topWord ? topWord.word : 'words' }, () => {
+    const rest = M.wordsOfYear.slice(1, 12);
+    const max = Math.max(1, ...rest.map((w) => w.prompts));
     return [
-      rise(h('div', { class: 'kicker' }, 'Your words of the year')),
-      rise(h('div', { class: 'words' }, ws.map((w, i) => h('span', { style: { 'font-size': `${Math.round(18 + 30 * Math.sqrt(w.prompts / max))}px`, opacity: (1 - i * 0.045).toFixed(2) } }, w.word)))),
+      kick(topWord ? 'Your word of the year' : 'Your words'),
+      topWord ? rise(h('div', { class: 'huge', style: { 'font-size': sizeFor(topWord.word, 34) } }, topWord.word)) : null,
+      topWord ? title('', 'in', hl(`${fmt(topWord.prompts)} prompts.`)) : null,
+      rest.length ? rise(h('div', { class: 'words' }, rest.map((w, i) => h('span', { style: { 'font-size': `${Math.round(19 + 21 * Math.sqrt(w.prompts / max))}px`, opacity: (1 - i * 0.04).toFixed(2) } }, w.word)))) : null,
       rise(h('p', {}, N.wordsBlurb)),
       M.signaturePhrase ? rise(h('div', { class: 'card' }, h('div', { class: 'label' }, 'Your signature phrase'), h('div', { class: 'quote' }, M.signaturePhrase.phrase), h('div', { class: 'meta' }, `${M.signaturePhrase.count} times, on ${M.signaturePhrase.days} different days`))) : null,
     ];
   });
 
-  // 9. How you talk to Claude
-  add({ name: 'style' }, () => {
+  // 10. How you talk to Claude
+  add({ name: 'style', theme: 'acid', art: 'blobs' }, () => {
     const st = F.style;
+    const q = st.questionShare, c = st.commandShare;
     return [
-      rise(h('div', { class: 'kicker' }, 'How you talk to Claude')),
-      rise(h('h2', {}, N.styleBlurb)),
+      kick('How you talk'),
+      c > q * 1.4 ? title('', 'You give', hl('orders.')) : q > c * 1.4 ? title('', 'You ask.', hl('A lot.')) : title('', 'Half questions,', hl('half orders.')),
+      rise(h('p', { class: 'lead' }, N.styleBlurb)),
       rise(h('div', { class: 'grid2' },
-        card('Questions', pct(st.questionShare), 'of your prompts'),
-        card('Straight orders', pct(st.commandShare), 'started with a verb'),
+        card('Questions', pct(q), 'of your prompts'),
+        card('Straight orders', pct(c), 'started with a verb'),
         card('Please + thanks', st.pleaseCount + st.thanksCount, 'Claude noticed'),
         card('Longest prompt', st.longestPrompt ? st.longestPrompt.words : 0, 'words'))),
-      M.repeated[0] ? rise(h('div', { class: 'card' }, h('div', { class: 'label' }, 'Your most repeated prompt'), h('div', { class: 'quote' }, M.repeated[0].text), h('div', { class: 'meta' }, `${M.repeated[0].count} times`))) : null,
+      M.repeated[0] ? rise(h('div', { class: 'card pop2' }, h('div', { class: 'label' }, 'Your most repeated prompt'), h('div', { class: 'quote' }, M.repeated[0].text), h('div', { class: 'meta' }, `${M.repeated[0].count} times`))) : null,
     ];
   });
 
-  // 10. Slash commands and skills
-  add({ name: 'commands' }, () => [
-    rise(h('div', { class: 'kicker' }, 'Slash commands and skills')),
-    rise(h('h2', {}, F.slash[0] ? `${F.slash[0].name} was your go-to.` : 'You type everything by hand.')),
+  // 11. Slash commands and skills
+  add({ name: 'commands', theme: 'night', art: 'bigtype', big: F.slash[0] ? F.slash[0].name : '/' }, () => [
+    kick('On speed dial'),
+    F.slash[0] ? title('', hl(F.slash[0].name), `${fmt(F.slash[0].count)} times.`) : title('', 'You type everything', hl('by hand.')),
     F.slash.length ? rise(bars(F.slash.slice(0, 5).map((s) => ({ name: s.name, value: s.count })))) : null,
     F.skills?.lifetime?.length ? rise(h('div', { class: 'card' }, h('div', { class: 'label' }, `Favorite skills (${F.skills.distinct} tried)`), h('div', { class: 'chips' }, F.skills.lifetime.slice(0, 6).map((s) => h('span', { class: 'chip' }, `${s.name} · ${fmt(s.count)}`))))) : null,
   ]);
 
-  // 11. MCP connectors
-  add({ name: 'connectors' }, () => {
+  // 12. MCP connectors
+  add({ name: 'connectors', theme: 'cobalt', art: 'dots' }, () => {
     const c = F.connectors;
     const called = c.called.slice(0, 5);
+    const all = [...new Set([...c.everConnected, ...c.configured])];
     return [
-      rise(h('div', { class: 'kicker' }, 'Your connectors')),
-      rise(h('h2', {}, N.connectorsBlurb)),
-      called.length ? rise(h('div', {}, h('div', { class: 'label small', style: { 'margin-bottom': '8px' } }, 'Most called recently'), bars(called.map((s) => ({ name: s.name, value: s.calls, label: `${fmt(s.calls)} calls` }))))) : null,
-      (c.everConnected.length || c.configured.length) ? rise(h('div', { class: 'card' }, h('div', { class: 'label' }, 'Connected this year'), h('div', { class: 'chips' }, [...new Set([...c.everConnected, ...c.configured])].map((n) => h('span', { class: 'chip' + (c.unusedConfigured.includes(n) ? ' dim' : '') }, n))))) : null,
+      kick('Plugged in'),
+      all.length ? title('', hl(String(all.length)), all.length === 1 ? 'connector plugged in.' : 'connectors plugged in.') : title('', 'No connectors.', hl('Yet.')),
+      rise(h('p', { class: 'lead' }, N.connectorsBlurb)),
+      called.length ? rise(h('div', {}, h('div', { class: 'small', style: { 'margin-bottom': '8px' } }, 'Most called recently'), bars(called.map((s) => ({ name: s.name, value: s.calls, label: `${fmt(s.calls)} calls` }))))) : null,
+      all.length ? rise(h('div', { class: 'card' }, h('div', { class: 'label' }, 'Connected this year'), h('div', { class: 'chips' }, all.map((n) => h('span', { class: 'chip' + (c.unusedConfigured.includes(n) ? ' dim' : '') }, n))))) : null,
       c.mentioned.length ? rise(h('p', { class: 'small' }, `Mentioned most in your prompts: ${c.mentioned.slice(0, 4).map((m) => `${m.name} (${m.count})`).join(', ')}.`)) : null,
       rise(h('div', { class: 'note' }, rangeNote())),
     ];
   });
 
-  // 12. Models and tokens
-  add({ name: 'models' }, () => {
+  // 13. Models and tokens
+  add({ name: 'models', theme: 'punch', art: 'corner' }, () => {
     const ms = F.recent.models;
     const total = ms.reduce((n, m) => n + m.total, 0);
     const out = ms.reduce((n, m) => n + m.output, 0);
     return [
-      rise(h('div', { class: 'kicker' }, 'Models and tokens')),
-      rise(h('div', { class: 'big' }, compact(total))),
-      rise(h('p', {}, `tokens flowed through Claude for you. ${ms[0] ? `${prettyModel(ms[0].model)} did most of the writing.` : ''}`)),
+      kick('The brains'),
+      rise(h('div', { class: 'huge', style: { 'font-size': sizeFor(compact(total), 34) } }, compact(total))),
+      title('', 'tokens.', ms[0] ? hl(prettyModel(ms[0].model)) : null, ms[0] ? 'wrote the most.' : null),
       ms.length ? rise(bars(ms.slice(0, 4).map((m) => ({ name: prettyModel(m.model), value: m.output, label: `${compact(m.output)} out` })))) : null,
       rise(h('div', { class: 'grid2' },
         card('Words Claude wrote', `≈${compact(out * 0.75)}`),
@@ -405,12 +515,13 @@ const DATA = "__WRAPPED_DATA__";
     ];
   });
 
-  // 13. Tools and code
-  add({ name: 'tools' }, () => {
+  // 14. Tools and code
+  add({ name: 'tools', theme: 'sun', art: 'dots' }, () => {
     const r = F.recent;
     return [
-      rise(h('div', { class: 'kicker' }, 'What Claude did for you')),
-      rise(h('h2', {}, `${fmt(r.toolCalls)} actions taken on your behalf.`)),
+      kick('Claude did the legwork'),
+      rise(h('div', { class: 'huge', style: { 'font-size': sizeFor(fmt(r.toolCalls), 30) }, 'data-count': r.toolCalls }, fmt(r.toolCalls))),
+      title('', 'things done', hl('for you.')),
       rise(bars(r.topTools.slice(0, 5).map((t) => ({ name: t.name.startsWith('mcp__') ? t.name.split('__').slice(1).join(' · ') : t.name, value: t.count })))),
       rise(h('div', { class: 'grid2' },
         card('Lines added', r.linesAdded), card('Lines removed', r.linesRemoved),
@@ -419,135 +530,177 @@ const DATA = "__WRAPPED_DATA__";
     ];
   });
 
-  // 14. Personal moments
-  add({ name: 'moments', top: true }, () => [
-    rise(h('div', { class: 'kicker' }, 'Moments only you would know')),
+  // 15. Personal moments
+  add({ name: 'moments', theme: 'cream', art: 'blobs', top: true }, () => [
+    kick('Only you would know'),
+    title('', 'We kept', hl('the receipts.')),
     M.first ? rise(h('div', { class: 'card' }, h('div', { class: 'label' }, 'Your first prompt of the year'), h('div', { class: 'quote' }, M.first.text), h('div', { class: 'meta' }, `${dShort(M.first.date)} at ${M.first.time}${M.first.project ? ` in ${M.first.project}` : ''}`))) : null,
-    M.latestNight ? rise(h('div', { class: 'card' }, h('div', { class: 'label' }, 'Your latest-night prompt'), h('div', { class: 'quote' }, M.latestNight.text), h('div', { class: 'meta' }, `${dShort(M.latestNight.date)} at ${M.latestNight.time}`))) : null,
+    M.latestNight ? rise(h('div', { class: 'card pop2' }, h('div', { class: 'label' }, 'Your latest-night prompt'), h('div', { class: 'quote' }, M.latestNight.text), h('div', { class: 'meta' }, `${dShort(M.latestNight.date)} at ${M.latestNight.time}`))) : null,
     M.recentTitles?.length ? rise(h('div', { class: 'card' }, h('div', { class: 'label' }, 'Recent sessions, as Claude titled them'), h('ul', { class: 'clean' }, M.recentTitles.slice(0, 5).map((t) => h('li', {}, t))))) : null,
   ]);
 
-  // 15. Personality reveal
-  add({ name: 'personality', palette: archPalette }, () => [
-    rise(h('div', { class: 'kicker' }, 'Your Claude Code personality')),
-    rise(h('div', { class: 'small' }, `${cap(P.primary.family)} · 1 of 50 types`)),
-    rise(h('div', { class: 'persona-name' }, P.primary.name)),
-    rise(h('h3', {}, P.primary.tagline)),
-    rise(h('div', { class: 'pct' }, h('span', { 'data-count': P.primary.percent }, P.primary.percent), '% match')),
-    rise(h('p', {}, N.personality.why)),
-    P.badges.length ? rise(h('div', { class: 'chips' }, P.badges.map((b) => h('span', { class: 'chip', title: b.why }, b.name)))) : null,
-    rise(h('div', { class: 'card' }, h('div', { class: 'label' }, 'A gentle roast'), h('p', {}, N.personality.roast))),
+  // 16. Personality reveal
+  add({ name: 'personality', theme: 'arch', art: 'rays', ring: '1 of 50 types' }, () => [
+    kick('Your Claude Code personality'),
+    pop(h('div', { class: 'persona-name', style: { 'font-size': sizeFor(P.primary.name, 30) } }, P.primary.name)),
+    rise(h('p', { class: 'lead' }, P.primary.tagline)),
+    rise(h('div', { class: 'sealrow' },
+      h('div', { class: 'seal', 'data-anchor': 'seal' }, h('div', {}, h('b', {}, h('span', { 'data-count': P.primary.percent }, P.primary.percent), '%'), h('i', {}, 'match'))),
+      h('div', { class: 'chips' }, h('span', { class: 'chip solid' }, cap(P.primary.family)), P.badges.map((b) => h('span', { class: 'chip', title: b.why }, b.name))))),
+    rise(h('div', { class: 'card pop2' }, h('div', { class: 'label' }, 'A gentle roast'), h('p', {}, N.personality.roast))),
   ]);
 
-  // 16. Personality deep dive
-  add({ name: 'about-you', palette: [archPalette[1], archPalette[0]], top: true }, () => [
-    rise(h('div', { class: 'kicker' }, `About ${P.primary.name}`)),
-    rise(h('p', { style: { color: '#fff' } }, P.primary.description)),
+  // 16b. Why this type
+  add({ name: 'why-you', theme: 'night', art: 'blobs' }, () => [
+    kick('The evidence'),
+    title('', 'Why', hl(`${P.primary.name}?`)),
+    rise(h('p', { class: 'lead' }, N.personality.why)),
+    rise(h('div', { class: 'card' }, h('div', { class: 'label' }, 'Your closest types'),
+      bars([P.primary, ...P.runnersUp].map((r) => ({ name: r.name, value: r.percent, label: `${r.percent}% match` })), 100))),
+  ]);
+
+  // 17. Personality deep dive
+  add({ name: 'about-you', theme: 'arch2', art: 'waves', top: true }, () => [
+    kick(`About ${P.primary.name}`),
+    rise(h('p', { style: { color: 'var(--ink)' } }, P.primary.description)),
     rise(h('div', { class: 'grid2' },
       h('div', { class: 'card' }, h('div', { class: 'label' }, 'Strengths'), h('ul', { class: 'clean' }, P.primary.strengths.map((s) => h('li', {}, s)))),
       h('div', { class: 'card' }, h('div', { class: 'label' }, 'Blind spots'), h('ul', { class: 'clean' }, P.primary.blindSpots.map((s) => h('li', {}, s)))))),
-    rise(h('div', { class: 'card' }, h('div', { class: 'label' }, 'Your superpower'), h('p', {}, P.primary.superpower))),
-    rise(h('p', { class: 'small' }, `Vibe: ${P.primary.famousVibe}. Also in you: ${P.runnersUp.map((r) => `${r.name} (${r.percent}%)`).join(' and ')}.`)),
+    rise(h('div', { class: 'card pop2' }, h('div', { class: 'label' }, 'Your superpower'), h('p', {}, P.primary.superpower))),
+    rise(h('p', { class: 'small' }, `Vibe: ${P.primary.famousVibe}.`)),
   ]);
 
-  // 17. Goals
-  add({ name: 'goals', top: true }, () => [
-    rise(h('div', { class: 'kicker' }, `Where you're heading in ${Number(F.window.label) + 1}`)),
-    rise(h('h2', {}, 'Your data has a few predictions.')),
-    N.goals.map((g, i) => rise(h('div', { class: 'goal' }, h('div', { class: 'n' }, `GOAL ${i + 1}`), h('h3', {}, g.title), h('div', { class: 'why' }, g.why), h('div', { class: 'step' }, `First step: ${g.firstStep}`)))),
+  // 18. Goals
+  add({ name: 'goals', theme: 'violet', art: 'corner', top: true }, () => [
+    kick(`${Number(YEAR) + 1}, called it`),
+    title('', 'Three things your data', hl('sees coming.')),
+    N.goals.map((g, i) => rise(h('div', { class: 'card goal' }, h('div', { class: 'n' }, `0${i + 1}`), h('div', { class: 'gbody' }, h('h3', {}, g.title), h('div', { class: 'why' }, g.why), h('div', { class: 'step' }, h('b', {}, 'First step'), g.firstStep))))),
   ]);
 
-  // 18. Tips, three on the first screen and the rest on a second.
-  const tipEl = (t) => rise(h('div', { class: 'tip' }, h('h3', {}, t.title), h('div', { class: 'ev' }, t.evidence), h('p', {}, t.tip)));
+  // 19. Tips, three on the first screen and the rest on a second.
+  const tipEl = (t) => rise(h('div', { class: 'card tip' }, h('h3', {}, t.title), h('div', { class: 'ev' }, t.evidence), h('p', {}, t.tip)));
   const firstTips = Math.min(3, N.tips.length);
-  add({ name: 'tips', top: true }, () => [
-    rise(h('div', { class: 'kicker' }, 'Use Claude Code better')),
-    rise(h('h2', {}, `${N.tips.length} upgrades picked from your own habits.`)),
+  const moreTips = N.tips.length - firstTips;
+  add({ name: 'tips', theme: 'teal', art: 'waves', top: true }, () => [
+    kick('Level up'),
+    title('', hl(`${N.tips.length} upgrades`), 'from your own habits.'),
     N.tips.slice(0, firstTips).map(tipEl),
   ]);
-  if (N.tips.length > firstTips) add({ name: 'tips-2', top: true, palette: ['#1e3c72', '#e2582b'] }, () => [
-    rise(h('div', { class: 'kicker' }, 'Use Claude Code better')),
-    rise(h('h2', {}, N.tips.length - firstTips === 1 ? 'And one more.' : `And ${N.tips.length - firstTips === 2 ? 'two' : N.tips.length - firstTips} more.`)),
+  if (moreTips > 0) add({ name: 'tips-2', theme: 'ember', art: 'waves', top: true }, () => [
+    kick('Level up'),
+    title('', 'And', hl(moreTips === 1 ? 'one more.' : moreTips === 2 ? 'two more.' : `${moreTips} more.`)),
     N.tips.slice(firstTips).map(tipEl),
   ]);
 
-  // 19. Share card, video and downloads
-  add({ name: 'share', palette: archPalette }, () => {
+  // 20. Share card, video and downloads
+  add({ name: 'share', theme: 'arch', art: 'share' }, () => {
     const canvas = h('canvas', { class: 'share', width: 1080, height: 1920, 'aria-label': 'Your shareable Wrapped card' });
     requestAnimationFrame(() => drawShareCard(canvas));
-    const shareText = `My ${F.window.label} in Claude Code: ${fmt(F.totals.prompts)} prompts, ${F.totals.activeDays} active days, a ${F.streak.longest}-day streak. I'm ${P.primary.name} (${P.primary.percent}% match).`;
+    const shareText = `My ${YEAR} in Claude Code: ${fmt(F.totals.prompts)} prompts, ${F.totals.activeDays} active days, a ${F.streak.longest}-day streak. I'm ${P.primary.name} (${P.primary.percent}% match).`;
     const copy = (e) => { navigator.clipboard?.writeText(shareText).then(() => { e.target.textContent = 'Copied'; }); };
     const btn = (label, ghost, fn) => h('button', { class: 'btn' + (ghost ? ' ghost' : ''), onclick: (e) => { e.stopPropagation(); fn(e); } }, label);
     return [
-      rise(h('div', { class: 'kicker' }, 'Share it')),
+      kick('Show it off'),
       rise(canvas),
       rise(h('div', { class: 'actions', style: { 'justify-content': 'center' } },
         btn('Download video', false, () => makeReel()),
-        btn('Card PNG', true, () => canvas.toBlob((blob) => saveBlob(blob, `claude-wrapped-${F.window.label}-card.png`))),
+        btn('Card PNG', true, () => canvas.toBlob((blob) => saveBlob(blob, `claude-wrapped-${YEAR}-card.png`))),
         btn('Copy text', true, copy))),
       rise(h('p', { class: 'small', style: { 'text-align': 'center' } }, 'The card shows no prompt text and no project names. The video and the screen PNGs show everything on these slides, so look them over before you post. ' + N.closing)),
     ];
   });
 
-  let gi = 0;
-  for (const s of slides) s.pal = s.opts.palette || G[gi++ % G.length];
-
-  // ---------- Share card drawing ----------
+  // ---------- Share card drawing (1080x1920) ----------
+  function roundRect(ctx, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   function drawShareCard(cv) {
     const ctx = cv.getContext('2d');
-    const W = cv.width, H = cv.height;
-    const g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, archPalette[0]); g.addColorStop(1, archPalette[1]);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(0, 0, W, H);
-    const font = (w, s) => `${w} ${s}px ${getComputedStyle(document.body).fontFamily}`;
-    const wrap = (text, x, y, maxW, lh) => {
-      const words = String(text).split(/\s+/); let line = '';
-      for (const w of words) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line, x, y); y += lh; line = w; } else line = t; }
-      if (line) ctx.fillText(line, x, y); return y + lh;
+    const W = cv.width, H = cv.height, u = W / 450, th = TH.arch;
+    const body = getComputedStyle(document.body).fontFamily;
+    const font = (w, s) => `${w} ${s * u}px ${body}`;
+    const disp = (s) => `900 ${s * u}px ${DISPLAY}`;
+    const X = 36 * u, CW = W - 2 * X;
+    const seal = { x: (W - 86 * u) / W, y: (112 * u) / H, r: (52 * u) / W };
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+    Art.card(ctx, W, H, 3.2, { seal });
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    // Label
+    ctx.font = font(800, 11.5);
+    const label = `MY ${YEAR} IN CLAUDE CODE`;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = `${1.4 * u}px`;
+    const lw = ctx.measureText(label).width + 24 * u;
+    ctx.fillStyle = th.ink; roundRect(ctx, X, 62 * u, lw, 27 * u, 14 * u); ctx.fill();
+    ctx.fillStyle = th.bg; ctx.fillText(label, X + 12 * u, 80.5 * u);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    // Seal text
+    ctx.textAlign = 'center'; ctx.fillStyle = th.accentInk;
+    ctx.font = disp(31); ctx.fillText(`${P.primary.percent}%`, seal.x * W, seal.y * H + 6 * u);
+    ctx.font = font(800, 8.5); ctx.fillText('MATCH', seal.x * W, seal.y * H + 19 * u);
+    ctx.textAlign = 'left';
+    // Name, sized to the longest word, shrunk until the rest of the card fits below it
+    const words = String(P.primary.name).toUpperCase().split(/\s+/);
+    const wrap = (text, x, y, maxW, lh, draw = true) => {
+      let line = '';
+      for (const w of String(text).split(/\s+/)) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { if (draw) ctx.fillText(line, x, y); y += lh; line = w; } else line = t; }
+      if (line && draw) ctx.fillText(line, x, y);
+      return y;
     };
-    ctx.fillStyle = '#fff'; ctx.textBaseline = 'alphabetic';
-    ctx.font = font(700, 36); ctx.globalAlpha = .8; ctx.fillText(`MY ${F.window.label} IN CLAUDE CODE`, 80, 150); ctx.globalAlpha = 1;
-    ctx.font = font(600, 44); ctx.fillText("I'm", 80, 300);
-    ctx.font = font(900, 120);
-    let y = wrap(P.primary.name, 80, 420, W - 160, 120);
-    ctx.font = font(600, 46); ctx.globalAlpha = .9; y = wrap(P.primary.tagline, 80, y + 10, W - 160, 58); ctx.globalAlpha = 1;
-    ctx.fillStyle = 'rgba(0,0,0,.25)'; roundRect(ctx, 80, y + 10, 300, 76, 38); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = font(800, 40); ctx.fillText(`${P.primary.percent}% match`, 112, y + 62);
-    const stats = [['Prompts', fmt(F.totals.prompts)], ['Active days', fmt(F.totals.activeDays)], ['Longest streak', `${F.streak.longest} days`], ['Peak hour', hourLabel(M.peakHour)]];
-    const sy = 1060;
+    let size = Math.min(150, CW / u / emWidth(P.primary.name));
+    const layout = (draw) => {
+      ctx.fillStyle = th.ink;
+      ctx.font = font(700, 22); if (draw) ctx.fillText("I'm", X, 150 * u);
+      ctx.font = disp(size);
+      let y = (182 + size * 0.72) * u;
+      const lines = []; let line = '';
+      for (const w of words) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > CW && line) { lines.push(line); line = w; } else line = t; }
+      if (line) lines.push(line);
+      lines.forEach((l, i) => { if (draw) ctx.fillText(l, X, y + i * size * 0.86 * u); });
+      y += (lines.length - 1) * size * 0.86 * u;
+      ctx.font = font(650, 18); ctx.globalAlpha = 0.9;
+      y = wrap(P.primary.tagline, X, y + 34 * u, CW, 24 * u, draw);
+      ctx.globalAlpha = 1;
+      return y;
+    };
+    while (size > 52 && layout(false) > 404 * u) size -= 6;
+    let y = Math.max(layout(true) + 26 * u, 424 * u);
+    // Stats
+    const stats = [['Prompts', fmt(F.totals.prompts)], ['Peak hour', hourLabel(M.peakHour)], ['Active days', fmt(F.totals.activeDays)], ['Longest streak', `${F.streak.longest} days`]];
+    const cw2 = (CW - 10 * u) / 2, ch = 78 * u;
     stats.forEach(([l, v], i) => {
-      const x = 80 + (i % 2) * 470, yy = sy + Math.floor(i / 2) * 190;
-      ctx.fillStyle = 'rgba(255,255,255,.14)'; roundRect(ctx, x, yy, 450, 165, 32); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = font(700, 30); ctx.fillText(l.toUpperCase(), x + 36, yy + 58);
-      ctx.fillStyle = '#fff'; ctx.font = font(850, 64); ctx.fillText(v, x + 36, yy + 132);
+      const x = X + (i % 2) * (cw2 + 10 * u), yy = y + Math.floor(i / 2) * (ch + 10 * u);
+      ctx.fillStyle = th.card; roundRect(ctx, x, yy, cw2, ch, 18 * u); ctx.fill();
+      ctx.fillStyle = rgba(th.cardInk, 0.6); ctx.font = font(800, 10.5); ctx.fillText(l.toUpperCase(), x + 14 * u, yy + 24 * u);
+      ctx.fillStyle = th.cardInk; ctx.font = disp(38); ctx.fillText(String(v).toUpperCase(), x + 14 * u, yy + 62 * u);
     });
+    y += 2 * ch + 22 * u;
+    // Half a year of activity
+    const cell = 11 * u, gap = 3 * u, pad = 12 * u;
+    ctx.fillStyle = th.card; roundRect(ctx, X, y, CW, 7 * (cell + gap) - gap + 2 * pad, 18 * u); ctx.fill();
     const end = new Date(F.window.to); end.setHours(12, 0, 0, 0);
-    const start = new Date(end); start.setDate(start.getDate() - 7 * 26 + 1); start.setDate(start.getDate() - start.getDay());
+    const start = new Date(end); start.setDate(start.getDate() - 7 * 25 + 1); start.setDate(start.getDate() - start.getDay());
     const vals = Object.values(F.daily).sort((a, b) => a - b); const q = (p) => vals[Math.floor(p * (vals.length - 1))] || 1;
     const lv = [q(.25), q(.5), q(.75), q(.92)];
-    const cell = 26, gap = 7, hy = 1480;
     const d = new Date(start);
-    for (let w = 0; w < 27; w++) for (let day = 0; day < 7; day++) {
+    for (let w = 0; w < 26; w++) for (let day = 0; day < 7; day++) {
       if (d > end) break;
       const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       const v = F.daily[key] || 0; const l = v === 0 ? 0 : 1 + lv.filter((x) => v > x).length;
-      ctx.fillStyle = `rgba(255,255,255,${[0.12, 0.32, 0.52, 0.74, 0.9, 1][l]})`;
-      roundRect(ctx, 80 + w * (cell + gap), hy + day * (cell + gap), cell, cell, 6); ctx.fill();
+      ctx.fillStyle = rgba(th.accent, [0.12, 0.34, 0.54, 0.74, 0.9, 1][l]);
+      roundRect(ctx, X + pad + w * (cell + gap), y + pad + day * (cell + gap), cell, cell, 2.5 * u); ctx.fill();
       d.setDate(d.getDate() + 1);
     }
-    ctx.font = font(700, 34); let bx = 80; const by = 1790;
+    y += 7 * (cell + gap) - gap + 2 * pad + 14 * u;
+    // Badges
+    ctx.font = font(700, 13.5); let bx = X;
     for (const b of P.badges.slice(0, 3)) {
-      const tw = ctx.measureText(b.name).width + 48; if (bx + tw > W - 80) break;
-      ctx.fillStyle = 'rgba(255,255,255,.2)'; roundRect(ctx, bx, by - 46, tw, 64, 32); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.fillText(b.name, bx + 24, by); bx += tw + 16;
+      const tw = ctx.measureText(b.name).width + 24 * u; if (bx + tw > W - X) break;
+      ctx.fillStyle = th.ink; roundRect(ctx, bx, y, tw, 30 * u, 15 * u); ctx.fill();
+      ctx.fillStyle = th.bg; ctx.fillText(b.name, bx + 12 * u, y + 20 * u); bx += tw + 8 * u;
     }
   }
-  function roundRect(ctx, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
   // ---------- Music: an original loop generated live with the Web Audio API ----------
   // Tempo and key follow the personality family; the arpeggio pattern comes from the archetype.
-  const SCENE = { intro: 0, numbers: 1, calendar: 1, streaks: 2, rhythm: 2, chapters: 1, 'chapters-2': 1, projects: 2, words: 2, style: 2, commands: 2, connectors: 2, models: 2, tools: 2, moments: 1, personality: 3, 'about-you': 2, goals: 2, tips: 1, 'tips-2': 1, share: 3 };
+  const SCENE = { intro: 0, numbers: 1, calendar: 1, streaks: 2, rhythm: 2, chapters: 1, 'chapters-2': 1, projects: 2, words: 2, style: 2, commands: 2, connectors: 2, models: 2, tools: 2, moments: 1, personality: 3, 'why-you': 2, 'about-you': 2, goals: 2, tips: 1, 'tips-2': 1, share: 3 };
   const levelOf = (i) => SCENE[slides[i]?.opts.name] ?? 1;
   const Music = (() => {
     const FAM = {
@@ -711,16 +864,256 @@ const DATA = "__WRAPPED_DATA__";
     };
   })();
 
+  // ---------- Art: the moving backdrop, drawn on a canvas ----------
+  // One painter serves the live page, the PNG export and the video, so all three look the same.
+  // Everything is sized in units of 1/450 of the frame width, and positioned by fractions of the frame.
+  const Art = (() => {
+    const widths = new Map();
+    // Width of one display-type character at 100px, measured once.
+    const cw = (ch) => { let w = widths.get(ch); if (w === undefined) { meas.font = `900 100px ${DISPLAY}`; w = meas.measureText(ch).width; widths.set(ch, w); } return w; };
+    const textW = (s, px) => { let w = 0; for (const ch of s) w += cw(ch); return (w * px) / 100; };
+
+    function pen(c, W, H, t) {
+      const u = W / 450;
+      const p = {
+        W, H, u, t, D: Math.hypot(W, H),
+        // A slow drift, different for every seed.
+        wob: (seed, amp = 8, speed = 1) => Math.sin(t * 0.5 * speed + seed * 2.1) * amp * u,
+        fill(color) { c.fillStyle = color; c.fillRect(0, 0, W, H); },
+        disc(x, y, r, color) { c.fillStyle = color; c.beginPath(); c.arc(x, y, Math.max(0, r), 0, TAU); c.fill(); },
+        arc(x, y, r, lw, a0, a1, color) { c.strokeStyle = color; c.lineWidth = lw; c.lineCap = 'round'; c.beginPath(); c.arc(x, y, Math.max(0, r), a0, a1); c.stroke(); },
+        // Rings that drift outward from a point, fading in and out as they go.
+        ripples(x, y, r0, r1, n, lw, color, phase) {
+          c.strokeStyle = color; c.lineWidth = lw;
+          for (let k = 0; k < n; k++) {
+            const f = ((((k + phase) % n) + n) % n) / n;
+            c.globalAlpha = Math.min(1, f * 5, (1 - f) * 4);
+            c.beginPath(); c.arc(x, y, r0 + f * (r1 - r0), 0, TAU); c.stroke();
+          }
+          c.globalAlpha = 1;
+        },
+        // A soft shape whose edge slowly ripples.
+        blob(x, y, r, color, lobes, amp, phase) {
+          c.fillStyle = color; c.beginPath();
+          for (let i = 0; i <= 72; i++) {
+            const a = (i / 72) * TAU, rr = r * (1 + amp * Math.sin(lobes * a + phase) + amp * 0.6 * Math.sin((lobes + 2) * a - phase * 1.4));
+            const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr;
+            if (i) c.lineTo(px, py); else c.moveTo(px, py);
+          }
+          c.closePath(); c.fill();
+        },
+        burst(x, y, r, n, depth, color, rot) {
+          c.fillStyle = color; c.beginPath();
+          for (let i = 0; i < n * 2; i++) {
+            const a = rot + (i / (n * 2)) * TAU, rr = i % 2 ? r * (1 - depth) : r;
+            const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr;
+            if (i) c.lineTo(px, py); else c.moveTo(px, py);
+          }
+          c.closePath(); c.fill();
+        },
+        rays(x, y, R, n, color, rot) {
+          c.fillStyle = color; c.beginPath();
+          for (let i = 0; i < n; i++) { const a0 = rot + (i / n) * TAU; c.moveTo(x, y); c.arc(x, y, R, a0, a0 + TAU / n / 2); c.closePath(); }
+          c.fill();
+        },
+        wave(y, amp, len, color, phase) {
+          c.fillStyle = color; c.beginPath(); c.moveTo(0, H + 1);
+          for (let x = 0; x <= W + 8; x += 8) c.lineTo(x, y + Math.sin((x / len) * TAU + phase) * amp);
+          c.lineTo(W, H + 1); c.closePath(); c.fill();
+        },
+        // A field of dots that slides slowly on the diagonal.
+        dotField(gap, r, color, shift) {
+          const o = ((shift % gap) + gap) % gap;
+          c.fillStyle = color; c.beginPath();
+          for (let y = o - gap; y < H + gap; y += gap) for (let x = o - gap; x < W + gap; x += gap) { c.moveTo(x + r, y); c.arc(x, y, r, 0, TAU); }
+          c.fill();
+        },
+        ticks(x, y, r, n, len, lw, color, rot) {
+          c.strokeStyle = color; c.lineWidth = lw; c.lineCap = 'butt'; c.beginPath();
+          for (let i = 0; i < n; i++) { const a = rot + (i / n) * TAU, ca = Math.cos(a), sa = Math.sin(a), l = i % 5 ? len * 0.5 : len; c.moveTo(x + ca * r, y + sa * r); c.lineTo(x + ca * (r + l), y + sa * (r + l)); }
+          c.stroke();
+        },
+        // Text set around a circle. Spacing is adjusted so the phrase repeats a whole number of times.
+        ring(x, y, r, text, px, color, rot) {
+          const phrase = String(text || '').toUpperCase().trim() + ' • ';
+          if (phrase.length < 4 || r <= 0 || px <= 0) return;
+          const track = px * 0.07;
+          const pw = textW(phrase, px) + track * phrase.length;
+          const n = Math.max(1, Math.round((TAU * r) / pw)), k = (TAU * r) / (n * pw);
+          if (k < 0.86) return p.ring(x, y, r, text, px * k, color, rot);
+          c.save(); c.translate(x, y); c.rotate(rot);
+          c.fillStyle = color; c.font = `900 ${px}px ${DISPLAY}`; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+          for (let j = 0; j < n; j++) for (const ch of phrase) { const half = (((cw(ch) * px) / 100 + track) * k) / r / 2; c.rotate(half); c.fillText(ch, 0, -r); c.rotate(half); }
+          c.restore();
+        },
+        // A row of giant type sliding sideways.
+        marquee(y, text, px, color, offset) {
+          const phrase = String(text).toUpperCase() + '   ';
+          const pw = textW(phrase, px);
+          if (pw <= 0) return;
+          c.font = `900 ${px}px ${DISPLAY}`; c.fillStyle = color; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+          for (let x = -((((offset % pw) + pw) % pw)); x < W; x += pw) c.fillText(phrase, x, y);
+        },
+      };
+      return p;
+    }
+    // Where a hero element sits on the frame (measured from the page), or a default.
+    const at = (p, an, name, d) => { const a = (an && an[name]) || d; return { x: a.x * p.W, y: a.y * p.H, r: a.r * p.W }; };
+
+    const comps = {
+      // A disc with text running round it, behind a hero number.
+      orbit(p, th, s, an) {
+        const { W, H, u, t } = p, d = at(p, an, 'dial', { x: 0.5, y: 0.33, r: 0.31 });
+        p.fill(th.bg);
+        p.rays(d.x, d.y, p.D, 16, th.bg2, t * 0.025);
+        p.disc(W * 1.03 + p.wob(1), H * 0.97 + p.wob(2), 78 * u, th.c2);
+        p.blob(-12 * u, H * 1.0 + p.wob(3, 6), 60 * u, th.c3, 3, 0.07, t * 0.5);
+        p.disc(d.x, d.y, d.r, th.c1);
+        p.ring(d.x, d.y, d.r * 0.82, s.opts.ring, d.r * 0.125, th.on1, t * 0.16);
+        p.burst(d.x + d.r * 0.76, d.y + d.r * 0.74, 28 * u, 12, 0.3, th.c2, t * 0.35);
+      },
+      // The same disc as a clock: a bezel of ticks and a marker that laps it.
+      clock(p, th, s, an) {
+        const { W, H, u, t } = p, d = at(p, an, 'dial', { x: 0.5, y: 0.33, r: 0.31 });
+        p.fill(th.bg);
+        p.ripples(d.x, d.y, d.r * 1.2, p.D * 0.9, 7, 2 * u, th.bg2, t * 0.22);
+        p.disc(-10 * u + p.wob(1), H * 1.0, 72 * u, th.c2);
+        p.disc(W * 1.05, H * 0.97 + p.wob(2, 6), 50 * u, th.c3);
+        p.ticks(d.x, d.y, d.r * 1.05, 60, 11 * u, 2.4 * u, th.ink, t * 0.02);
+        p.disc(d.x, d.y, d.r, th.c1);
+        p.ring(d.x, d.y, d.r * 0.82, s.opts.ring, d.r * 0.125, th.on1, t * 0.16);
+        const a = t * (TAU / 14) - TAU / 4, rr = d.r * 1.05 + 5.5 * u;
+        p.disc(d.x + Math.cos(a) * rr, d.y + Math.sin(a) * rr, 9 * u, th.c2);
+      },
+      // An open ring of text with two arcs chasing each other round it.
+      halo(p, th, s, an) {
+        const { W, H, u, t } = p, d = at(p, an, 'dial', { x: 0.5, y: 0.33, r: 0.31 });
+        p.fill(th.bg);
+        p.ripples(d.x, d.y, d.r * 1.15, p.D * 0.95, 7, 16 * u, th.bg2, t * 0.25);
+        p.disc(W * 1.02 + p.wob(1), H * 0.99, 74 * u, th.c2);
+        p.blob(-16 * u, H * 1.0 + p.wob(2, 6), 60 * u, th.c3, 4, 0.08, t * 0.5);
+        p.arc(d.x, d.y, d.r * 1.0, 13 * u, t * 0.45, t * 0.45 + 2.3, th.c1);
+        p.arc(d.x, d.y, d.r * 1.0, 13 * u, t * 0.45 + 3.3, t * 0.45 + 4.5, th.c2);
+        p.ring(d.x, d.y, d.r * 0.76, s.opts.ring, d.r * 0.13, th.ink, -t * 0.16);
+      },
+      // Rows of giant tone-on-tone type sliding past each other.
+      bigtype(p, th, s) {
+        const { W, H, u, t } = p;
+        p.fill(th.bg);
+        [0.2, 0.46, 0.72, 0.98].forEach((fy, i) => p.marquee(H * fy, s.opts.big || 'Wrapped', 190 * u, th.bg2, (i % 2 ? -1 : 1) * t * 24 * u + i * 150 * u));
+        p.disc(W * 1.09 + p.wob(1, 5), H * 0.2 + p.wob(2), 70 * u, th.c1);
+        p.blob(-8 * u, H * 1.0 + p.wob(3, 6), 72 * u, th.c2, 4, 0.08, t * 0.5);
+        p.burst(W * 0.93, H * 0.93 + p.wob(4, 5), 28 * u, 14, 0.26, th.c3, t * 0.3);
+      },
+      // Soft shapes leaning in from the corners.
+      blobs(p, th) {
+        const { W, H, u, t } = p;
+        p.fill(th.bg);
+        p.rays(W * 1.05, H * 0.18, p.D, 18, th.bg2, -t * 0.02);
+        p.blob(W * 1.12, H * 0.19 + p.wob(1, 10), 82 * u, th.c1, 3, 0.09, t * 0.45);
+        p.blob(-6 * u, H * 1.01 + p.wob(2, 6), 72 * u, th.c2, 4, 0.08, -t * 0.4);
+        p.disc(W * 0.93 + p.wob(3, 6), H * 0.96, 24 * u, th.c3);
+      },
+      // Three bands of color rolling along the bottom, for the screens with the most text.
+      waves(p, th) {
+        const { W, H, u, t } = p;
+        p.fill(th.bg);
+        p.disc(W * 1.08, H * 0.17 + p.wob(1), 58 * u, th.c1);
+        // The top crest stays under the text area (the bottom 80px of a screen belong to the controls).
+        p.wave(H - 58 * u, 8 * u, 240 * u, th.c2, t * 0.7);
+        p.wave(H - 38 * u, 7 * u, 190 * u, th.c1, -t * 0.55 + 1.3);
+        p.wave(H - 18 * u, 6 * u, 150 * u, th.c3, t * 0.45 + 2.6);
+      },
+      // Ripples and bands coming out of the bottom corner.
+      corner(p, th) {
+        const { W, H, u, t } = p;
+        p.fill(th.bg);
+        p.ripples(W, H, 110 * u, p.D, 8, 14 * u, th.bg2, t * 0.28);
+        p.arc(W, H, 96 * u, 18 * u, 0, TAU, th.c2);
+        p.arc(W, H, 66 * u, 18 * u, 0, TAU, th.c1);
+        p.disc(W, H, 44 * u, th.c3);
+        p.blob(-10 * u, H * 1.0 + p.wob(1, 6), 62 * u, th.c1, 3, 0.09, t * 0.5);
+      },
+      // A drifting field of dots with shapes at the edges.
+      dots(p, th) {
+        const { W, H, u, t } = p;
+        p.fill(th.bg);
+        p.dotField(22 * u, 2.2 * u, th.bg2, t * 7 * u);
+        p.disc(W * 1.09 + p.wob(1, 5), H * 0.2 + p.wob(2), 68 * u, th.c1);
+        p.blob(-10 * u, H * 1.0 + p.wob(3, 6), 72 * u, th.c2, 5, 0.07, t * 0.45);
+        p.burst(W * 0.92, H * 0.94, 28 * u, 12, 0.3, th.c3, -t * 0.3);
+      },
+      // The reveal: rays turning behind the name, and a seal with text round it.
+      rays(p, th, s, an) {
+        const { W, H, u, t } = p, d = at(p, an, 'seal', { x: 0.82, y: 0.2, r: 0.115 });
+        p.fill(th.bg);
+        p.rays(d.x, d.y, p.D, 20, th.bg2, t * 0.04);
+        p.disc(-12 * u + p.wob(1), H * 1.0, 76 * u, th.c1);
+        p.disc(W * 0.95 + p.wob(2, 6), H * 0.96, 28 * u, th.c2);
+        comps.seal(p, th, s, d);
+      },
+      seal(p, th, s, d) {
+        p.burst(d.x, d.y, d.r * 1.17, 18, 0.11, th.accent, p.t * 0.22);
+        p.ring(d.x, d.y, d.r * 0.74, s.opts.ring, d.r * 0.2, th.accentInk, -p.t * 0.45);
+      },
+      share(p, th) {
+        const { W, H, u, t } = p;
+        p.fill(th.bg);
+        p.rays(W * 0.5, H * 0.42, p.D, 20, th.bg2, t * 0.03);
+        p.disc(W * 1.03 + p.wob(1), H * 0.14, 62 * u, th.c1);
+        p.blob(-10 * u, H * 1.0 + p.wob(2, 6), 74 * u, th.c2, 4, 0.08, t * 0.45);
+        p.burst(W * 0.92, H * 0.94, 28 * u, 12, 0.3, th.accent, t * 0.3);
+      },
+    };
+
+    function paint(c, W, H, i, t, an) {
+      const s = slides[i];
+      c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
+      (comps[s.opts.art] || comps.blobs)(pen(c, W, H, t), s.th, s, an || s.anchors);
+    }
+    const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 4);
+    return {
+      paint,
+      // Slide change: two bands of the next screen's colors sweep across, then the next backdrop itself.
+      sweep(c, W, H, from, to, prog, t, dir, anFrom, anTo) {
+        paint(c, W, H, from, t, anFrom);
+        const th = slides[to].th;
+        [th.c2, th.c1, null].forEach((color, k) => {
+          const e = ease(prog * 1.3 - k * 0.15), tilt = H * 0.1 * (1 - e);
+          c.save(); c.beginPath();
+          if (dir > 0) { const y = H * (1 - e); c.moveTo(0, y + tilt); c.lineTo(W, y - tilt); c.lineTo(W, H + 1); c.lineTo(0, H + 1); }
+          else { const y = H * e; c.moveTo(0, -1); c.lineTo(W, -1); c.lineTo(W, y + tilt); c.lineTo(0, y - tilt); }
+          c.closePath();
+          if (color) { c.fillStyle = color; c.fill(); } else { c.clip(); paint(c, W, H, to, t, anTo); }
+          c.restore();
+        });
+      },
+      // Backdrop of the share card.
+      card(c, W, H, t, an) {
+        const th = TH.arch, p = pen(c, W, H, t), u = p.u, d = at(p, an, 'seal', { x: 0.8, y: 0.14, r: 0.115 });
+        p.fill(th.bg);
+        p.rays(d.x, d.y, p.D, 20, th.bg2, 0.2);
+        p.disc(W * 1.1, H * 0.61, 112 * u, th.c1);
+        p.blob(-20 * u, H * 1.0, 130 * u, th.c2, 4, 0.08, 1.2);
+        comps.seal(p, th, { opts: { ring: '1 of 50 types' } }, d);
+      },
+    };
+  })();
+
   // ---------- Story player ----------
   const stage = document.getElementById('stage');
   const root = document.getElementById('slides');
   const progress = document.getElementById('progress');
-  document.getElementById('brandYear').textContent = F.window.label;
+  const artCv = document.getElementById('art');
+  const actx = artCv.getContext('2d');
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)');
+  const STILL = 3.2; // the moment of the animation used for stills (PNGs and reduced motion)
+  document.getElementById('brandYear').textContent = YEAR;
 
   function buildSlideEl(i, forExport) {
     const s = slides[i];
     riseIndex = 0;
-    const el = h('section', { class: 'slide' + (s.opts.top ? ' top' : '') + (forExport ? ' active' : ''), 'aria-roledescription': 'slide', 'aria-label': `${i + 1} of ${slides.length}`, style: { background: `linear-gradient(160deg, ${s.pal[0]}, ${s.pal[1]})` } });
+    const el = h('section', { class: 'slide' + (s.opts.top ? ' top' : '') + (forExport ? ' active' : ''), 'aria-roledescription': 'slide', 'aria-label': `${i + 1} of ${slides.length}`, style: themeVars(s.th) });
     const box = h('div', { class: 'fit' });
     try { box.append(...s.build().filter(Boolean)); } catch (e) { box.append(h('p', {}, 'This slide could not be drawn from your data.')); console.error(e); }
     el.append(h('div', { class: 'inner' }, box));
@@ -748,6 +1141,18 @@ const DATA = "__WRAPPED_DATA__";
     el.dataset.k = String(k);
     return k;
   }
+  // Where the hero elements ended up, as fractions of the frame, so the backdrop can draw behind them.
+  function anchorsOf(el) {
+    const out = {};
+    el.classList.add('measuring');
+    const R = el.getBoundingClientRect();
+    if (R.width && R.height) el.querySelectorAll('[data-anchor]').forEach((n) => {
+      const r = n.getBoundingClientRect();
+      out[n.dataset.anchor] = { x: (r.left + r.width / 2 - R.left) / R.width, y: (r.top + r.height / 2 - R.top) / R.height, r: r.width / 2 / R.width };
+    });
+    el.classList.remove('measuring');
+    return out;
+  }
 
   const els = slides.map((s, i) => {
     const el = buildSlideEl(i, false);
@@ -755,15 +1160,38 @@ const DATA = "__WRAPPED_DATA__";
     progress.append(h('i', {}, h('b')));
     return el;
   });
-  const fitAll = () => els.forEach(fitSlide);
-  fitAll();
-  document.fonts?.ready.then(fitAll);
-  let resizeTimer;
-  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(fitAll, 120); });
+  const fitAll = () => els.forEach((el, i) => { fitSlide(el); slides[i].anchors = anchorsOf(el); });
 
-  let cur = -1;
+  let cur = -1, sweep = null, raf = 0;
+  function sizeArt() {
+    const d = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(1, Math.round(stage.clientWidth * d)), hh = Math.max(1, Math.round(stage.clientHeight * d));
+    if (artCv.width !== w || artCv.height !== hh) { artCv.width = w; artCv.height = hh; }
+  }
+  // Paints the backdrop, and keeps going while there is something to animate and someone to see it.
+  function paintArt(now) {
+    raf = 0;
+    if (cur < 0) return;
+    const frozen = REDUCE.matches, t = frozen ? STILL : now / 1000;
+    if (sweep) {
+      const prog = (now - sweep.t0) / 620;
+      if (frozen || prog >= 1) sweep = null;
+      else Art.sweep(actx, artCv.width, artCv.height, sweep.from, cur, prog, t, sweep.dir, slides[sweep.from].anchors, slides[cur].anchors);
+    }
+    if (!sweep) Art.paint(actx, artCv.width, artCv.height, cur, t, slides[cur].anchors);
+    if (!frozen && !document.hidden && !overlay.open) raf = requestAnimationFrame(paintArt);
+  }
+  const wake = () => { if (!raf) raf = requestAnimationFrame(paintArt); };
+  const relayout = () => { sizeArt(); fitAll(); wake(); };
+  relayout();
+  document.fonts?.ready.then(relayout);
+  let resizeTimer;
+  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(relayout, 120); });
+  document.addEventListener('visibilitychange', wake);
+  REDUCE.addEventListener?.('change', wake);
+
   const countUp = (el) => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (REDUCE.matches) return;
     el.querySelectorAll('[data-count]').forEach((n) => {
       const target = Number(n.getAttribute('data-count')); if (!Number.isFinite(target) || target < 10) return;
       const t0 = performance.now(), dur = 900;
@@ -778,10 +1206,14 @@ const DATA = "__WRAPPED_DATA__";
     els[cur]?.classList.remove('active');
     cur = i;
     els[cur].classList.add('active');
+    // The frame around the slide (progress, header, buttons) takes the new screen's colors.
+    for (const [k, v] of Object.entries(themeVars(slides[cur].th))) stage.style.setProperty(k, v);
     [...progress.children].forEach((p, j) => { p.className = j < cur ? 'done' : j === cur ? 'now' : ''; });
     document.getElementById('count').textContent = `${cur + 1} / ${els.length}`;
     countUp(els[cur]);
     history.replaceState(null, '', '#' + (cur + 1));
+    sweep = prev >= 0 ? { from: prev, t0: performance.now(), dir: cur > prev ? 1 : -1 } : null;
+    wake();
     Music.scene(levelOf(cur), slides[cur].opts.name === 'personality' && prev >= 0 && levelOf(prev) < 3);
   }
 
@@ -810,20 +1242,23 @@ const DATA = "__WRAPPED_DATA__";
   }
 
   // ---------- Drawing a screen to a 1080x1920 image ----------
-  // The slide is rebuilt in a fixed 9:16 frame, fitted, and drawn through an SVG foreignObject,
-  // so PNGs and video frames look exactly like the page. No libraries, nothing leaves the browser.
+  // The slide's content is rebuilt in a fixed 9:16 frame, fitted, and drawn through an SVG foreignObject
+  // onto a clear background. The backdrop is then painted behind it by the same code the page uses.
+  // No libraries, nothing leaves the browser.
   const EW = 450, EH = 800, OUT_W = 1080, OUT_H = 1920;
   const CSS_TEXT = document.querySelector('style').textContent;
   const exportHost = h('div', { class: 'export-host', 'aria-hidden': 'true' });
   document.body.append(exportHost);
   const shareIndex = slides.findIndex((s) => s.opts.name === 'share');
   const countWords = (el) => { const c = el.cloneNode(true); c.querySelectorAll('svg').forEach((s) => s.remove()); return (c.textContent.match(/\S+/g) || []).length; };
+  const blank = () => { const cv = document.createElement('canvas'); cv.width = OUT_W; cv.height = OUT_H; return cv; };
   async function slideImage(i, { brand = true } = {}) {
-    if (i === shareIndex) { const cv = els[i].querySelector('canvas.share'); drawShareCard(cv); return { img: cv, words: 30 }; }
+    if (i === shareIndex) { const cv = els[i].querySelector('canvas.share'); drawShareCard(cv); return { fg: cv, card: true, anchors: {}, words: 30 }; }
     const slide = buildSlideEl(i, true);
-    const frame = h('div', { class: 'stage export' }, brand ? h('div', { class: 'brand' }, h('span', {}, 'Claude Code Wrapped'), h('span', {}, F.window.label)) : null, slide);
+    const frame = h('div', { class: 'stage export', style: themeVars(slides[i].th) }, brand ? h('div', { class: 'brand' }, h('span', {}, 'Claude Code Wrapped'), h('span', {}, YEAR)) : null, slide);
     exportHost.replaceChildren(frame);
     fitSlide(slide);
+    const anchors = anchorsOf(slide);
     const words = countWords(slide);
     frame.querySelectorAll('canvas').forEach((cv) => cv.replaceWith(h('img', { src: cv.toDataURL(), class: cv.getAttribute('class') || '' })));
     const markup = new XMLSerializer().serializeToString(frame);
@@ -833,11 +1268,19 @@ const DATA = "__WRAPPED_DATA__";
     const img = new Image();
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     if (img.decode) await img.decode(); else await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
-    const cv = document.createElement('canvas'); cv.width = OUT_W; cv.height = OUT_H;
-    const c = cv.getContext('2d');
+    const cv = blank(), c = cv.getContext('2d');
     c.drawImage(img, 0, 0, OUT_W, OUT_H);
     c.getImageData(0, 0, 1, 1); // throws a SecurityError if the browser refuses to export the drawing
-    return { img: cv, words };
+    return { fg: cv, card: false, anchors, words };
+  }
+  // A finished still: the backdrop with the screen's content on top.
+  function still(i, shot) {
+    if (shot.card) return shot.fg;
+    const cv = blank(), c = cv.getContext('2d');
+    Art.paint(c, OUT_W, OUT_H, i, STILL, shot.anchors);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
+    c.drawImage(shot.fg, 0, 0);
+    return cv;
   }
 
   let busy = false;
@@ -845,9 +1288,9 @@ const DATA = "__WRAPPED_DATA__";
     if (busy) return;
     busy = true; saveBtn.disabled = true;
     try {
-      const shot = await slideImage(i);
-      const blob = await new Promise((res, rej) => shot.img.toBlob((b) => (b ? res(b) : rej(new Error('empty image'))), 'image/png'));
-      const name = i === shareIndex ? `claude-wrapped-${F.window.label}-card.png` : `claude-wrapped-${F.window.label}-${String(i + 1).padStart(2, '0')}-${slides[i].opts.name}.png`;
+      const cv = still(i, await slideImage(i));
+      const blob = await new Promise((res, rej) => cv.toBlob((b) => (b ? res(b) : rej(new Error('empty image'))), 'image/png'));
+      const name = i === shareIndex ? `claude-wrapped-${YEAR}-card.png` : `claude-wrapped-${YEAR}-${String(i + 1).padStart(2, '0')}-${slides[i].opts.name}.png`;
       saveBlob(blob, name);
       toast('Saved this screen as a PNG.');
     } catch (e) {
@@ -856,25 +1299,25 @@ const DATA = "__WRAPPED_DATA__";
     } finally { busy = false; saveBtn.disabled = false; }
   }
 
-  // ---------- The reel: every screen, crossfaded, with the music, recorded to a video ----------
+  // ---------- The reel: every screen with its moving backdrop and the music, recorded to a video ----------
   const overlay = (() => {
     const canvas = h('canvas', { class: 'ov-canvas', width: OUT_W, height: OUT_H });
     const fill = h('b');
-    const title = h('h3', {}, 'Making your reel');
+    const head = h('h3', {}, 'Making your reel');
     const status = h('p', { class: 'small' });
     const actions = h('div', { class: 'actions', style: { 'justify-content': 'center' } });
-    const el = h('div', { class: 'overlay', hidden: '', onclick: (e) => e.stopPropagation() }, h('div', { class: 'ov-card' }, title, canvas, h('div', { class: 'ov-bar' }, fill), status, actions));
+    const el = h('div', { class: 'overlay', hidden: '', onclick: (e) => e.stopPropagation() }, h('div', { class: 'ov-card' }, head, canvas, h('div', { class: 'ov-bar' }, fill), status, actions));
     stage.append(el);
     let cancelled = false;
     const api = {
       canvas,
       get open() { return !el.hidden; },
       get cancelled() { return cancelled; },
-      show() { cancelled = false; title.textContent = 'Making your reel'; status.textContent = ''; el.hidden = false; api.progress(0); api.buttons([['Cancel', () => { cancelled = true; }, true]]); },
-      close() { el.hidden = true; },
+      show() { cancelled = false; head.textContent = 'Making your reel'; status.textContent = ''; el.hidden = false; api.progress(0); api.buttons([['Cancel', () => { cancelled = true; }, true]]); },
+      close() { el.hidden = true; wake(); },
       progress(p) { fill.style.width = `${Math.round(Math.min(1, p) * 100)}%`; },
       status(t) { status.textContent = t; },
-      heading(t) { title.textContent = t; },
+      heading(t) { head.textContent = t; },
       buttons(list) { actions.replaceChildren(...list.map(([label, fn, ghost]) => h('button', { class: 'btn' + (ghost ? ' ghost' : ''), onclick: (e) => { e.stopPropagation(); fn(); } }, label))); },
     };
     return api;
@@ -882,32 +1325,43 @@ const DATA = "__WRAPPED_DATA__";
   const pickMime = () => ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1.4d0028,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
     .find((m) => { try { return MediaRecorder.isTypeSupported(m); } catch { return false; } }) || '';
 
-  // Draws the reel at time t: Ken Burns zoom, crossfades, and story progress bars. Returns the slide index.
+  // Draws the reel at time t: the moving backdrop, the color sweep between screens, the content coming in,
+  // and story progress bars. Returns the slide index.
+  const SWEEP = 0.62;
   function paintReel(c, shots, durs, t) {
     let i = 0, acc = 0;
     while (i < durs.length - 1 && t >= acc + durs[i]) { acc += durs[i]; i++; }
-    const local = t - acc, p = Math.min(1, local / durs[i]), fade = Math.min(0.5, durs[i] * 0.25);
-    c.globalAlpha = 1; c.fillStyle = '#000'; c.fillRect(0, 0, OUT_W, OUT_H);
-    const draw = (img, z, a) => { c.globalAlpha = a; const w = OUT_W * z, hh = OUT_H * z; c.drawImage(img, (OUT_W - w) / 2, (OUT_H - hh) / 2, w, hh); };
-    if (i > 0 && local < fade) { draw(shots[i - 1].img, 1.03, 1); draw(shots[i].img, 1 + 0.03 * p, local / fade); }
-    else draw(shots[i].img, 1 + 0.03 * p, 1);
+    const local = t - acc, p = Math.min(1, local / durs[i]), shot = shots[i], prev = i > 0 ? shots[i - 1] : null;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
+    if (shot.card) {
+      if (prev && !prev.card) Art.paint(c, OUT_W, OUT_H, i - 1, t, prev.anchors);
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.globalAlpha = Math.min(1, local / 0.45); c.drawImage(shot.fg, 0, 0);
+    } else {
+      if (prev && !prev.card && local < SWEEP) Art.sweep(c, OUT_W, OUT_H, i - 1, i, local / SWEEP, t, 1, prev.anchors, shot.anchors);
+      else Art.paint(c, OUT_W, OUT_H, i, t, shot.anchors);
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      if (prev && local < 0.12) { c.globalAlpha = 1 - local / 0.12; c.drawImage(prev.fg, 0, 0); }
+      const a = prev ? Math.min(1, Math.max(0, (local - 0.16) / 0.42)) : 1, e = 1 - Math.pow(1 - a, 3);
+      c.globalAlpha = e; c.drawImage(shot.fg, 0, (1 - e) * 36);
+    }
     c.globalAlpha = 1;
-    // The header is drawn once, outside the zoom and crossfade, so it never doubles up.
-    const brandA = i === shareIndex ? (local < fade ? 1 - local / fade : 0) : 1;
+    // Header and progress are drawn once, in the current screen's ink, so they never double up.
+    const ink = slides[i].th.ink, k = OUT_W / EW;
+    const brandA = shot.card ? Math.max(0, 1 - local / 0.3) : 1;
     if (brandA > 0) {
-      const k = OUT_W / EW;
-      c.save(); c.globalAlpha = brandA; c.fillStyle = 'rgba(255,255,255,.78)'; c.textBaseline = 'top';
-      c.font = `600 ${12 * k}px ${getComputedStyle(document.body).fontFamily}`;
-      if ('letterSpacing' in c) c.letterSpacing = `${0.96 * k}px`;
+      c.save(); c.globalAlpha = brandA; c.fillStyle = ink; c.textBaseline = 'top';
+      c.font = `800 ${11.5 * k}px ${getComputedStyle(document.body).fontFamily}`;
+      if ('letterSpacing' in c) c.letterSpacing = `${1.15 * k}px`;
       c.fillText('CLAUDE CODE WRAPPED', 16 * k, 25 * k);
-      c.textAlign = 'right'; c.fillText(String(F.window.label), OUT_W - 16 * k, 25 * k);
+      c.textAlign = 'right'; c.fillText(String(YEAR), OUT_W - 16 * k, 25 * k);
       c.restore();
     }
     const n = durs.length, x0 = 29, y = 29, gap = 8, bw = (OUT_W - 2 * x0 - gap * (n - 1)) / n, bh = 7;
-    for (let k = 0; k < n; k++) {
-      const x = x0 + k * (bw + gap), f = k < i ? 1 : k === i ? p : 0;
-      c.fillStyle = 'rgba(255,255,255,.3)'; roundRect(c, x, y, bw, bh, 3.5); c.fill();
-      if (f > 0) { c.fillStyle = '#fff'; roundRect(c, x, y, Math.max(bh, bw * f), bh, 3.5); c.fill(); }
+    for (let j = 0; j < n; j++) {
+      const x = x0 + j * (bw + gap), f = j < i ? 1 : j === i ? p : 0;
+      c.fillStyle = rgba(ink, 0.22); roundRect(c, x, y, bw, bh, 3.5); c.fill();
+      if (f > 0) { c.fillStyle = ink; roundRect(c, x, y, Math.max(bh, bw * f), bh, 3.5); c.fill(); }
     }
     return i;
   }
@@ -936,7 +1390,7 @@ const DATA = "__WRAPPED_DATA__";
       const audio = await Music.startRecording(levelOf(0)).catch(() => null);
       const tracks = [...overlay.canvas.captureStream(30).getVideoTracks(), ...(audio ? audio.getAudioTracks() : [])];
       const mime = pickMime();
-      rec = new MediaRecorder(new MediaStream(tracks), { ...(mime ? { mimeType: mime } : {}), videoBitsPerSecond: 5000000, audioBitsPerSecond: 160000 });
+      rec = new MediaRecorder(new MediaStream(tracks), { ...(mime ? { mimeType: mime } : {}), videoBitsPerSecond: 6000000, audioBitsPerSecond: 160000 });
       const chunks = [];
       rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
       const stopped = new Promise((r) => { rec.onstop = r; });
@@ -963,7 +1417,7 @@ const DATA = "__WRAPPED_DATA__";
       await stopped;
       const type = (rec.mimeType || mime || 'video/webm').split(';')[0];
       const blob = new Blob(chunks, { type });
-      const name = `claude-wrapped-${F.window.label}.${type.includes('mp4') ? 'mp4' : 'webm'}`;
+      const name = `claude-wrapped-${YEAR}.${type.includes('mp4') ? 'mp4' : 'webm'}`;
       if (download) saveBlob(blob, name);
       overlay.heading('Your reel is ready');
       overlay.progress(1);
@@ -999,7 +1453,7 @@ const DATA = "__WRAPPED_DATA__";
   saveBtn.addEventListener('click', (e) => { e.stopPropagation(); savePng(cur); });
   stage.addEventListener('click', (e) => {
     Music.ensure();
-    if (e.target.closest('button, a, canvas, .overlay') || String(getSelection())) return;
+    if (e.target.closest('button, a, canvas.share, .overlay') || String(getSelection())) return;
     const r = e.currentTarget.getBoundingClientRect();
     go(e.clientX - r.left < r.width * 0.3 ? cur - 1 : cur + 1);
   });
@@ -1017,16 +1471,18 @@ const DATA = "__WRAPPED_DATA__";
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { Music.ensure(); go(cur + (dx < 0 ? 1 : -1)); }
   }, { passive: true });
 
-  // Small hook for automated checks (layout, PNG and reel export). Harmless for normal use.
+  // Small hook for automated checks (layout, backdrop, PNG and reel export). Harmless for normal use.
   window.__ccw = {
     names: slides.map((s) => s.opts.name),
     layout: () => els.map((el, i) => {
       const inner = el.firstChild, box = inner.firstChild, cs = getComputedStyle(inner), k = Number(el.dataset.k);
       const H = inner.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      return { name: slides[i].opts.name, k, fits: box.offsetHeight * k <= H && box.scrollWidth <= box.clientWidth + 1 };
+      return { name: slides[i].opts.name, k, fits: box.offsetHeight * k <= H && box.scrollWidth <= box.clientWidth + 1, anchors: slides[i].anchors };
     }),
     exportLayout: async () => { const out = []; for (let i = 0; i < slides.length; i++) { if (i === shareIndex) continue; const s = buildSlideEl(i, true); exportHost.replaceChildren(h('div', { class: 'stage export' }, s)); out.push({ name: slides[i].opts.name, k: fitSlide(s) }); } exportHost.replaceChildren(); return out; },
-    png: async (i) => (await slideImage(i)).img.toDataURL('image/png'),
+    // A checksum of the backdrop at time t, to confirm that it draws and that it moves.
+    artSum: (i, t) => { const cv = document.createElement('canvas'); cv.width = 90; cv.height = 160; const c = cv.getContext('2d'); Art.paint(c, 90, 160, i, t, slides[i].anchors); const d = c.getImageData(0, 0, 90, 160).data; let sum = 0; for (let j = 0; j < d.length; j += 4) sum = (sum + d[j] * 3 + d[j + 1] * 5 + d[j + 2] * 7 + j) % 1000000007; return sum; },
+    png: async (i) => still(i, await slideImage(i)).toDataURL('image/png'),
     reel: async (opts) => {
       const b = await makeReel({ ...opts, download: false });
       if (!b) return null;
