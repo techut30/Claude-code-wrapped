@@ -1,6 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { makeClaudeHome, NOW } from './helpers.mjs';
 import { resolveWindow } from '../src/util.mjs';
 import { collect, derive } from '../src/aggregate.mjs';
@@ -218,4 +222,14 @@ test('time: short gaps count in full, a long gap ends the sitting, parallel sess
   assert.deepEqual(t.biggestDay, { date: '2026-03-01', minutes: 35 });
   assert.equal(estimateTime([], 0), null);
   assert.ok(w.facts.time.minutes > 0 && w.facts.time.days >= 0, 'the facts carry the estimate');
+});
+
+test('hook and test script use no shell syntax, so they run the same in PowerShell, cmd and bash', () => {
+  const hooks = JSON.parse(fs.readFileSync(new URL('../hooks/hooks.json', import.meta.url), 'utf8'));
+  for (const group of Object.values(hooks.hooks).flat()) for (const h of group.hooks) {
+    assert.equal(h.command, 'node', 'the hook starts node directly');
+    assert.ok(Array.isArray(h.args) && h.args[0].startsWith('${CLAUDE_PLUGIN_ROOT}/'), 'arguments are passed as a list, with no shell in between');
+  }
+  const scripts = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).scripts;
+  assert.ok(!scripts.test.includes('*'), 'PowerShell and cmd do not expand wildcards');
 });

@@ -20,7 +20,7 @@
   },
   "scripts": {
     "start": "node src/cli.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/personality.test.mjs test/pipeline.test.mjs"
   },
   "keywords": [
     "claude",
