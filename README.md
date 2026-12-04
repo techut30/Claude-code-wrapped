@@ -64,12 +64,21 @@ You need Claude Code and Node 18.17 or newer. There are no other dependencies.
 
 In plugin mode, Claude reads a sample of your prompts and writes your chapters, goals and tips in your own words.
 
+Start Claude Code by typing `claude` in your terminal. Then type these two commands **inside Claude Code**, one at a time:
+
 ```
 /plugin marketplace add techut30/Claude-code-wrapped
 /plugin install cc-wrapped@cc-wrapped
 ```
 
-Then run `/cc-wrapped:wrapped`, or just `/wrapped` if no other command uses that name. From a local clone, use `/plugin marketplace add /path/to/Claude-code-wrapped` instead.
+They are Claude Code commands, so PowerShell, Command Prompt or bash will not recognize them on their own. If you would rather stay in your terminal, these do the same thing:
+
+```bash
+claude plugin marketplace add techut30/Claude-code-wrapped
+claude plugin install cc-wrapped@cc-wrapped
+```
+
+Then, in a new Claude Code session, run `/cc-wrapped:wrapped`, or just `/wrapped` if no other command uses that name. From a local clone, use `/plugin marketplace add /path/to/Claude-code-wrapped` instead.
 
 The skill does five things:
 1. It runs the stats on your machine.
