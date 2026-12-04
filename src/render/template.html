@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <title>__TITLE__</title>
 <style>
-  :root {
+  :root, .export-root {
     --ink: #fff;
     --ink-2: rgba(255,255,255,.78);
     --ink-3: rgba(255,255,255,.56);
@@ -20,10 +20,16 @@
   html, body { margin: 0; height: 100%; background: #0b0b10; color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
   body { display: grid; place-items: center; overflow: hidden; }
   button { font: inherit; color: inherit; }
+  .export-root { width: 450px; height: 800px; color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
 
   /* The stage is a container, so type scales with the story frame rather than the browser window. */
   .stage { position: relative; width: min(100vw, 480px); height: min(100dvh, 900px); overflow: hidden; border-radius: 0; background: #111; box-shadow: 0 30px 80px rgba(0,0,0,.5); container-type: inline-size; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   @media (min-width: 520px) and (min-height: 700px) { .stage { border-radius: 28px; height: min(94dvh, 900px); } }
+  /* Fixed 9:16 frame used to draw PNGs and video frames (rendered at 1080x1920). */
+  .stage.export { width: 450px; height: 800px; border-radius: 0; box-shadow: none; }
+  .export-host { position: fixed; left: -12000px; top: 0; pointer-events: none; }
+  .export *, .export *::before, .export *::after { transition: none !important; animation: none !important; }
+  .export .screen-only { display: none; }
 
   .progress { position: absolute; z-index: 5; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; gap: 4px; }
   .progress i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.28); overflow: hidden; }
@@ -32,11 +38,13 @@
   .progress i.now b { width: 100%; transition: width .35s var(--ease-out); }
 
   .brand { position: absolute; z-index: 5; top: calc(max(12px, env(safe-area-inset-top)) + 12px); left: 16px; right: 16px; display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; pointer-events: none; }
+  .export .brand { top: 24px; }
 
   .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s var(--ease-out), visibility 0s linear .45s; }
   .slide.active { opacity: 1; visibility: visible; transition: opacity .45s var(--ease-out), visibility 0s; }
   /* No scrolling: .fit is scaled down until the whole slide fits inside .inner. */
   .inner { position: absolute; inset: 0; padding: calc(max(12px, env(safe-area-inset-top)) + 48px) 24px calc(max(16px, env(safe-area-inset-bottom)) + 64px); overflow: hidden; }
+  .export .inner { padding: 60px 24px 44px; }
   .fit { display: flex; flex-direction: column; gap: 14px; transform-origin: 0 0; }
 
   .rise { opacity: 0; transform: translateY(14px); }
@@ -100,10 +108,12 @@
   .nav button { pointer-events: auto; border: 0; background: rgba(0,0,0,.25); cursor: pointer; display: grid; place-items: center; transition: transform .15s ease, background .15s ease; }
   .nav > button { width: 40px; height: 40px; border-radius: 50%; font-size: 18px; }
   .nav button:active { transform: scale(.94); }
+  .nav button:disabled { opacity: .5; cursor: progress; }
   @media (hover: hover) { .nav button:hover { background: rgba(0,0,0,.4); } }
   .navmid { display: flex; align-items: center; gap: 8px; }
   .nav .count { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; min-width: 38px; text-align: center; }
   .iconbtn { width: 36px; height: 36px; border-radius: 50%; }
+  .pill { height: 36px; padding: 0 13px 0 10px; border-radius: 999px; display: inline-flex !important; align-items: center; gap: 6px; font-size: 13px; font-weight: 750; }
   .ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   .actions { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -112,7 +122,15 @@
   .btn:active { transform: scale(.97); }
   canvas.share { width: 100%; max-width: 250px; aspect-ratio: 9 / 16; border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.35); align-self: center; }
 
+  .toast { position: absolute; z-index: 15; left: 16px; right: 16px; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 52px); background: rgba(0,0,0,.72); border-radius: 14px; padding: 10px 14px; font-size: 13px; text-align: center; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+  .toast.show { opacity: 1; }
 
+  .overlay { position: absolute; inset: 0; z-index: 20; background: rgba(8,8,14,.94); display: grid; place-items: center; padding: 24px; }
+  .overlay[hidden] { display: none; }
+  .ov-card { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; text-align: center; }
+  .ov-canvas { height: min(52vh, 430px); aspect-ratio: 9 / 16; width: auto; border-radius: 14px; background: #000; box-shadow: 0 16px 40px rgba(0,0,0,.4); }
+  .ov-bar { width: 100%; max-width: 260px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden; }
+  .ov-bar b { display: block; height: 100%; width: 0; background: #fff; transition: width .2s linear; }
 
   @media (prefers-reduced-motion: reduce) {
     .rise, .slide.active .rise { transform: none !important; transition: opacity .2s linear !important; transition-delay: 0s !important; }
@@ -130,6 +148,7 @@
     <div class="navmid">
       <span class="count" id="count"></span>
       <button class="iconbtn" id="sound" aria-label="Music"></button>
+      <button class="pill" id="savePng" aria-label="Save this screen as a PNG"></button>
     </div>
     <button id="next" aria-label="Next slide">&#8594;</button>
   </div>
@@ -207,7 +226,7 @@ const DATA = "__WRAPPED_DATA__";
     rise(h('div', { class: 'kicker' }, 'Your year in Claude Code')),
     rise(h('div', { class: 'huge' }, F.window.label)),
     rise(h('h2', {}, N.headline)),
-    rise(h('p', {}, `Your history goes back to ${F.coverage.history ? dLong(F.coverage.history.from) : 'the start'}. Tap or press → to begin. The music starts when you do.`)),
+    rise(h('p', {}, `Your history goes back to ${F.coverage.history ? dLong(F.coverage.history.from) : 'the start'}.`, h('span', { class: 'screen-only' }, ' Tap or press → to begin. The music starts when you do.'))),
     rise(h('p', { class: 'small' }, DATA.redacted ? 'Project names are hidden in this copy.' : 'Everything here was read from files on your own computer. Nothing was uploaded.')),
   ]);
 
@@ -463,9 +482,10 @@ const DATA = "__WRAPPED_DATA__";
       rise(h('div', { class: 'kicker' }, 'Share it')),
       rise(canvas),
       rise(h('div', { class: 'actions', style: { 'justify-content': 'center' } },
-        btn('Download PNG', false, () => canvas.toBlob((blob) => saveBlob(blob, `claude-wrapped-${F.window.label}-card.png`))),
+        btn('Download video', false, () => makeReel()),
+        btn('Card PNG', true, () => canvas.toBlob((blob) => saveBlob(blob, `claude-wrapped-${F.window.label}-card.png`))),
         btn('Copy text', true, copy))),
-      rise(h('p', { class: 'small', style: { 'text-align': 'center' } }, 'The card shows no prompt text and no project names. ' + N.closing)),
+      rise(h('p', { class: 'small', style: { 'text-align': 'center' } }, 'The card shows no prompt text and no project names. The video and the screen PNGs show everything on these slides, so look them over before you post. ' + N.closing)),
     ];
   });
 
@@ -765,16 +785,23 @@ const DATA = "__WRAPPED_DATA__";
     Music.scene(levelOf(cur), slides[cur].opts.name === 'personality' && prev >= 0 && levelOf(prev) < 3);
   }
 
-  // ---------- Icons and downloads ----------
+  // ---------- Icons, toast, downloads ----------
   const icon = (paths) => h('svg:svg', { viewBox: '0 0 24 24', class: 'ico', 'aria-hidden': 'true' }, paths.map((d) => h('svg:path', { d })));
   const ICON = {
     sound: ['M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z', 'M15.5 9a4 4 0 0 1 0 6', 'M18 6.5a7.5 7.5 0 0 1 0 11'],
     muted: ['M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z', 'M16 9.5l5 5', 'M21 9.5l-5 5'],
+    save: ['M12 4v11', 'M7.5 10.5L12 15l4.5-4.5', 'M5 19.5h14'],
   };
   const soundBtn = document.getElementById('sound');
   const paintSound = () => { soundBtn.replaceChildren(icon(Music.on ? ICON.sound : ICON.muted)); soundBtn.setAttribute('aria-pressed', String(Music.on)); soundBtn.setAttribute('aria-label', Music.on ? 'Music on. Turn it off' : 'Music off. Turn it on'); };
   paintSound();
+  const saveBtn = document.getElementById('savePng');
+  saveBtn.append(icon(ICON.save), h('span', {}, 'PNG'));
 
+  const toastEl = h('div', { class: 'toast', role: 'status' });
+  stage.append(toastEl);
+  let toastTimer;
+  const toast = (t) => { toastEl.textContent = t; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200); };
   function saveBlob(blob, name) {
     const url = URL.createObjectURL(blob);
     const a = h('a', { href: url, download: name });
@@ -782,17 +809,202 @@ const DATA = "__WRAPPED_DATA__";
     setTimeout(() => URL.revokeObjectURL(url), 5000);
   }
 
+  // ---------- Drawing a screen to a 1080x1920 image ----------
+  // The slide is rebuilt in a fixed 9:16 frame, fitted, and drawn through an SVG foreignObject,
+  // so PNGs and video frames look exactly like the page. No libraries, nothing leaves the browser.
+  const EW = 450, EH = 800, OUT_W = 1080, OUT_H = 1920;
+  const CSS_TEXT = document.querySelector('style').textContent;
+  const exportHost = h('div', { class: 'export-host', 'aria-hidden': 'true' });
+  document.body.append(exportHost);
+  const shareIndex = slides.findIndex((s) => s.opts.name === 'share');
+  const countWords = (el) => { const c = el.cloneNode(true); c.querySelectorAll('svg').forEach((s) => s.remove()); return (c.textContent.match(/\S+/g) || []).length; };
+  async function slideImage(i, { brand = true } = {}) {
+    if (i === shareIndex) { const cv = els[i].querySelector('canvas.share'); drawShareCard(cv); return { img: cv, words: 30 }; }
+    const slide = buildSlideEl(i, true);
+    const frame = h('div', { class: 'stage export' }, brand ? h('div', { class: 'brand' }, h('span', {}, 'Claude Code Wrapped'), h('span', {}, F.window.label)) : null, slide);
+    exportHost.replaceChildren(frame);
+    fitSlide(slide);
+    const words = countWords(slide);
+    frame.querySelectorAll('canvas').forEach((cv) => cv.replaceWith(h('img', { src: cv.toDataURL(), class: cv.getAttribute('class') || '' })));
+    const markup = new XMLSerializer().serializeToString(frame);
+    exportHost.replaceChildren();
+    // Scale with a CSS transform inside the image: WebKit ignores viewBox scaling for foreignObject content.
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${OUT_W}" height="${OUT_H}" viewBox="0 0 ${OUT_W} ${OUT_H}"><foreignObject x="0" y="0" width="${OUT_W}" height="${OUT_H}"><div xmlns="http://www.w3.org/1999/xhtml" class="export-root" style="transform: scale(${OUT_W / EW}); transform-origin: 0 0;"><style><![CDATA[${CSS_TEXT}]]></style>${markup}</div></foreignObject></svg>`;
+    const img = new Image();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    if (img.decode) await img.decode(); else await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
+    const cv = document.createElement('canvas'); cv.width = OUT_W; cv.height = OUT_H;
+    const c = cv.getContext('2d');
+    c.drawImage(img, 0, 0, OUT_W, OUT_H);
+    c.getImageData(0, 0, 1, 1); // throws a SecurityError if the browser refuses to export the drawing
+    return { img: cv, words };
+  }
+
+  let busy = false;
+  async function savePng(i) {
+    if (busy) return;
+    busy = true; saveBtn.disabled = true;
+    try {
+      const shot = await slideImage(i);
+      const blob = await new Promise((res, rej) => shot.img.toBlob((b) => (b ? res(b) : rej(new Error('empty image'))), 'image/png'));
+      const name = i === shareIndex ? `claude-wrapped-${F.window.label}-card.png` : `claude-wrapped-${F.window.label}-${String(i + 1).padStart(2, '0')}-${slides[i].opts.name}.png`;
+      saveBlob(blob, name);
+      toast('Saved this screen as a PNG.');
+    } catch (e) {
+      console.error(e);
+      toast('This browser blocked the image export. Try Chrome, Edge or Firefox.');
+    } finally { busy = false; saveBtn.disabled = false; }
+  }
+
+  // ---------- The reel: every screen, crossfaded, with the music, recorded to a video ----------
+  const overlay = (() => {
+    const canvas = h('canvas', { class: 'ov-canvas', width: OUT_W, height: OUT_H });
+    const fill = h('b');
+    const title = h('h3', {}, 'Making your reel');
+    const status = h('p', { class: 'small' });
+    const actions = h('div', { class: 'actions', style: { 'justify-content': 'center' } });
+    const el = h('div', { class: 'overlay', hidden: '', onclick: (e) => e.stopPropagation() }, h('div', { class: 'ov-card' }, title, canvas, h('div', { class: 'ov-bar' }, fill), status, actions));
+    stage.append(el);
+    let cancelled = false;
+    const api = {
+      canvas,
+      get open() { return !el.hidden; },
+      get cancelled() { return cancelled; },
+      show() { cancelled = false; title.textContent = 'Making your reel'; status.textContent = ''; el.hidden = false; api.progress(0); api.buttons([['Cancel', () => { cancelled = true; }, true]]); },
+      close() { el.hidden = true; },
+      progress(p) { fill.style.width = `${Math.round(Math.min(1, p) * 100)}%`; },
+      status(t) { status.textContent = t; },
+      heading(t) { title.textContent = t; },
+      buttons(list) { actions.replaceChildren(...list.map(([label, fn, ghost]) => h('button', { class: 'btn' + (ghost ? ' ghost' : ''), onclick: (e) => { e.stopPropagation(); fn(); } }, label))); },
+    };
+    return api;
+  })();
+  const pickMime = () => ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1.4d0028,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
+    .find((m) => { try { return MediaRecorder.isTypeSupported(m); } catch { return false; } }) || '';
+
+  // Draws the reel at time t: Ken Burns zoom, crossfades, and story progress bars. Returns the slide index.
+  function paintReel(c, shots, durs, t) {
+    let i = 0, acc = 0;
+    while (i < durs.length - 1 && t >= acc + durs[i]) { acc += durs[i]; i++; }
+    const local = t - acc, p = Math.min(1, local / durs[i]), fade = Math.min(0.5, durs[i] * 0.25);
+    c.globalAlpha = 1; c.fillStyle = '#000'; c.fillRect(0, 0, OUT_W, OUT_H);
+    const draw = (img, z, a) => { c.globalAlpha = a; const w = OUT_W * z, hh = OUT_H * z; c.drawImage(img, (OUT_W - w) / 2, (OUT_H - hh) / 2, w, hh); };
+    if (i > 0 && local < fade) { draw(shots[i - 1].img, 1.03, 1); draw(shots[i].img, 1 + 0.03 * p, local / fade); }
+    else draw(shots[i].img, 1 + 0.03 * p, 1);
+    c.globalAlpha = 1;
+    // The header is drawn once, outside the zoom and crossfade, so it never doubles up.
+    const brandA = i === shareIndex ? (local < fade ? 1 - local / fade : 0) : 1;
+    if (brandA > 0) {
+      const k = OUT_W / EW;
+      c.save(); c.globalAlpha = brandA; c.fillStyle = 'rgba(255,255,255,.78)'; c.textBaseline = 'top';
+      c.font = `600 ${12 * k}px ${getComputedStyle(document.body).fontFamily}`;
+      if ('letterSpacing' in c) c.letterSpacing = `${0.96 * k}px`;
+      c.fillText('CLAUDE CODE WRAPPED', 16 * k, 25 * k);
+      c.textAlign = 'right'; c.fillText(String(F.window.label), OUT_W - 16 * k, 25 * k);
+      c.restore();
+    }
+    const n = durs.length, x0 = 29, y = 29, gap = 8, bw = (OUT_W - 2 * x0 - gap * (n - 1)) / n, bh = 7;
+    for (let k = 0; k < n; k++) {
+      const x = x0 + k * (bw + gap), f = k < i ? 1 : k === i ? p : 0;
+      c.fillStyle = 'rgba(255,255,255,.3)'; roundRect(c, x, y, bw, bh, 3.5); c.fill();
+      if (f > 0) { c.fillStyle = '#fff'; roundRect(c, x, y, Math.max(bh, bw * f), bh, 3.5); c.fill(); }
+    }
+    return i;
+  }
+
+  async function makeReel({ speed = 1, download = true } = {}) {
+    if (busy) return null;
+    if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { toast('This browser cannot record video. Try Chrome, Edge, Firefox or Safari.'); return null; }
+    busy = true;
+    overlay.show();
+    const CANCEL = new Error('cancelled');
+    let rec = null;
+    try {
+      const shots = [];
+      for (let i = 0; i < slides.length; i++) {
+        if (overlay.cancelled) throw CANCEL;
+        overlay.status(`Drawing screen ${i + 1} of ${slides.length}`);
+        overlay.progress((i / slides.length) * 0.08);
+        shots.push(await slideImage(i, { brand: false }));
+        await new Promise((r) => setTimeout(r, 0));
+      }
+      // Longer screens stay up longer: about 2.6 to 6 seconds each.
+      const durs = shots.map((s, i) => (i === shareIndex ? 4 : Math.min(6, Math.max(2.6, 1.4 + s.words * 0.032))) * speed);
+      const total = durs.reduce((a, b) => a + b, 0);
+      const c = overlay.canvas.getContext('2d');
+      paintReel(c, shots, durs, 0);
+      const audio = await Music.startRecording(levelOf(0)).catch(() => null);
+      const tracks = [...overlay.canvas.captureStream(30).getVideoTracks(), ...(audio ? audio.getAudioTracks() : [])];
+      const mime = pickMime();
+      rec = new MediaRecorder(new MediaStream(tracks), { ...(mime ? { mimeType: mime } : {}), videoBitsPerSecond: 5000000, audioBitsPerSecond: 160000 });
+      const chunks = [];
+      rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+      const stopped = new Promise((r) => { rec.onstop = r; });
+      rec.start(500);
+      const starts = durs.map((_, i) => durs.slice(0, i).reduce((a, b) => a + b, 0));
+      const t0 = performance.now();
+      let last = 0, fading = false, rose = false;
+      await new Promise((resolve, reject) => {
+        const frame = () => {
+          if (overlay.cancelled) return reject(CANCEL);
+          const t = (performance.now() - t0) / 1000;
+          const i = paintReel(c, shots, durs, Math.min(t, total - 0.001));
+          const nextName = slides[i + 1]?.opts.name;
+          if (!rose && nextName === 'personality' && t >= starts[i + 1] - 1.6) { rose = true; Music.scene(3, true); }
+          if (i !== last) { last = i; Music.scene(levelOf(i), false); }
+          if (!fading && t >= total - 1.2) { fading = true; Music.fadeOut(1.1); }
+          overlay.progress(0.08 + 0.92 * Math.min(1, t / total));
+          overlay.status(`Recording: ${Math.max(0, Math.ceil(total - t))}s left. Keep this tab open.`);
+          if (t >= total) resolve(); else requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      });
+      rec.stop();
+      await stopped;
+      const type = (rec.mimeType || mime || 'video/webm').split(';')[0];
+      const blob = new Blob(chunks, { type });
+      const name = `claude-wrapped-${F.window.label}.${type.includes('mp4') ? 'mp4' : 'webm'}`;
+      if (download) saveBlob(blob, name);
+      overlay.heading('Your reel is ready');
+      overlay.progress(1);
+      overlay.status(`${name}, ${(blob.size / 1048576).toFixed(1)} MB${download ? ', saved to your downloads.' : '.'}`);
+      let file = null;
+      try { file = new File([blob], name, { type }); } catch {}
+      overlay.buttons([
+        ['Save again', () => saveBlob(blob, name)],
+        ...(file && navigator.canShare?.({ files: [file] }) ? [['Share', () => navigator.share({ files: [file] }).catch(() => {}), true]] : []),
+        ['Close', () => overlay.close(), true],
+      ]);
+      return blob;
+    } catch (e) {
+      if (rec && rec.state !== 'inactive') { try { rec.stop(); } catch {} }
+      if (e === CANCEL) overlay.close();
+      else {
+        console.error(e);
+        overlay.heading('The reel could not be made');
+        overlay.status(e && e.name === 'SecurityError' ? 'This browser blocked drawing the screens. Try Chrome, Edge or Firefox.' : String((e && e.message) || e));
+        overlay.buttons([['Close', () => overlay.close(), true]]);
+      }
+      return null;
+    } finally {
+      Music.stopRecording(levelOf(cur));
+      busy = false;
+    }
+  }
+
   // ---------- Input ----------
   document.getElementById('next').addEventListener('click', (e) => { e.stopPropagation(); Music.ensure(); go(cur + 1); });
   document.getElementById('prev').addEventListener('click', (e) => { e.stopPropagation(); Music.ensure(); go(cur - 1); });
   soundBtn.addEventListener('click', (e) => { e.stopPropagation(); Music.toggle(); paintSound(); });
+  saveBtn.addEventListener('click', (e) => { e.stopPropagation(); savePng(cur); });
   stage.addEventListener('click', (e) => {
     Music.ensure();
-    if (e.target.closest('button, a, canvas') || String(getSelection())) return;
+    if (e.target.closest('button, a, canvas, .overlay') || String(getSelection())) return;
     const r = e.currentTarget.getBoundingClientRect();
     go(e.clientX - r.left < r.width * 0.3 ? cur - 1 : cur + 1);
   });
   document.addEventListener('keydown', (e) => {
+    if (overlay.open) return;
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); Music.ensure(); go(cur + 1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); Music.ensure(); go(cur - 1); }
     if (e.key === 'm' || e.key === 'M') { Music.toggle(); paintSound(); }
@@ -800,12 +1012,12 @@ const DATA = "__WRAPPED_DATA__";
   let sx = null, sy = null;
   document.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   document.addEventListener('touchend', (e) => {
-    if (sx === null) return;
+    if (sx === null || overlay.open) return;
     const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { Music.ensure(); go(cur + (dx < 0 ? 1 : -1)); }
   }, { passive: true });
 
-  // Small hook for automated checks (layout). Harmless for normal use.
+  // Small hook for automated checks (layout, PNG and reel export). Harmless for normal use.
   window.__ccw = {
     names: slides.map((s) => s.opts.name),
     layout: () => els.map((el, i) => {
@@ -813,6 +1025,15 @@ const DATA = "__WRAPPED_DATA__";
       const H = inner.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
       return { name: slides[i].opts.name, k, fits: box.offsetHeight * k <= H && box.scrollWidth <= box.clientWidth + 1 };
     }),
+    exportLayout: async () => { const out = []; for (let i = 0; i < slides.length; i++) { if (i === shareIndex) continue; const s = buildSlideEl(i, true); exportHost.replaceChildren(h('div', { class: 'stage export' }, s)); out.push({ name: slides[i].opts.name, k: fitSlide(s) }); } exportHost.replaceChildren(); return out; },
+    png: async (i) => (await slideImage(i)).img.toDataURL('image/png'),
+    reel: async (opts) => {
+      const b = await makeReel({ ...opts, download: false });
+      if (!b) return null;
+      const buf = new Uint8Array(await b.arrayBuffer());
+      let s = ''; for (let j = 0; j < buf.length; j += 0x8000) s += String.fromCharCode(...buf.subarray(j, j + 0x8000));
+      return { type: b.type, b64: btoa(s) };
+    },
   };
 
   go(Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
