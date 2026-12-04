@@ -1,0 +1,34 @@
+{
+  "name": "cc-wrapped",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Your year in Claude Code: a personal Wrapped with your personality type (1 of 50), predicted goals, MCP connectors, habits and coaching. Runs locally.",
+  "type": "module",
+  "bin": {
+    "cc-wrapped": "src/cli.mjs"
+  },
+  "files": [
+    "src",
+    "skills",
+    "hooks",
+    ".claude-plugin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "wrapped",
+    "year-in-review",
+    "plugin",
+    "skill"
+  ],
+  "license": "MIT"
+}
