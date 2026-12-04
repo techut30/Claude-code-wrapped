@@ -6,7 +6,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "command -v node >/dev/null 2>&1 && node \"${CLAUDE_PLUGIN_ROOT}/src/cli.mjs\" ledger-hook || true",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/src/cli.mjs",
+              "ledger-hook"
+            ],
             "timeout": 30
           }
         ]
