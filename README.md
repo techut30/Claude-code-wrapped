@@ -65,11 +65,11 @@ You need Claude Code and Node 18.17 or newer. There are no other dependencies.
 In plugin mode, Claude reads a sample of your prompts and writes your chapters, goals and tips in your own words.
 
 ```
-/plugin marketplace add <owner>/cc-wrapped
+/plugin marketplace add techut30/Claude-code-wrapped
 /plugin install cc-wrapped@cc-wrapped
 ```
 
-Then run `/cc-wrapped:wrapped`, or just `/wrapped` if no other command uses that name. From a local clone, use `/plugin marketplace add /path/to/cc-wrapped` instead.
+Then run `/cc-wrapped:wrapped`, or just `/wrapped` if no other command uses that name. From a local clone, use `/plugin marketplace add /path/to/Claude-code-wrapped` instead.
 
 The skill does five things:
 1. It runs the stats on your machine.
@@ -83,7 +83,7 @@ Options: `/wrapped --year 2026`, `/wrapped --since 180d`, `/wrapped --redact`.
 ### Without Claude
 
 ```bash
-git clone https://github.com/<owner>/cc-wrapped && cd cc-wrapped
+git clone https://github.com/techut30/Claude-code-wrapped && cd Claude-code-wrapped
 node src/cli.mjs                # last 365 days
 node src/cli.mjs --year 2026    # a calendar year
 node src/cli.mjs --redact       # hide project names and session titles

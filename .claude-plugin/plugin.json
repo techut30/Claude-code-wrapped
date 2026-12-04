@@ -2,6 +2,9 @@
   "name": "cc-wrapped",
   "version": "0.1.0",
   "description": "Your year in Claude Code: a personal Wrapped with your personality type (1 of 50), predicted goals, MCP connectors, habits and coaching. Everything is read locally.",
+  "author": { "name": "techut30", "url": "https://github.com/techut30" },
+  "homepage": "https://github.com/techut30/Claude-code-wrapped",
+  "repository": "https://github.com/techut30/Claude-code-wrapped",
   "license": "MIT",
   "keywords": ["wrapped", "year-in-review", "stats", "personality"]
 }
