@@ -195,7 +195,7 @@ test('hidden moments and words are removed from the embedded data, not just the 
 test('narrative check flags text that is too long for a screen', async () => {
   const { checkNarrative } = await import('../src/narrative-fallback.mjs');
   const n = { ...fallbackNarrative(w), headline: Array(30).fill('word').join(' ') };
-  assert.match(checkNarrative(n, w).join(' | '), /too long.*headline \(30 words, max 16\)/);
+  assert.match(checkNarrative(n, w).join(' | '), /too long.*headline \(30 words, max 14\)/);
 });
 
 test('page has music, a PNG button on every screen and video export, with one script tag', () => {

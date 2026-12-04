@@ -69,11 +69,11 @@ Re-read `<dir>/brief.json`, since rescore updated it. Then write `<dir>/narrativ
 {
   "headline": "one line for the opening slide",
   "chapters": [{ "month": "YYYY-MM", "title": "max 6 words", "line": "one sentence" }],
-  "wordsBlurb": "1-2 sentences about their words of the year and signature phrase",
-  "styleBlurb": "1-2 sentences about how they talk to Claude",
+  "wordsBlurb": "1-2 short sentences about their words of the year",
+  "styleBlurb": "1-2 short sentences about how they talk to Claude",
   "connectorsBlurb": "one sentence about their connectors",
   "personality": {
-    "why": "2-3 sentences: why they are this type, citing their real evidence",
+    "why": "1-2 sentences: why they are this type, citing their real evidence",
     "roast": "one light, kind roast"
   },
   "goals": [
@@ -85,6 +85,7 @@ Re-read `<dir>/brief.json`, since rescore updated it. Then write `<dir>/narrativ
 ```
 
 Rules for the writing:
+- **Be punchy.** The page is set like a poster: huge type, bold color, one idea per screen. Write to match. Use short sentences, lead with the number or the quote, and cut every word that is not doing work. If a line could be on a billboard, it is right.
 - **Be specific.** Use their real project names, phrases, months, session titles and numbers from `brief.json`. Quote their own words where it lands, such as their signature phrase or their 3am prompt.
 - **Do not invent numbers.** Use only figures in `brief.json`. Accurate rounding is fine: "nearly tripled" for a ratio of 2.72, or "28%" for 0.28. Numbers inside the person's own quoted words are fine too. Do not fabricate events either: chapter lines must match what the prompt sample shows for that month.
 - **Chapters:** `moments.chapters[].topics` are that month's most frequent themes. `standoutTopic` is the theme that was most unusual for a Claude Code user that month. Session titles exist only for the last 30 days.
@@ -92,13 +93,13 @@ Rules for the writing:
 - **Goals (exactly 3):** ground each in `trajectory` (rising topics, rising projects, rising connectors, recent skills) and in what the recent prompts are reaching for. Frame them as predictions ("You're heading toward…"). Each `firstStep` is something they could do in Claude Code tomorrow.
 - **Tips (exactly 5):** start from `coaching.tips`. They are evidence-backed, so keep their substance and make the wording personal. You can freely swap in any of `coaching.alternates`, which are also evidence-backed. Separately, you may add at most two tips of your own based on clear patterns in the prompts. Only recommend features that exist: plan mode (Shift+Tab or `/plan`), `/init` and CLAUDE.md, skills in `.claude/skills/`, subagents, hooks (`/hooks`), `/compact`, `/clear`, `/context`, `/resume` and `claude --continue`, `/rewind` (or Esc twice), `/model`, `/effort`, `/mcp`, `/permissions`, `/fewer-permission-prompts`, `@`-mentioning files, pasting screenshots with Ctrl+V, `/statusline`, `/code-review`, `/security-review`, `/insights`, `/usage`, and the `cleanupPeriodDays` setting.
 - **Length:** every screen is scaled to fit without scrolling, so long text simply gets smaller. Keep to these word limits:
-  - headline 16
-  - wordsBlurb, styleBlurb and connectorsBlurb 45 each
-  - personality `why` 80 and `roast` 40
-  - chapter title 6 and line 40
-  - goal title 8, `why` 40 and `firstStep` 32
-  - tip title 8, `evidence` 40 and `tip` 45
-  - closing 20
+  - headline 14
+  - wordsBlurb, styleBlurb and connectorsBlurb 32 each
+  - personality `why` 48 and `roast` 30
+  - chapter title 6 and line 24
+  - goal title 8, `why` 28 and `firstStep` 24
+  - tip title 8, `evidence` 26 and `tip` 32
+  - closing 16
 - **Tone:** second person, warm, funny where it is earned, never mean. Keep the roast about habits, not about the person. No emojis.
 - **Privacy and sensitivity:**
   - If the brief shows `redacted: true` or project names are null, do not name projects.

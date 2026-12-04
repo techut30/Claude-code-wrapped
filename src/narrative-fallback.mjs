@@ -174,18 +174,18 @@ export function checkNarrative(custom, w) {
   if (missing.length) warn.push(`chapters: no entry for ${missing.join(', ')}`);
   for (const k of ['headline', 'wordsBlurb', 'styleBlurb', 'connectorsBlurb', 'closing']) if (!custom[k]) warn.push(`${k}: missing`);
   if (!custom.personality?.why || !custom.personality?.roast) warn.push('personality: needs both why and roast');
-  // Every screen is scaled to fit without scrolling, so overlong text just gets smaller. Keep it tight.
+  // Every screen is scaled to fit without scrolling, so overlong text just gets smaller. Short lines also hit harder.
   const words = (s) => (String(s ?? '').match(/\S+/g) || []).length;
   const over = [];
   const limit = (label, s, max) => { if (s && words(s) > max) over.push(`${label} (${words(s)} words, max ${max})`); };
-  limit('headline', custom.headline, 16);
-  for (const k of ['wordsBlurb', 'styleBlurb', 'connectorsBlurb']) limit(k, custom[k], 45);
-  limit('closing', custom.closing, 20);
-  limit('personality.why', custom.personality?.why, 80);
-  limit('personality.roast', custom.personality?.roast, 40);
-  (custom.chapters || []).forEach((c) => { limit(`chapter ${c?.month} title`, c?.title, 6); limit(`chapter ${c?.month} line`, c?.line, 40); });
-  goals.forEach((g, i) => { limit(`goal ${i + 1} title`, g.title, 8); limit(`goal ${i + 1} why`, g.why, 40); limit(`goal ${i + 1} firstStep`, g.firstStep, 32); });
-  tips.forEach((t, i) => { limit(`tip ${i + 1} title`, t.title, 8); limit(`tip ${i + 1} evidence`, t.evidence, 40); limit(`tip ${i + 1} tip`, t.tip, 45); });
+  limit('headline', custom.headline, 14);
+  for (const k of ['wordsBlurb', 'styleBlurb', 'connectorsBlurb']) limit(k, custom[k], 32);
+  limit('closing', custom.closing, 16);
+  limit('personality.why', custom.personality?.why, 48);
+  limit('personality.roast', custom.personality?.roast, 30);
+  (custom.chapters || []).forEach((c) => { limit(`chapter ${c?.month} title`, c?.title, 6); limit(`chapter ${c?.month} line`, c?.line, 24); });
+  goals.forEach((g, i) => { limit(`goal ${i + 1} title`, g.title, 8); limit(`goal ${i + 1} why`, g.why, 28); limit(`goal ${i + 1} firstStep`, g.firstStep, 24); });
+  tips.forEach((t, i) => { limit(`tip ${i + 1} title`, t.title, 8); limit(`tip ${i + 1} evidence`, t.evidence, 26); limit(`tip ${i + 1} tip`, t.tip, 32); });
   if (over.length) warn.push(`too long, shorten so the screens stay readable: ${over.join('; ')}`);
   // Numbers outside quotes must exist somewhere in the data (rounded percentages appear in the evidence text).
   const known = new Set((JSON.stringify(w).match(/\d[\d,]*(?:\.\d+)?/g) || []).map((n) => n.replace(/,/g, '')));
