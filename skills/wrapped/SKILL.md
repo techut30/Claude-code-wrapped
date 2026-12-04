@@ -2,12 +2,14 @@
 name: wrapped
 description: Build the user's personal Claude Code Wrapped, a year-in-review story page made from their local Claude Code data. It covers their personality type (1 of 50 archetypes), the chapters of their year, words of the year, MCP connectors, predicted goals for next year, and coaching on using Claude Code better. Use when the user asks for their Claude Code Wrapped, year in review, yearly recap or stats, or "what kind of Claude Code user am I".
 argument-hint: "[--year YYYY] [--since 365d] [--redact]"
-allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/src/cli.mjs" *), Read, Write
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/src/cli.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/src/cli.mjs" *), Read, Write
 ---
 
 # Claude Code Wrapped
 
 You are building a Wrapped that should feel like it was written by someone who watched this person work all year: specific, warm, a little funny, and true. The script does the counting and the personality scoring. Your job is the reading and the writing.
+
+The commands below are plain `node` calls. They work the same in bash, PowerShell and Command Prompt, so run them with whichever shell tool you have and do not rewrite them.
 
 Before you start, tell the user in one line what will happen: everything is read from files on their machine and nothing is uploaded, but you (Claude, in this session) will read a sample of their past prompts to write the story.
 
