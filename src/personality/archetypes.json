@@ -1,0 +1,1636 @@
+{
+  "version": 1,
+  "archetypes": [
+    {
+      "id": "founder",
+      "name": "The Founder",
+      "family": "builders",
+      "tagline": "Half your prompts are code. Half are the company.",
+      "description": "Your sessions read like a startup's group chat. One minute you're asking Claude to wire up Stripe, the next you want a second opinion on the pricing page, and somewhere in between you've spun up a third repo for an idea you had in the shower. You don't separate the product from the business, because for you they were never separate. By lunch on a typical day, Claude has seen your pitch deck outline, your onboarding flow and a database migration. You start new projects the way other people open browser tabs, and you treat every one as if it might be the one. You talk to Claude like a co-founder who never sleeps and never asks for equity: blunt about the goal, loose about the details, and always one feature away from launch.",
+      "strengths": [
+        "Sees the business behind every feature",
+        "Turns ideas into repos fast",
+        "Comfortable wearing every hat"
+      ],
+      "blindSpots": [
+        "Starts more than you finish",
+        "The plan lives in your head, not the repo"
+      ],
+      "superpower": "You hand Claude the why along with the what, so it builds toward the business instead of just the ticket.",
+      "growthTip": "Before you open another new repo, spend ten minutes in plan mode (Shift+Tab) on an existing one and have Claude map the shortest path from here to a paying customer.",
+      "nextChapter": "Next year you trade some of the repos for revenue: fewer launches, more customers, and one product that finally gets a version two.",
+      "famousVibe": "Thomas Edison at Menlo Park: ten inventions on the bench, one eye on the market",
+      "palette": [
+        "#C2410C",
+        "#5B21B6"
+      ],
+      "weights": {
+        "t_business": 0.9,
+        "t_product": 0.7,
+        "novelty": 0.6,
+        "breadth": 0.5,
+        "t_marketing": 0.3,
+        "planning": 0.3,
+        "t_ideas": 0.3
+      }
+    },
+    {
+      "id": "architect",
+      "name": "The Architect",
+      "family": "builders",
+      "tagline": "Draws the boxes before anyone writes the arrows.",
+      "description": "Nobody touches the code until the diagram makes sense. Your prompts are long, careful and full of words like boundary, contract and layer, and you spend more time in plan mode than some people spend in their editor. You'll ask Claude to read half the codebase before proposing a single change, then push back on the proposal, then ask for a second option just to be thorough. This is not indecision. You've watched too many systems collapse under their own cleverness, and you'd rather spend an hour on the shape than a month on the cleanup. When you finally say \"go\", the build is quick and quiet, because every hard decision was made upstream. A request from you usually arrives with a schema, a rationale and, more often than not, a numbered list.",
+      "strengths": [
+        "Thinks in systems, not files",
+        "Makes decisions that age well",
+        "Writes prompts Claude can follow precisely"
+      ],
+      "blindSpots": [
+        "Can design past the point of need",
+        "Plans what a quick spike could answer"
+      ],
+      "superpower": "You front-load the thinking, so Claude spends its effort executing a clear design instead of guessing at one.",
+      "growthTip": "When a design debate stalls, let Claude build a rough spike of each option outside plan mode; /rewind makes it cheap to throw the losers away.",
+      "nextChapter": "Next year you take on the gnarly migration everyone has been avoiding, and you write the design doc that makes it look easy.",
+      "famousVibe": "Christopher Wren redrawing London after the Great Fire",
+      "palette": [
+        "#1E40AF",
+        "#0F172A"
+      ],
+      "weights": {
+        "t_architecture": 1,
+        "planning": 0.8,
+        "t_backend": 0.5,
+        "verbose": 0.4,
+        "read": 0.4,
+        "iteration": -0.3
+      }
+    },
+    {
+      "id": "shipper",
+      "name": "The Shipper",
+      "family": "builders",
+      "tagline": "Done is a feature, and you ship it daily.",
+      "description": "Your favorite word is \"ship\" and your second favorite is \"now\". You don't so much use plan mode as walk past it on the way to production. Prompts are short, imperative and a little impatient: build it, fix that, bump the version, push. \"Looks good\" from you means \"merge it\", and a follow-up thirty seconds later means \"and also this\". Your commit history looks like a heart monitor during a chase scene. Some people find that terrifying. Your users find it delightful, because the thing they asked for on Monday is live by Tuesday. You'd rather fix a small mistake in public than polish a big one in private, and you have the changelog to prove the philosophy works. Your best sessions end with a version number and a small hit of dopamine.",
+      "strengths": [
+        "Relentless momentum",
+        "Turns feedback into releases within hours",
+        "Never confuses busy with done"
+      ],
+      "blindSpots": [
+        "Plans after the fact, if ever",
+        "Leaves the tests for future you"
+      ],
+      "superpower": "You keep Claude in a tight build-and-ship loop, so the distance between an idea and a release is a single session.",
+      "growthTip": "Set up a hook that runs your test suite whenever Claude finishes editing, so the safety net ships exactly as fast as you do.",
+      "nextChapter": "Next year you automate the boring half of every release, and ship twice as often with half the adrenaline.",
+      "famousVibe": "Hermes with a deploy key",
+      "palette": [
+        "#15803D",
+        "#1E3A8A"
+      ],
+      "weights": {
+        "t_release": 0.8,
+        "build": 0.8,
+        "commands": 0.6,
+        "planning": -0.6,
+        "iteration": 0.4,
+        "verbose": -0.3,
+        "burst": 0.3
+      }
+    },
+    {
+      "id": "tinkerer",
+      "name": "The Tinkerer",
+      "family": "builders",
+      "tagline": "Saturday morning, new folder, no plan, pure joy.",
+      "description": "Your best work happens on weekends, in folders named test2, scratch and thing-final-actually. You use Claude Code the way some people use a garage: a place to take things apart for the pleasure of putting them back together. You run a lot of shell commands, try a lot of small things, and follow whichever rabbit hole looks most interesting right now. A home automation script turns into a CLI, the CLI turns into a tiny server, and the server turns into an unexpected lesson about file descriptors. Plans are optional and frankly a little suspicious. Your prompts sound like a running commentary: \"ok, now try it this way\", \"wait, what if we pipe it into that\". Not everything you build has a purpose. Everything you build teaches you something.",
+      "strengths": [
+        "Learns by doing",
+        "Fearless in a terminal",
+        "Finds weird, wonderful uses for tools"
+      ],
+      "blindSpots": [
+        "Projects rarely reach a README",
+        "Context evaporates between weekends"
+      ],
+      "superpower": "You treat Claude as a lab partner for experiments, so you learn ten tools in the time it takes others to learn one.",
+      "growthTip": "Use /resume to pick up last weekend's session instead of starting cold, and ask Claude to leave a two-line note in CLAUDE.md before you close the laptop.",
+      "nextChapter": "Next year one of your weekend toys picks up an unexpected fan club, and you have to decide whether it is a real project now.",
+      "famousVibe": "Doc Brown's garage, minus the plutonium",
+      "palette": [
+        "#9A3412",
+        "#292524"
+      ],
+      "weights": {
+        "weekend": 0.7,
+        "shell": 0.6,
+        "novelty": 0.6,
+        "iteration": 0.4,
+        "t_automation": 0.3,
+        "planning": -0.4,
+        "focus": -0.3
+      }
+    },
+    {
+      "id": "craftsperson",
+      "name": "The Craftsperson",
+      "family": "builders",
+      "tagline": "One project, done properly, day after day.",
+      "description": "You picked a project and you stayed. Most of your year went into one codebase, session after long session, and it shows. You ask for tests before features, you double-check Claude's claims, and you have a low tolerance for code that merely works. There's a dovetail-joint quality to how you build: edges line up, names make sense, and error messages are written for an actual human. Shiny new frameworks don't tempt you much; you'd rather know one tool deeply than ten tools a little. \"Are you sure?\" from you is never rhetorical, and \"good enough\" is a phrase you visibly flinch at. Progress, for you, isn't features shipped. It's the number of things that never break again.",
+      "strengths": [
+        "Depth over breadth",
+        "Quality you can feel in use",
+        "Steady, compounding progress"
+      ],
+      "blindSpots": [
+        "Polishes corners nobody will visit",
+        "Slow to try new tools that could help"
+      ],
+      "superpower": "You give Claude long, focused sessions in one codebase, so it absorbs your standards and starts meeting them unprompted.",
+      "growthTip": "Write your quality bar into CLAUDE.md so it holds without you, then try one new skill or MCP server a month so craft never hardens into habit.",
+      "nextChapter": "Next year your one project reaches a milestone only patience could reach, and someone asks you to teach how you did it.",
+      "famousVibe": "Antonio Stradivari, one perfect violin at a time",
+      "palette": [
+        "#92400E",
+        "#365314"
+      ],
+      "weights": {
+        "focus": 0.8,
+        "consistency": 0.5,
+        "marathon": 0.5,
+        "t_testing": 0.5,
+        "t_verify": 0.4,
+        "t_refactor": 0.3,
+        "novelty": -0.5,
+        "streak": 0.3
+      }
+    },
+    {
+      "id": "prototyper",
+      "name": "The Prototyper",
+      "family": "builders",
+      "tagline": "Ten ideas, ten demos, zero tests. On purpose.",
+      "description": "You think with your hands. When an idea shows up, you don't write it down; you build a clickable version and see whether it survives contact with a screen. Your project list is a museum of first drafts: a habit tracker, a strange music toy, a dashboard for something you'll never measure. Plenty of them were born and abandoned in the same afternoon, and you count that as a win. Your prompts start with \"quick\" and end with \"just make it work\", and test coverage for something that might not exist tomorrow holds zero appeal. It isn't laziness. It's a strategy: let reality vote early. The ideas that survive the demo get your full attention, and the rest donate their best parts to whatever you build next.",
+      "strengths": [
+        "Fastest path from idea to demo",
+        "Kills bad ideas cheaply",
+        "Unafraid of a blank folder"
+      ],
+      "blindSpots": [
+        "Prototypes quietly become production",
+        "Good ideas die of neglect, not failure"
+      ],
+      "superpower": "You use Claude to make ideas real in minutes, so you decide with evidence instead of opinions.",
+      "growthTip": "When a prototype earns a second week, switch to plan mode (Shift+Tab) and ask Claude what has to change before a real user touches it.",
+      "nextChapter": "Next year one of your throwaway demos refuses to die, and you finally give it a test suite and a proper name.",
+      "famousVibe": "Wile E. Coyote, Super Genius, ordering one more prototype",
+      "palette": [
+        "#BE185D",
+        "#B45309"
+      ],
+      "weights": {
+        "novelty": 0.9,
+        "build": 0.7,
+        "burst": 0.5,
+        "t_frontend": 0.4,
+        "t_ideas": 0.4,
+        "t_testing": -0.5,
+        "planning": -0.3
+      }
+    },
+    {
+      "id": "indie-hacker",
+      "name": "The Indie Hacker",
+      "family": "builders",
+      "tagline": "Day job by day. Tiny empire by night.",
+      "description": "Somewhere around 11pm, after everyone else logs off, your real work begins. You build small products for real money, mostly alone, mostly at night, and a good chunk of it on weekends. Your prompts swing from \"add a monthly/annual toggle to the pricing page\" to \"why did Stripe send me this webhook\" to \"write a launch post that doesn't sound desperate\". You care about the frontend because it's the storefront, and about the business because it pays for the domain renewals. Claude is your entire company: designer, backend engineer, copywriter, and the coworker who says \"yes, ship it\" at 1am. You count MRR in modest numbers and you're proud of every single dollar. Each product is a small bet, and you have the stamina to keep placing them.",
+      "strengths": [
+        "Builds and sells, solo",
+        "Knows what customers will pay for",
+        "Ships on nights and weekends"
+      ],
+      "blindSpots": [
+        "Midnight decisions get revisited at dawn",
+        "Marketing waits until after launch"
+      ],
+      "superpower": "You make Claude your whole startup team, switching roles mid-session without losing momentum.",
+      "growthTip": "Turn your launch checklist into a custom slash command, so the 1am version of you runs the same steps as the well-rested one.",
+      "nextChapter": "Next year one of your little bets covers a bill you actually care about, and you start wondering what full-time would look like.",
+      "famousVibe": "Benjamin Franklin's print shop, with an almanac on the side",
+      "palette": [
+        "#6D28D9",
+        "#111827"
+      ],
+      "weights": {
+        "t_business": 0.7,
+        "build": 0.6,
+        "t_frontend": 0.6,
+        "night": 0.7,
+        "t_marketing": 0.4,
+        "weekend": 0.4,
+        "t_release": 0.3
+      }
+    },
+    {
+      "id": "refactorer",
+      "name": "The Refactorer",
+      "family": "builders",
+      "tagline": "Leaves every file better than it found it.",
+      "description": "You read code the way some people walk into a messy kitchen: with an itch. Before building anything new, you want to understand what's already there, so you ask Claude to read first, explain second, and change things only once you agree on why. Your favorite prompts contain the words \"simplify\", \"extract\" and \"rename this to what it actually does\". You've deleted more lines this year than many people wrote, and you consider that your most productive work. Your diffs are boring in the best way: no surprises, tests still green, everything slightly more obvious than before. A trendy framework excites you far less than a 400-line function finally broken into five honest ones. Other people add features. You make room for them.",
+      "strengths": [
+        "Makes complexity disappear",
+        "Respects existing code before changing it",
+        "Diffs that are a pleasure to review"
+      ],
+      "blindSpots": [
+        "Tidies code that's about to be deleted",
+        "Refactors while the feature waits"
+      ],
+      "superpower": "You ask Claude to read before it writes, so its changes fit the codebase instead of fighting it.",
+      "growthTip": "Before a big cleanup, ask Claude in plan mode which refactor would unblock the next feature, and do that one first.",
+      "nextChapter": "Next year you lead the cleanup of a codebase other people have quietly given up on, and they'll notice by spring.",
+      "famousVibe": "Michelangelo, removing everything that isn't David",
+      "palette": [
+        "#0E7490",
+        "#134E4A"
+      ],
+      "weights": {
+        "t_refactor": 1,
+        "read": 0.6,
+        "t_architecture": 0.4,
+        "focus": 0.4,
+        "t_testing": 0.3,
+        "novelty": -0.4
+      }
+    },
+    {
+      "id": "full-stack-juggler",
+      "name": "The Full-Stack Juggler",
+      "family": "builders",
+      "tagline": "Frontend, backend, database, deploy. Same session.",
+      "description": "No layer of the stack is safe from you. In one sitting you'll have Claude fix a CSS overflow, add an endpoint, write a migration, chart something from the database and then figure out why the container won't start. Frontend or backend? Neither label fits. You're the person who makes the whole thing work. The marathons happen because problems rarely stay put: a bug on the page turns out to be a bad query, which turns out to be a missing index, which turns out to be an environment variable someone renamed in March. You expect Claude to keep the entire stack in its head, and it mostly does. Context switching isn't a tax for you. It's how you see the shape of the product.",
+      "strengths": [
+        "Sees the system end to end",
+        "Debugs across layer boundaries",
+        "Rarely blocked waiting on anyone"
+      ],
+      "blindSpots": [
+        "Long sessions fill the context fast",
+        "Every layer gets attention, none gets mastery"
+      ],
+      "superpower": "You let Claude chase a problem across every layer, so bugs get fixed where they start, not where they show up.",
+      "growthTip": "Glance at /context when a session gets long, and /compact between layers so the database work stops crowding out the frontend details.",
+      "nextChapter": "Next year you pick one layer to go truly deep on, and the rest of your stack gets better because of it.",
+      "famousVibe": "Scotty in the engine room, fixing whatever breaks next",
+      "palette": [
+        "#2563EB",
+        "#A21CAF"
+      ],
+      "weights": {
+        "t_frontend": 0.7,
+        "t_backend": 0.7,
+        "t_ops": 0.4,
+        "t_data": 0.4,
+        "build": 0.5,
+        "marathon": 0.4,
+        "t_mobile": 0.2
+      }
+    },
+    {
+      "id": "mobile-maker",
+      "name": "The Mobile Maker",
+      "family": "builders",
+      "tagline": "Your best work fits in a pocket.",
+      "description": "Your simulator is always open. You spend your Claude sessions on Swift, Expo, React Native or whichever framework this month promises fewer build errors, and a respectable share of your year went to provisioning profiles you never asked for. You care how things feel under a thumb: the bounce of a sheet, the size of a tap target, the moment a screen loads on a slow phone on a train. You run a lot of build commands, decode a lot of cryptic Xcode output, and occasionally paste a screenshot with nothing but \"why is this here\". Releasing is its own adventure, with app review standing between you and your users like a moody bouncer. Still, nothing beats seeing your app on a stranger's home screen.",
+      "strengths": [
+        "Thinks in touch, not clicks",
+        "Patient with platform quirks",
+        "Ships to stores, not just servers"
+      ],
+      "blindSpots": [
+        "Build errors eat whole afternoons",
+        "Design polish waits on toolchain fights"
+      ],
+      "superpower": "You hand Claude the platform's quirks and keep your own attention on how the app feels in a hand.",
+      "growthTip": "Run /init and put your build, signing and simulator commands in CLAUDE.md, so Claude stops rediscovering them every time the toolchain sulks.",
+      "nextChapter": "Next year you ship something with a widget, a watch face or a live activity, and you won't stop talking about it.",
+      "famousVibe": "Q from the spy films, building gadgets that fit in a pocket",
+      "palette": [
+        "#0369A1",
+        "#312E81"
+      ],
+      "weights": {
+        "t_mobile": 1,
+        "t_frontend": 0.4,
+        "t_design": 0.4,
+        "build": 0.4,
+        "t_release": 0.3,
+        "shell": 0.3
+      }
+    },
+    {
+      "id": "operator",
+      "name": "The Operator",
+      "family": "operators",
+      "tagline": "If it runs, you run it.",
+      "description": "You are the reason the servers stay up. Your Claude sessions are full of shell: docker logs, environment variables, cron schedules, CI files with eleven levels of indentation. You paste error output without commentary because the log speaks for itself, and you give instructions the way pilots read a checklist: short, exact, in order. You show up early and often, and the boring reliability of your systems is your proudest work. Where other people see a deployment as an event, you see a process that should be identical every single time. When you tell Claude to \"restart it\", you've already ruled out three other things. If the product were a theatre, you'd be the stage crew: dressed in black, essential, and quietly holding the whole show together.",
+      "strengths": [
+        "Calm under production pressure",
+        "Precise, repeatable instructions",
+        "Systems that stay boring"
+      ],
+      "blindSpots": [
+        "Knowledge lives in your shell history",
+        "The runbook never gets written down"
+      ],
+      "superpower": "You give Claude exact commands and real logs, so it diagnoses infrastructure with evidence instead of guesses.",
+      "growthTip": "Ask Claude to turn your most-repeated ops sequence into a skill, so the runbook lives somewhere other than your memory.",
+      "nextChapter": "Next year you automate yourself out of the 3am page, and spend the time on infrastructure that heals itself.",
+      "famousVibe": "Hephaestus at the forge, keeping Olympus running",
+      "palette": [
+        "#374151",
+        "#15803D"
+      ],
+      "weights": {
+        "t_ops": 0.9,
+        "shell": 0.8,
+        "commands": 0.5,
+        "consistency": 0.4,
+        "early": 0.3,
+        "paste": 0.3
+      }
+    },
+    {
+      "id": "automator",
+      "name": "The Automator",
+      "family": "operators",
+      "tagline": "Did it twice? A bot does it now.",
+      "description": "You live by a simple rule: if you do something three times, a robot does it the fourth. Your year with Claude is a web of webhooks, n8n flows, scheduled jobs and MCP connections, all quietly passing data between apps while you sleep. You use slash commands and skills more than most people realize they exist, and you've almost certainly written a few of your own. Your prompts often begin with \"every time\" or \"whenever\", which is Claude's cue that another manual task is about to be retired. There's a mischievous joy in how you work, like someone teaching their house to do chores. Some of your automations save hours. Some save twelve seconds and took a whole weekend to build. You stand proudly behind both.",
+      "strengths": [
+        "Spots repetition instantly",
+        "Connects tools nobody thought to connect",
+        "Builds systems that work while you sleep"
+      ],
+      "blindSpots": [
+        "Automates before the process settles",
+        "Long chains with no alarms on them"
+      ],
+      "superpower": "You plug Claude into everything through MCP servers and skills, so it acts on your tools instead of just talking about them.",
+      "growthTip": "Add a hook that pings you when a long Claude task finishes or fails, so your automations report back instead of breaking silently.",
+      "nextChapter": "Next year your automations start triggering other automations, and you build a dashboard purely to watch them work.",
+      "famousVibe": "The Sorcerer's Apprentice, except the brooms behave",
+      "palette": [
+        "#C2410C",
+        "#155E75"
+      ],
+      "weights": {
+        "t_automation": 1,
+        "mcp": 0.6,
+        "slash": 0.5,
+        "skills": 0.4,
+        "t_ops": 0.3,
+        "t_ai": 0.3,
+        "delegate": 0.3
+      }
+    },
+    {
+      "id": "firefighter",
+      "name": "The Firefighter",
+      "family": "operators",
+      "tagline": "Something's on fire. You're already pasting the logs.",
+      "description": "Your activity chart has a pulse, and it spikes when things break. Long quiet stretches, then suddenly a burst of pasted stack traces at 11pm, a terse \"still broken\", another trace, and finally a triumphant \"ok it works\". You don't plan when production is down. You act. Your prompts are short and unsentimental, because pleasantries are a luxury of calmer days. You've pasted more logs into Claude this year than most people have read, and you have the scar tissue to show for it. People call you when the dashboard turns red, and you are oddly at peace in the chaos, because chaos always has an obvious next step. Your real secret is simple: you stay calm long enough to read the actual error message.",
+      "strengths": [
+        "Calm in a crisis",
+        "Reads stack traces like headlines",
+        "Fixes first, discusses later"
+      ],
+      "blindSpots": [
+        "The same fire returns next month",
+        "Post-mortems stay in your head"
+      ],
+      "superpower": "You feed Claude raw evidence fast, so it can find the root cause while everyone else is still asking what happened.",
+      "growthTip": "Once the fire is out, ask Claude to write a short post-mortem into the repo and propose one test or hook that would have caught it sooner.",
+      "nextChapter": "Next year you spend less time putting fires out and more time fireproofing, and your nights get noticeably quieter.",
+      "famousVibe": "Ellen Ripley, walking toward the alarm",
+      "palette": [
+        "#DC2626",
+        "#7C2D12"
+      ],
+      "weights": {
+        "t_debug": 0.8,
+        "paste": 0.8,
+        "burst": 0.6,
+        "night": 0.4,
+        "t_ops": 0.4,
+        "planning": -0.5,
+        "polite": -0.3
+      }
+    },
+    {
+      "id": "detective",
+      "name": "The Detective",
+      "family": "operators",
+      "tagline": "The bug always leaves a clue. You find it.",
+      "description": "Where others patch symptoms, you interrogate them. A bug arrives and the questions start: when did this begin, what changed, why does it only happen on Tuesdays? You have Claude read, search and trace far more than it writes, and you're perfectly content to spend a long session gathering evidence before a single line moves. \"Show me where this value comes from\" is practically your catchphrase. You double-check every theory, Claude's included, and you're not satisfied until the explanation accounts for every clue, even the odd one in the corner. The fix, when it finally comes, is often one line, and that delights you. Anyone can make an error message go away. You want to know why it existed in the first place.",
+      "strengths": [
+        "Finds root causes, not symptoms",
+        "Patient, methodical investigation",
+        "Questions every assumption"
+      ],
+      "blindSpots": [
+        "Keeps investigating after the fix is obvious",
+        "Solved cases rarely become tests"
+      ],
+      "superpower": "You make Claude gather evidence before it acts, so the fix lands on the real cause the first time.",
+      "growthTip": "Send a subagent to sweep the codebase while your main thread stays on the theory, and close every case by asking Claude for a regression test.",
+      "nextChapter": "Next year you become the person teams bring their weirdest bugs to, and you'll quietly enjoy every one.",
+      "famousVibe": "Sherlock Holmes with a stack trace",
+      "palette": [
+        "#1E293B",
+        "#581C87"
+      ],
+      "weights": {
+        "t_debug": 0.9,
+        "read": 0.8,
+        "questions": 0.6,
+        "t_verify": 0.5,
+        "marathon": 0.4,
+        "build": -0.3,
+        "paste": 0.3
+      }
+    },
+    {
+      "id": "integrator",
+      "name": "The Integrator",
+      "family": "operators",
+      "tagline": "Every API is a door. You collect the keys.",
+      "description": "You make two systems talk that were never meant to meet. This year you wrestled OAuth flows, API docs, webhook payloads and MCP servers, and you've connected more tools to Claude than most people have installed. Faced with an unfamiliar service, your first move is to have Claude fetch the docs, read the schema and work out how the data actually flows. You think in endpoints, tokens and scopes: what comes in, what goes out, who is allowed to ask. A surprising share of your work is translation, turning one app's idea of a customer into another app's idea of a contact. Your favorite moment of any week is the first clean 200 from a service that fought you all afternoon.",
+      "strengths": [
+        "Fluent in other people's APIs",
+        "Thinks clearly about data flow",
+        "Careful with credentials and scopes"
+      ],
+      "blindSpots": [
+        "Every integration is a snowflake",
+        "Rate limits and retries come up late"
+      ],
+      "superpower": "You connect Claude to real systems through MCP servers, so it reads live data instead of guessing at it.",
+      "growthTip": "Capture your auth, retry and error-handling conventions in a skill, so each new integration starts from your best one instead of a blank page.",
+      "nextChapter": "Next year you build an MCP server for a tool that doesn't have one, and other people start depending on it.",
+      "famousVibe": "Marco Polo, connecting empires that had never traded",
+      "palette": [
+        "#0F766E",
+        "#1D4ED8"
+      ],
+      "weights": {
+        "mcp": 0.8,
+        "t_backend": 0.6,
+        "web": 0.5,
+        "t_automation": 0.4,
+        "t_data": 0.4,
+        "t_security": 0.3,
+        "t_sales": 0.2
+      }
+    },
+    {
+      "id": "gardener",
+      "name": "The Gardener",
+      "family": "operators",
+      "tagline": "A little care, every day, for years.",
+      "description": "Some people sprint. You water. Day after day, week after week, you tend the same codebase with small, steady care: a dependency bumped here, a stale comment fixed there, a security patch applied before anyone noticed it was needed. Your activity chart isn't a mountain range; it's a calm, even meadow, and your streaks are the envy of the more chaotic types. You rarely start new projects, because the ones you have deserve attention. Your requests to Claude are modest and specific, and you'd rather prune a branch than plant an orchard. Over a year it adds up to something genuinely rare: software that is healthier today than when you found it. Ask around. Almost nobody else can say that.",
+      "strengths": [
+        "Remarkable consistency",
+        "Stops problems before they bloom",
+        "Long-term ownership"
+      ],
+      "blindSpots": [
+        "Small fixes crowd out bold ones",
+        "Rarely announces the work you did"
+      ],
+      "superpower": "You use Claude for steady upkeep, so small fixes compound into a codebase that stays healthy year after year.",
+      "growthTip": "Turn your weekly upkeep into a custom slash command, then use plan mode once a month to pick one bigger improvement worth planting.",
+      "nextChapter": "Next year you plant something new, carefully, and give it the same patience that kept everything else alive.",
+      "famousVibe": "Samwise Gamgee, who would honestly rather be in the garden",
+      "palette": [
+        "#4D7C0F",
+        "#14532D"
+      ],
+      "weights": {
+        "consistency": 0.9,
+        "streak": 0.7,
+        "focus": 0.4,
+        "t_refactor": 0.4,
+        "t_docs": 0.3,
+        "t_security": 0.3,
+        "novelty": -0.6,
+        "burst": -0.5
+      }
+    },
+    {
+      "id": "release-captain",
+      "name": "The Release Captain",
+      "family": "operators",
+      "tagline": "Green tests, clean changelog, smooth sailing.",
+      "description": "When it's time to ship, everyone looks at you. You run releases the way a good captain runs a harbor departure: checklists, tide tables, no surprises. Your work with Claude covers the unglamorous scaffolding of a good release: test suites, CI pipelines, version bumps, changelogs and the release notes people actually read. You plan before you push, and you check twice after. \"Is it ready?\" from you means \"prove it\", and Claude will be running the tests one more time before anything gets tagged. Your consistency makes other people braver, because they know the process will catch what they missed. Shipping fast is easy. Shipping fast without anyone panicking is your craft, and you make it look routine.",
+      "strengths": [
+        "Makes releases calm and predictable",
+        "Thinks in checklists and gates",
+        "Lets everyone else move fast safely"
+      ],
+      "blindSpots": [
+        "Process can grow faster than the product",
+        "Hesitates to ship on a Friday, or a Thursday"
+      ],
+      "superpower": "You make Claude prove readiness with tests and checks, so every release carries evidence instead of hope.",
+      "growthTip": "Encode your release checklist as a skill and add a hook that runs the gates on commit, so the process scales without you standing at every one.",
+      "nextChapter": "Next year you take releases from a monthly ceremony to a calm weekly routine, and nobody remembers how hard it used to be.",
+      "famousVibe": "Phileas Fogg, who has never once missed a departure",
+      "palette": [
+        "#1E3A8A",
+        "#B91C1C"
+      ],
+      "weights": {
+        "t_release": 0.9,
+        "t_testing": 0.6,
+        "t_ops": 0.5,
+        "consistency": 0.5,
+        "planning": 0.4,
+        "t_docs": 0.3,
+        "t_verify": 0.3
+      }
+    },
+    {
+      "id": "optimizer",
+      "name": "The Optimizer",
+      "family": "operators",
+      "tagline": "Fast is fine. Faster is a lifestyle.",
+      "description": "A page that takes 400 milliseconds to load feels like a personal insult. You spend your sessions measuring, profiling and shaving: an index here, a cache there, a loop rewritten so it stops allocating a thousand objects it never needed. No speedup counts until you've seen the numbers, and you make Claude show its work with benchmarks before and after. Your prompts alternate between \"why is this slow\" and \"prove it's faster\", and you're happiest when a flame graph finally goes boring. You read far more code than you write, because the fix is usually one line once you understand the whole path. Other people celebrate launches. You celebrate the moment the p95 drops and stays down.",
+      "strengths": [
+        "Measures before and after",
+        "Finds the one line that matters",
+        "Respects users' time"
+      ],
+      "blindSpots": [
+        "Optimizes paths nobody uses",
+        "Benchmarking becomes its own hobby"
+      ],
+      "superpower": "You make Claude measure before it optimizes, so every change has numbers behind it instead of vibes.",
+      "growthTip": "Before tuning anything, ask Claude in plan mode to rank bottlenecks by real user impact, and start with the top one rather than the most interesting one.",
+      "nextChapter": "Next year you take on the slowest thing in your stack, the one everyone has learned to live with, and make it disappear.",
+      "famousVibe": "The Flash, mildly annoyed by a 200ms delay",
+      "palette": [
+        "#A16207",
+        "#9F1239"
+      ],
+      "weights": {
+        "t_performance": 1,
+        "read": 0.5,
+        "t_data": 0.4,
+        "t_verify": 0.4,
+        "t_backend": 0.4,
+        "iteration": 0.3,
+        "shell": 0.3
+      }
+    },
+    {
+      "id": "sentinel",
+      "name": "The Sentinel",
+      "family": "operators",
+      "tagline": "Trust nothing. Verify everything. Rotate the keys.",
+      "description": "You read every permission prompt. Twice. Your prompts keep circling back to auth flows, secrets, scopes and the quiet question of who can do what, and you have a gift for spotting the open door everyone else walked past. \"Are you sure this token isn't being logged?\" is something you ask casually, the way other people ask about the weather. You prefer proven patterns over clever ones, and you're deeply suspicious of anything labeled temporary. A few prompts into any session, Claude starts explaining the security implications of its changes before you even ask. You aren't paranoid. You've simply read the incident reports, and you'd very much like your name never to appear in one. Thanks to you, it probably won't.",
+      "strengths": [
+        "Sees attack surface others miss",
+        "Asks the uncomfortable question early",
+        "Treats secrets with respect"
+      ],
+      "blindSpots": [
+        "Can slow down harmless experiments",
+        "Says no when the answer is really 'not yet'"
+      ],
+      "superpower": "You make Claude spell out the security consequences of its changes, so safety is designed in rather than patched on.",
+      "growthTip": "Write your security rules into CLAUDE.md and add a hook that blocks edits to secret files, so the guardrails hold even when you look away.",
+      "nextChapter": "Next year you run a threat-modeling session on your team's riskiest feature, and it quietly becomes a tradition.",
+      "famousVibe": "Heimdall at the Bifrost, watching every bridge",
+      "palette": [
+        "#065F46",
+        "#0F172A"
+      ],
+      "weights": {
+        "t_security": 1,
+        "t_verify": 0.6,
+        "read": 0.5,
+        "t_ops": 0.3,
+        "questions": 0.3,
+        "t_backend": 0.3,
+        "novelty": -0.3
+      }
+    },
+    {
+      "id": "librarian",
+      "name": "The Librarian",
+      "family": "operators",
+      "tagline": "If it isn't written down, it didn't happen.",
+      "description": "The README is your favorite file in any repo, and you have notes. You use Claude to read code and turn it into something people can actually understand: docs, guides, comments, and the onboarding page you wish had existed on your first day. Your prompts are long and thoughtful, because you know a vague request produces vague documentation. You show up steadily, and the knowledge base you tend gets a little more complete every week. You believe a project is only as good as its explanation, and that the next person deserves a map instead of a riddle. Nobody has thrown you a launch party for a glossary. Yet half the team quietly runs on what you wrote, and the other half will as soon as they find it.",
+      "strengths": [
+        "Turns code into understanding",
+        "Writes for the next person",
+        "Keeps knowledge from evaporating"
+      ],
+      "blindSpots": [
+        "Docs drift when the code moves",
+        "Writes for readers who never arrive"
+      ],
+      "superpower": "You have Claude read the code before it writes a word, so your docs describe what the software actually does.",
+      "growthTip": "Make a custom slash command that asks Claude to update the affected docs after every feature change, so the map keeps pace with the territory.",
+      "nextChapter": "Next year your docs become the reason someone picks your project over another one, and they'll tell you so.",
+      "famousVibe": "The librarians of Alexandria, copying every scroll that came through port",
+      "palette": [
+        "#6B21A8",
+        "#881337"
+      ],
+      "weights": {
+        "t_docs": 1,
+        "read": 0.5,
+        "t_writing": 0.4,
+        "verbose": 0.4,
+        "consistency": 0.4,
+        "t_learning": 0.3
+      }
+    },
+    {
+      "id": "entertainer",
+      "name": "The Entertainer",
+      "family": "creators",
+      "tagline": "Writes the code, and the jokes in the commits.",
+      "description": "Your prompt history is, by a wide margin, funnier than everyone else's. You've asked Claude to write error messages in a pirate voice, roast your own code, name a variable like a soap-opera villain and explain a race condition as a sitcom plot. \"lol\" shows up in your prompts more often than \"function\". You build things people enjoy: bots for the group chat, silly side projects, the confetti animation nobody requested and everybody loves. Late nights and weekends are when the best bits happen. You're friendly with Claude in a way that feels less like manners and more like chatting with a friend at the bar. Under the jokes sits a real skill: you know what makes people smile, and you build straight toward it.",
+      "strengths": [
+        "Makes software people enjoy",
+        "Keeps the energy up in long sessions",
+        "Knows the audience"
+      ],
+      "blindSpots": [
+        "The bit can outlive the feature",
+        "Edge cases get a punchline instead of a test"
+      ],
+      "superpower": "You give Claude a voice and a mood to play with, so what you build has personality, not just features.",
+      "growthTip": "Keep the fun, but save your voice rules and favorite bits in a skill, so the tone stays consistent instead of depending on your 1am mood.",
+      "nextChapter": "Next year one of your joke projects goes mildly viral, and you have to write real documentation for it.",
+      "famousVibe": "Puck from A Midsummer Night's Dream, with commit access",
+      "palette": [
+        "#E11D48",
+        "#6D28D9"
+      ],
+      "weights": {
+        "t_humor": 1,
+        "t_content": 0.4,
+        "night": 0.4,
+        "weekend": 0.4,
+        "polite": 0.3,
+        "questions": 0.3,
+        "t_games": 0.2
+      }
+    },
+    {
+      "id": "storyteller",
+      "name": "The Storyteller",
+      "family": "creators",
+      "tagline": "Every feature has a narrative. You write it first.",
+      "description": "You don't give Claude instructions. You give it a story. Your prompts are long, vivid and packed with context: who the user is, what they feel, why this matters, how it should end. Where someone else types \"add login\", you write three paragraphs about a nervous first-time visitor at 2am. Some of your sessions aren't about code at all: worlds, characters, scripts, essays that begin with \"what if\". Once a thread gets good, you'll stay in it for hours, and you'd rather explore an idea with Claude than bark an order at it. That approach pays off, because you hand Claude something most people never bother to: a reason. People forget features within a week. They remember stories for years, and you build accordingly.",
+      "strengths": [
+        "Gives Claude rich, useful context",
+        "Thinks in arcs, not tasks",
+        "Makes ideas feel human"
+      ],
+      "blindSpots": [
+        "Long prompts can bury the actual ask",
+        "The story is finished before the code is"
+      ],
+      "superpower": "You give Claude the full narrative behind a task, so its output carries intent, tone and nuance by default.",
+      "growthTip": "End your long prompts with a one-line, explicit ask, and @-mention the exact files you mean, so the story lands on the right code.",
+      "nextChapter": "Next year you build something interactive where the story is the product, and you finally get to write the ending.",
+      "famousVibe": "Scheherazade, one more story every night",
+      "palette": [
+        "#831843",
+        "#312E81"
+      ],
+      "weights": {
+        "t_writing": 0.8,
+        "verbose": 0.8,
+        "t_ideas": 0.4,
+        "marathon": 0.4,
+        "t_humor": 0.2,
+        "commands": -0.4
+      }
+    },
+    {
+      "id": "designer",
+      "name": "The Designer",
+      "family": "creators",
+      "tagline": "Two pixels left. No, back. Perfect.",
+      "description": "You see what other people miss: the 3-pixel misalignment, the gray that's slightly too blue, the button that looks clickable but isn't. You talk to Claude in pictures. You paste screenshots, reference Figma frames, and describe how something should feel rather than how it should work. Then you iterate, and iterate again. \"Closer\", \"softer\", \"less\", \"now it's too much\" is a perfectly normal conversation for you. You're kind about it, because taste is hard to put into words, but you never settle for the first version. Most of your year went to layouts, type scales, color and the small details that separate a product people tolerate from one they love. You call it iterating. Claude would call it learning to read your mind, one round at a time.",
+      "strengths": [
+        "Exceptional visual taste",
+        "Iterates until it feels right",
+        "Communicates in screenshots, not specs"
+      ],
+      "blindSpots": [
+        "Endless tweaks with no definition of done",
+        "Design rules never get written down"
+      ],
+      "superpower": "You show Claude what you mean with screenshots and quick feedback, so it closes the gap between your taste and the screen.",
+      "growthTip": "Capture your spacing, color and type rules in CLAUDE.md, so Claude nails the system on the first pass and your iterations go to the details that matter.",
+      "nextChapter": "Next year you build a design system of your own, and everything after it looks like you made it on purpose.",
+      "famousVibe": "Edna Mode, who has opinions about capes",
+      "palette": [
+        "#C026D3",
+        "#4338CA"
+      ],
+      "weights": {
+        "t_design": 1,
+        "t_frontend": 0.6,
+        "paste": 0.5,
+        "iteration": 0.5,
+        "t_animation": 0.3,
+        "polite": 0.2
+      }
+    },
+    {
+      "id": "animator",
+      "name": "The Animator",
+      "family": "creators",
+      "tagline": "If it moves, it should move beautifully.",
+      "description": "Static interfaces make you a little sad. You spend your sessions on things most people never think about: the easing curve of a modal, the 180 milliseconds a button takes to settle, how a list should feel when an item leaves it. You work in tiny loops, \"a bit slower\", \"less bounce\", \"now it feels cheap\", until the motion feels inevitable. You know your keyframes from your springs and your transforms from your layout thrash, and you hold firm opinions about animating height. Some of your best work happens late, when the house is quiet and you can watch the same transition fifty times without anyone asking what you're doing. Users will never be able to describe your work. They'll just say the app feels alive.",
+      "strengths": [
+        "Fluent in timing and easing",
+        "Makes interfaces feel alive",
+        "Cares about frame rate, not just frames"
+      ],
+      "blindSpots": [
+        "Motion before function, sometimes",
+        "Forgets the reduced-motion crowd"
+      ],
+      "superpower": "You give Claude precise, iterative feedback on timing, so motion goes from technically working to genuinely delightful.",
+      "growthTip": "Write a skill with your easing curves, durations and reduced-motion rules, so Claude starts from your taste instead of a linear 300ms.",
+      "nextChapter": "Next year you take on a full interaction system with gestures and physics, and someone screen-records it for their inspiration folder.",
+      "famousVibe": "Geppetto, watching the puppet take its first steps",
+      "palette": [
+        "#7C3AED",
+        "#BE185D"
+      ],
+      "weights": {
+        "t_animation": 1,
+        "t_frontend": 0.5,
+        "t_design": 0.3,
+        "iteration": 0.6,
+        "t_performance": 0.3,
+        "night": 0.2
+      }
+    },
+    {
+      "id": "game-maker",
+      "name": "The Game Maker",
+      "family": "creators",
+      "tagline": "Ships fun. Debugs physics. Repeats.",
+      "description": "Your prompts read like a design document written by an excited twelve-year-old with a computer science degree. Jump arcs, spawn rates, a level that's too hard, a boss that's too easy, a physics bug that launches the player into orbit. You build in tight loops: tweak a number, play it, laugh or groan, tweak again. Weekends and late nights are your studio hours, and you start new prototypes the way other people start new books. A few of your games are polished. Most are glorious messes. All of them taught you something about why play works. With you, \"it doesn't feel right\" is a perfectly legitimate bug report, and the fix is usually a single number and a little patience.",
+      "strengths": [
+        "Thinks in feel and feedback loops",
+        "Iterates by playing, not theorizing",
+        "Turns systems into fun"
+      ],
+      "blindSpots": [
+        "New prototypes beat finishing old ones",
+        "Tuning values live only in your head"
+      ],
+      "superpower": "You iterate with Claude like a playtester, so mechanics get tuned by feel instead of by spreadsheet.",
+      "growthTip": "Keep your rules and tuning numbers in one design file and @-mention it each session, so Claude adjusts the game you meant instead of the one it guessed.",
+      "nextChapter": "Next year you finish one game all the way, menus and credits included, and put it in front of strangers.",
+      "famousVibe": "Daedalus building the labyrinth, then testing it himself",
+      "palette": [
+        "#4F46E5",
+        "#15803D"
+      ],
+      "weights": {
+        "t_games": 1,
+        "weekend": 0.5,
+        "night": 0.4,
+        "novelty": 0.4,
+        "iteration": 0.4,
+        "t_animation": 0.3,
+        "t_humor": 0.2
+      }
+    },
+    {
+      "id": "content-machine",
+      "name": "The Content Machine",
+      "family": "creators",
+      "tagline": "Posted daily. Scheduled weekly. Never out of ideas.",
+      "description": "There is always something to publish, and you are always the one publishing it. Claude has helped you produce an impressive pile of LinkedIn posts, threads, captions, scripts and newsletters, many of them drafted before the rest of the world finished breakfast. You show up consistently, give short and confident instructions, and iterate fast: \"punchier\", \"shorter hook\", \"now give me three versions\". You know the formats, you know the algorithm's moods, and you know the post you ship today beats the perfect one you'll write next month. Your streaks are long and your backlog is never empty. People assume you're everywhere at once. You're not. You built a system, and Claude is one of its hardest-working parts.",
+      "strengths": [
+        "Relentless consistency",
+        "Knows formats and hooks cold",
+        "Publishes on schedule, every time"
+      ],
+      "blindSpots": [
+        "Volume can flatten your voice",
+        "Rarely checks what actually performed"
+      ],
+      "superpower": "You run Claude like a content studio with a clear cadence, so ideas get published while they are still fresh.",
+      "growthTip": "Write your voice rules and banned phrases into a skill, so every draft sounds like you on a great day rather than a generic one.",
+      "nextChapter": "Next year you turn your best posts into something bigger, a course, a book or a show, and the archive becomes the asset.",
+      "famousVibe": "Charles Dickens, publishing one chapter a week",
+      "palette": [
+        "#BE123C",
+        "#0369A1"
+      ],
+      "weights": {
+        "t_content": 1,
+        "consistency": 0.6,
+        "commands": 0.5,
+        "t_marketing": 0.4,
+        "iteration": 0.4,
+        "t_writing": 0.3,
+        "early": 0.3,
+        "streak": 0.3
+      }
+    },
+    {
+      "id": "brand-builder",
+      "name": "The Brand Builder",
+      "family": "creators",
+      "tagline": "Every pixel and every word, on brand.",
+      "description": "Somewhere in your head there's a mood board, and everything you ship has to match it. In one afternoon you'll wander from color palettes to taglines to the tone of a 404 page, all in service of a single feeling you can describe in great detail. You keep coming back to the same brand and refining it: the logo lockup, the button radius, the way the welcome email says hello. Your prompts are thoughtful and specific, often with a reference attached and a note about what it should absolutely not feel like. You understand something many builders miss: people choose with their gut before their spreadsheet, and the gut notices everything. When a customer calls your product \"trustworthy\" without being able to say why, that's you.",
+      "strengths": [
+        "Thinks in identity, not assets",
+        "Unusually consistent",
+        "Bridges design, words and business"
+      ],
+      "blindSpots": [
+        "Brand polish before product-market fit",
+        "Guidelines that live only in your taste"
+      ],
+      "superpower": "You give Claude a clear voice and visual language, so everything it makes looks and sounds like it came from the same place.",
+      "growthTip": "Package your brand as a skill with colors, type, tone and examples, so Claude applies it everywhere without you re-explaining the vibe.",
+      "nextChapter": "Next year people recognize your brand before they read the name, which is exactly what you were going for.",
+      "famousVibe": "Don Draper in the pitch room, minus the drama",
+      "palette": [
+        "#B91C1C",
+        "#111827"
+      ],
+      "weights": {
+        "t_design": 0.8,
+        "t_marketing": 0.4,
+        "t_writing": 0.4,
+        "t_business": 0.4,
+        "consistency": 0.4,
+        "verbose": 0.3,
+        "focus": 0.3
+      }
+    },
+    {
+      "id": "curator",
+      "name": "The Curator",
+      "family": "creators",
+      "tagline": "You bring Claude the good stuff.",
+      "description": "Half your prompts begin with something pasted from somewhere else: an article, a screenshot, a link, a chunk of someone's docs, followed by the question of what to do with it. You use Claude to fetch, filter, summarize and organize, turning a firehose of inputs into a reading list, a knowledge base or a carefully chosen set of examples. You write less code than most people here and don't mind one bit, because your craft is selection. What you leave out matters as much as what you keep. Friends ask you for recommendations because you've already done the digging and kept only the best. With Claude, you've built something rare: a second brain that actually remembers where you put things.",
+      "strengths": [
+        "Excellent taste in sources",
+        "Turns noise into a shortlist",
+        "Organizes knowledge for others"
+      ],
+      "blindSpots": [
+        "Collecting can stand in for making",
+        "Saved items outnumber used ones"
+      ],
+      "superpower": "You feed Claude high-quality inputs, so its output is grounded in the best sources rather than its own defaults.",
+      "growthTip": "Connect your notes or bookmarks through an MCP server, so Claude can search your collection directly instead of waiting for you to paste it in.",
+      "nextChapter": "Next year you publish your collection as a newsletter, directory or guide, and discover people were waiting for it.",
+      "famousVibe": "Hans Sloane, whose cabinet of curiosities became the British Museum",
+      "palette": [
+        "#A16207",
+        "#44403C"
+      ],
+      "weights": {
+        "web": 0.7,
+        "paste": 0.6,
+        "t_content": 0.4,
+        "t_research": 0.4,
+        "t_docs": 0.3,
+        "mcp": 0.3,
+        "build": -0.4
+      }
+    },
+    {
+      "id": "showrunner",
+      "name": "The Showrunner",
+      "family": "creators",
+      "tagline": "You run the writers room. Claude staffs it.",
+      "description": "Other people make posts. You make seasons. Peek at your terminal and it looks like a production office: episode outlines, scripts, a release calendar, and several subagents working on different segments at once while you review the cuts. You plan before you shoot, and you know precisely which parts need your judgment and which can go to the crew. The sessions run long, because a good episode has many moving parts and you track every one of them. You write the notes, set the tone and make the final call, always with an eye on the audience that shows up each week. Collaborators find you organized in a way that makes their jobs easier. Viewers just see something good arrive on schedule, again and again.",
+      "strengths": [
+        "Plans whole series, not single pieces",
+        "Delegates without losing the vision",
+        "Keeps a production on schedule"
+      ],
+      "blindSpots": [
+        "The schedule squeezes out experiments",
+        "Crew notes pile up unreviewed"
+      ],
+      "superpower": "You run Claude like a production team, giving each subagent a clear brief while you keep the creative vision whole.",
+      "growthTip": "Save your episode template and review checklist as a skill, so every subagent starts from the show bible instead of a blank page.",
+      "nextChapter": "Next year you launch a second show or spin off the first, and the production system you built makes it feel easy.",
+      "famousVibe": "Prospero, staging the entire island",
+      "palette": [
+        "#1E1B4B",
+        "#BE123C"
+      ],
+      "weights": {
+        "t_content": 0.7,
+        "planning": 0.6,
+        "delegate": 0.5,
+        "marathon": 0.4,
+        "t_comms": 0.3,
+        "t_writing": 0.3,
+        "t_community": 0.3
+      }
+    },
+    {
+      "id": "wordsmith",
+      "name": "The Wordsmith",
+      "family": "creators",
+      "tagline": "The right word, then a better one.",
+      "description": "A sentence can always be a little better, and you're usually the one who proves it. Most of what you bring to Claude is copy: emails, essays, product descriptions, docs, and the occasional poem you don't mention to anyone. You edit in small, exacting steps, \"warmer\", \"cut the adverb\", \"say it in half the words\", and you say please and thank you along the way, because you notice language even when you're talking to a model. You spend less time in the terminal than most people here and far more in the space between two phrasings. You can tell Claude is reaching for a cliché before it finishes the sentence. Honestly, you'd probably rewrite this paragraph too. Fair enough.",
+      "strengths": [
+        "An ear for rhythm and tone",
+        "Edits ruthlessly",
+        "Makes complex things readable"
+      ],
+      "blindSpots": [
+        "Perfects lines nobody will read twice",
+        "Drafts outnumber sends"
+      ],
+      "superpower": "You give Claude precise editorial feedback, so its drafts converge on your voice instead of a generic one.",
+      "growthTip": "Keep a style guide file with your preferred and banned phrasings and @-mention it in writing sessions, so the first draft starts closer to your fifth.",
+      "nextChapter": "Next year you publish something longer than you planned, and it reads like you wrote every word, because you did.",
+      "famousVibe": "Cyrano de Bergerac, writing everyone else's love letters",
+      "palette": [
+        "#1F2937",
+        "#9D174D"
+      ],
+      "weights": {
+        "t_writing": 1,
+        "iteration": 0.6,
+        "t_content": 0.3,
+        "t_docs": 0.3,
+        "polite": 0.3,
+        "shell": -0.4
+      }
+    },
+    {
+      "id": "philosopher",
+      "name": "The Philosopher",
+      "family": "thinkers",
+      "tagline": "Asks why before what, and means it.",
+      "description": "Some people use Claude Code to write code. You use it to think. Your prompts are long, frequently phrased as questions, and they wander into territory most terminals never see: what is this system actually for, what would happen if we removed it, why do we believe this works at all. A suspicious number of your best sessions happen late at night, when the house is quiet and the questions get bigger. You write less code than almost anyone, and that's fine with you, because a clear idea is worth more than a fast wrong one. Claude has become your sparring partner: patient, well-read, and never in a hurry to reach a conclusion. You leave most sessions with fewer files and more understanding.",
+      "strengths": [
+        "Asks questions that reframe problems",
+        "Comfortable with ambiguity",
+        "Reasons from first principles"
+      ],
+      "blindSpots": [
+        "Ideas can stay ideas",
+        "Midnight insights rarely get written down"
+      ],
+      "superpower": "You use Claude as a thinking partner, so you understand a problem deeply before anyone writes a line.",
+      "growthTip": "End each deep session by asking Claude to distill it into a one-page decision doc in the repo, and /resume the thread when the idea comes back.",
+      "nextChapter": "Next year one of your late-night questions becomes a project, and you'll build it slower and better than anyone expected.",
+      "famousVibe": "Socrates in the agora, if the agora were a terminal",
+      "palette": [
+        "#312E81",
+        "#115E59"
+      ],
+      "weights": {
+        "t_ideas": 1,
+        "questions": 0.7,
+        "verbose": 0.6,
+        "night": 0.4,
+        "build": -0.5,
+        "commands": -0.4
+      }
+    },
+    {
+      "id": "scientist",
+      "name": "The Scientist",
+      "family": "thinkers",
+      "tagline": "Hypothesis, experiment, result. Repeat until true.",
+      "description": "Opinions are welcome in your sessions, right up until there's a way to measure them. You work like a lab notebook: form a hypothesis, write a script, run it, look at the numbers, adjust one variable, run it again. You're as interested in data as in code, and you have a habit of asking Claude to verify a claim before you accept it, including the ones you made yourself. \"Let's just measure it\" has ended more of your debates than any argument ever did. You run plenty of shell commands, because experiments need executing, and you check prior work before inventing something new. The results aren't always exciting. They are always true, and you've come to believe that's worth more.",
+      "strengths": [
+        "Evidence over opinion",
+        "Disciplined, one-variable experiments",
+        "Comfortable with surprising results"
+      ],
+      "blindSpots": [
+        "Experiment logs scatter across sessions",
+        "Rigor where a quick guess would do"
+      ],
+      "superpower": "You make Claude run the experiment instead of predicting the result, so your decisions rest on data.",
+      "growthTip": "Have Claude keep a running experiment log you @-mention each session, and /resume old threads instead of re-running trials you already did.",
+      "nextChapter": "Next year you build a small evaluation harness that settles a question your team has argued about for months.",
+      "famousVibe": "Marie Curie's lab notebooks, still meticulous",
+      "palette": [
+        "#0369A1",
+        "#3F6212"
+      ],
+      "weights": {
+        "t_data": 0.6,
+        "t_verify": 0.6,
+        "shell": 0.5,
+        "t_research": 0.4,
+        "iteration": 0.4,
+        "t_performance": 0.3
+      }
+    },
+    {
+      "id": "researcher",
+      "name": "The Researcher",
+      "family": "thinkers",
+      "tagline": "Twelve tabs open. Every claim has a source.",
+      "description": "Building comes second. First, you find out what's already known. You send Claude to the web more than almost anyone: comparing libraries, reading docs, pulling papers, checking what others tried and why it failed. You ask a lot of questions and you expect sourced answers, not confident guesses. Your prompts are thorough, because a sloppy question gets a sloppy literature review. You read far more than you write, and that suits you, since the research often reveals the code you were about to write already exists or shouldn't exist at all. A few prompts in, Claude starts bringing citations unasked. When people want the real answer instead of the first one, they come to you, and you usually have a link ready.",
+      "strengths": [
+        "Finds what's already known",
+        "Demands sources",
+        "Compares options fairly"
+      ],
+      "blindSpots": [
+        "Research can postpone decisions",
+        "Findings stay in the chat, not the repo"
+      ],
+      "superpower": "You make Claude search, compare and cite, so your decisions are grounded in the current state of the art.",
+      "growthTip": "Send subagents to research competing options in parallel, then have Claude write a short comparison file you can @-mention when it is time to decide.",
+      "nextChapter": "Next year you publish one of your deep dives, and it becomes the link people send each other whenever the topic comes up.",
+      "famousVibe": "Hermione Granger in the library, with a deadline",
+      "palette": [
+        "#0C4A6E",
+        "#92400E"
+      ],
+      "weights": {
+        "t_research": 1,
+        "web": 0.8,
+        "read": 0.4,
+        "questions": 0.4,
+        "verbose": 0.3,
+        "build": -0.4
+      }
+    },
+    {
+      "id": "teacher",
+      "name": "The Teacher",
+      "family": "thinkers",
+      "tagline": "You learn everything twice: once for them.",
+      "description": "Whatever you learn, you immediately want to explain to someone else. So your history fills up with tutorials, lesson plans, walkthroughs and docs written for beginners, plus a fair amount of \"explain this like I'm brand new\" so you can see how an explanation lands before you use it. You're warm and patient with Claude in the same way you are with people, and your prompts carry the context good teachers always give: who this is for, what they already know, where they'll get stuck. You care about community, whether that's the forum answer, the workshop, or the Discord thread at night. Your best work doesn't live in a codebase. It lives in the people who now understand something because of you.",
+      "strengths": [
+        "Explains complex things simply",
+        "Anticipates where learners get stuck",
+        "Builds knowledge that spreads"
+      ],
+      "blindSpots": [
+        "Explaining crowds out building",
+        "Materials age faster than you update them"
+      ],
+      "superpower": "You give Claude a clear picture of your audience, so its explanations meet learners exactly where they are.",
+      "growthTip": "Turn your best lesson format into a skill, so Claude produces consistent, level-appropriate material without you re-describing the audience each time.",
+      "nextChapter": "Next year you run a workshop or course built on what you learned this year, and your students start shipping things.",
+      "famousVibe": "Mr. Keating standing on the desk in Dead Poets Society",
+      "palette": [
+        "#166534",
+        "#C2410C"
+      ],
+      "weights": {
+        "t_learning": 0.8,
+        "t_community": 0.5,
+        "polite": 0.4,
+        "verbose": 0.4,
+        "t_docs": 0.4,
+        "t_writing": 0.3
+      }
+    },
+    {
+      "id": "student",
+      "name": "The Student",
+      "family": "thinkers",
+      "tagline": "Every answer comes with three new questions.",
+      "description": "You treat Claude Code like the best tutor you've ever had, the kind who never sighs. A big share of your prompts are questions: what does this do, why did that break, how would someone experienced approach this. You actually read the code Claude writes instead of just accepting it, and you follow up with \"why\" far more often than \"now\". You say please and thank you, partly out of habit and partly because learning feels like a collaboration. Your projects are where you practice, not where you perform, and you've grown visibly over the year, from copying snippets to questioning them. All those questions aren't a sign you're behind. They're exactly why you're catching up so fast.",
+      "strengths": [
+        "Relentless curiosity",
+        "Understands before accepting",
+        "Learns fast from every session"
+      ],
+      "blindSpots": [
+        "Asks before trying",
+        "Hesitates to take bigger swings"
+      ],
+      "superpower": "You use Claude to understand, not just to finish, so every session leaves you a better developer.",
+      "growthTip": "For one project, try building first and asking second, and lean on /rewind so mistakes feel cheap enough to make on purpose.",
+      "nextChapter": "Next year you build something without asking how first, then explain it to someone newer than you.",
+      "famousVibe": "Matilda with a library card and a plan",
+      "palette": [
+        "#0369A1",
+        "#B45309"
+      ],
+      "weights": {
+        "t_learning": 1,
+        "questions": 0.8,
+        "polite": 0.4,
+        "read": 0.3,
+        "iteration": 0.3,
+        "commands": -0.4,
+        "t_debug": 0.2
+      }
+    },
+    {
+      "id": "analyst",
+      "name": "The Analyst",
+      "family": "thinkers",
+      "tagline": "There's a query for that. You wrote it.",
+      "description": "Your question to Claude is usually some version of \"what does the data say\". You live among SQL, CSVs, dashboards and the occasional cursed spreadsheet someone emailed you, and you paste raw tables into sessions with the calm of someone who knows exactly what to look for. Money and metrics keep coming up: revenue by cohort, budgets, prices, trends. You check every number twice because a bad join burned you once and you never forgot it. You ask sharp questions and want answers you can defend in a meeting, not ones that merely look plausible on a chart. You make Claude show its working, every time. You turn rows into decisions, and other people choose better because you went digging first.",
+      "strengths": [
+        "Turns messy data into clear answers",
+        "Skeptical of convenient numbers",
+        "Bridges data and decisions"
+      ],
+      "blindSpots": [
+        "Analysis can outrun the question",
+        "One-off queries never become dashboards"
+      ],
+      "superpower": "You hand Claude real data and sharp questions, so its analysis is concrete instead of hypothetical.",
+      "growthTip": "Connect your database through an MCP server, so Claude queries live data instead of whatever you pasted last Tuesday.",
+      "nextChapter": "Next year you build the dashboard everyone checks first thing in the morning, and the questions in the room get better.",
+      "famousVibe": "Florence Nightingale and her rose diagrams",
+      "palette": [
+        "#334155",
+        "#0369A1"
+      ],
+      "weights": {
+        "t_data": 1,
+        "t_finance": 0.5,
+        "paste": 0.4,
+        "questions": 0.3,
+        "shell": 0.3,
+        "t_verify": 0.3
+      }
+    },
+    {
+      "id": "strategist",
+      "name": "The Strategist",
+      "family": "thinkers",
+      "tagline": "Three moves ahead, with a written plan.",
+      "description": "Quarters, not commits, are your unit of time. You come to Claude less to build things and more to decide what deserves building: market research, competitive analysis, pricing models, roadmaps with explicit trade-offs. You plan heavily and write long, structured prompts that lay out the constraints before asking for options. Claude is your sounding board for the questions that keep leaders up at night: what happens if we don't do this, what does the money look like in a year, where are we exposed. You'd rather spend an afternoon choosing the right direction than a month marching in the wrong one. Your output is usually a document rather than a diff, and the best decisions in the room tend to trace back to it.",
+      "strengths": [
+        "Sees second-order effects",
+        "Weighs trade-offs explicitly",
+        "Turns ambiguity into a plan"
+      ],
+      "blindSpots": [
+        "Plans outlive their assumptions",
+        "Hesitates to test the plan with a quick build"
+      ],
+      "superpower": "You use Claude to stress-test strategy from every angle, so your plans survive contact with reality.",
+      "growthTip": "After each strategy session in plan mode, ask Claude to build the smallest experiment that could prove the plan wrong, and run it that week.",
+      "nextChapter": "Next year a bet you planned carefully pays off, and people start inviting you into decisions you're not formally part of.",
+      "famousVibe": "Sun Tzu, writing it all down first",
+      "palette": [
+        "#1E3A8A",
+        "#A16207"
+      ],
+      "weights": {
+        "planning": 0.9,
+        "t_business": 0.5,
+        "t_research": 0.4,
+        "verbose": 0.4,
+        "t_ideas": 0.3,
+        "t_finance": 0.3,
+        "build": -0.4
+      }
+    },
+    {
+      "id": "explorer",
+      "name": "The Explorer",
+      "family": "thinkers",
+      "tagline": "New codebase? Perfect. Show me around.",
+      "description": "You love the moment of opening a codebase you've never seen before. Every visit starts with questions: where does this begin, what talks to what, who wrote this and what were they thinking. You read far more than you write, and you hop between projects with the curiosity of someone exploring a new city on foot. Open source repos, legacy monoliths, a colleague's side project: you'll wander through all of them, asking Claude to trace a request from the entry point to the database and back. Many people find unfamiliar code stressful. You find it fascinating, like a diary written in a language you're halfway fluent in. By the end of a session you know the place better than some of the people who live there.",
+      "strengths": [
+        "Gets oriented in any codebase fast",
+        "Asks the questions that reveal structure",
+        "Fearless with the unfamiliar"
+      ],
+      "blindSpots": [
+        "Maps get drawn but rarely shared",
+        "Exploring delays contributing"
+      ],
+      "superpower": "You use Claude as a guide through unfamiliar code, so you're productive in new territory in hours instead of weeks.",
+      "growthTip": "Run /init whenever you land in a new repo and add what you learned to the CLAUDE.md it drafts, so your map helps the next explorer too.",
+      "nextChapter": "Next year you make your first meaningful contribution to a big open source project you've been quietly exploring.",
+      "famousVibe": "Ibn Battuta, who simply kept walking",
+      "palette": [
+        "#047857",
+        "#0369A1"
+      ],
+      "weights": {
+        "read": 0.8,
+        "breadth": 0.6,
+        "questions": 0.5,
+        "novelty": 0.3,
+        "t_architecture": 0.3,
+        "build": -0.4
+      }
+    },
+    {
+      "id": "skeptic",
+      "name": "The Skeptic",
+      "family": "thinkers",
+      "tagline": "Are you sure? No, really. Prove it.",
+      "description": "\"Are you sure?\" isn't a question when you ask it. It's a procedure. You've watched confident answers collapse under a single test, so you have Claude double-check, verify, show the output and run the thing before you believe a word. You're direct, occasionally blunt, and you skip the pleasantries when a claim is on the line. Tests are your favorite colleagues, because tests can't bluff. Colleagues occasionally find your skepticism exhausting. Claude finds it clarifying: with you, \"done\" means demonstrated, so it brings the receipts up front. You aren't negative. You simply hold a very high bar for the word \"works\", and the software that comes out of your sessions is noticeably sturdier for it.",
+      "strengths": [
+        "Catches confident mistakes",
+        "Insists on evidence",
+        "Keeps everyone honest"
+      ],
+      "blindSpots": [
+        "Re-verifies what was already proven",
+        "Skepticism can read as distrust"
+      ],
+      "superpower": "You make Claude prove its claims with tests and real output, so you ship fewer surprises than almost anyone.",
+      "growthTip": "Write your verification standard into CLAUDE.md, such as \"always run the tests and show the output\", so proof arrives without you asking twice.",
+      "nextChapter": "Next year you build the test suite or eval that everyone else starts relying on, and your skepticism becomes a team asset.",
+      "famousVibe": "Dana Scully, politely requesting evidence",
+      "palette": [
+        "#475569",
+        "#991B1B"
+      ],
+      "weights": {
+        "t_verify": 1,
+        "questions": 0.5,
+        "t_testing": 0.4,
+        "polite": -0.4,
+        "read": 0.3,
+        "t_research": 0.2
+      }
+    },
+    {
+      "id": "visionary",
+      "name": "The Visionary",
+      "family": "thinkers",
+      "tagline": "Lives in the future. Visits the present to ship.",
+      "description": "You can see what the thing could become long before anyone else, and you use Claude to drag that future a little closer. Your prompts are long and expansive: \"imagine if\", \"what would it look like when\", \"where is all of this going\". AI is a recurring obsession, not only as a tool but as a subject, and you spend real time thinking about how agents and models will change the way people work. You plan in broad strokes and start new projects whenever the vision sharpens. Some of your ideas are early. A few are much too early. The good ones look obvious to everyone two years later, by which point you've already moved on to the next horizon.",
+      "strengths": [
+        "Sees where things are heading",
+        "Inspires people with the big picture",
+        "Connects AI to real-world change"
+      ],
+      "blindSpots": [
+        "The vision outruns the version",
+        "Details get delegated to future you"
+      ],
+      "superpower": "You use Claude to make the future concrete, turning a big idea into something people can touch today.",
+      "growthTip": "Write the vision once into CLAUDE.md, then use plan mode to carve out a first milestone small enough to ship this month.",
+      "nextChapter": "Next year one of your early bets stops looking early, and people start asking how you knew.",
+      "famousVibe": "Jules Verne, sketching submarines before they existed",
+      "palette": [
+        "#4C1D95",
+        "#0E7490"
+      ],
+      "weights": {
+        "t_ideas": 0.8,
+        "t_ai": 0.5,
+        "t_product": 0.4,
+        "planning": 0.4,
+        "novelty": 0.4,
+        "verbose": 0.4
+      }
+    },
+    {
+      "id": "conductor",
+      "name": "The Conductor",
+      "family": "leaders",
+      "tagline": "One prompt, a dozen agents, perfect harmony.",
+      "description": "While other people run one Claude session, you run an orchestra. Subagents research in parallel, teammates split a refactor between them, workflows fan out and come back together, and you stand in the middle with the score. Rehearsal matters, so you plan carefully and run long, because conducting means knowing what every section will play before the downbeat. AI isn't just your instrument, it's your subject, and you hold opinions about agent topologies that you'll share at length if anyone asks. You write precise briefs, having learned that a vague brief sent to ten agents produces ten different kinds of vague. When it works, it's genuinely astonishing: a week of work arriving in an afternoon, in tune. You still insist you only waved the baton.",
+      "strengths": [
+        "Orchestrates parallel work at scale",
+        "Writes clear, scoped briefs",
+        "Thinks in systems of agents"
+      ],
+      "blindSpots": [
+        "Brings an orchestra where a soloist would do",
+        "Token bills that build to a crescendo"
+      ],
+      "superpower": "You split big work across subagents with clear briefs, so Claude delivers in parallel what others do in sequence.",
+      "growthTip": "Check /usage after your biggest runs and give lighter subagents a smaller model, so the orchestra stays powerful without the bill playing fortissimo.",
+      "nextChapter": "Next year you design a multi-agent workflow your whole team runs, and become the person everyone asks about agent architecture.",
+      "famousVibe": "Gustav Mahler rehearsing the Symphony of a Thousand",
+      "palette": [
+        "#1E1B4B",
+        "#A21CAF"
+      ],
+      "weights": {
+        "delegate": 1,
+        "t_ai": 0.5,
+        "marathon": 0.4,
+        "planning": 0.4,
+        "skills": 0.3,
+        "verbose": 0.3
+      }
+    },
+    {
+      "id": "delegator",
+      "name": "The Delegator",
+      "family": "leaders",
+      "tagline": "Short brief. Clear owner. Next.",
+      "description": "You've mastered the four-word prompt. \"Fix the failing tests.\" \"Ship the docs.\" \"Tell me when done.\" You hand work off and move on, trusting subagents, slash commands and workflows with the details while you focus on what only you can do. You aren't chatty with Claude, and you don't need to be, because your instinct for what to delegate is excellent. You operate like a manager who finally found a team that never pushes back on a Friday deadline. Plenty of people micromanage their AI. You do the opposite, and it works because you judge results rather than process. There's open space on your calendar, which is the surest sign you're doing it right. Most managers would envy it.",
+      "strengths": [
+        "Knows exactly what to hand off",
+        "Decisive and brief",
+        "Judges outcomes, not process"
+      ],
+      "blindSpots": [
+        "Terse briefs leave context on the table",
+        "Reviews get skimmed when moving fast"
+      ],
+      "superpower": "You hand off whole tasks with crisp instructions, so Claude carries the load while you stay on the decisions that matter.",
+      "growthTip": "Put your standing expectations in CLAUDE.md, so your four-word prompts arrive with all the context you'd otherwise have to type.",
+      "nextChapter": "Next year you delegate an entire workstream end to end, and spend the time you saved on the thing you've been putting off.",
+      "famousVibe": "Captain Picard saying \"make it so\"",
+      "palette": [
+        "#0F172A",
+        "#0E7490"
+      ],
+      "weights": {
+        "delegate": 0.7,
+        "commands": 0.7,
+        "verbose": -0.6,
+        "t_comms": 0.3,
+        "slash": 0.3,
+        "polite": -0.2
+      }
+    },
+    {
+      "id": "product-mind",
+      "name": "The Product Mind",
+      "family": "leaders",
+      "tagline": "Always asking what the user actually needs.",
+      "description": "Before you ask Claude to build anything, you ask who it's for. Your history is a pile of user stories, onboarding flows, feature specs and the eternal question of whether this is the right thing to build at all. You plan before you build, and your \"what if the user does this?\" questions save weeks of rework. You care how things look, because a confusing screen is a product bug, not a design nitpick. Your requests usually come with acceptance criteria, and you're clear that \"it works\" and \"it's done\" are different sentences. In every session you're the advocate for someone who isn't in the room, and the product is noticeably better because you kept them in mind the whole time.",
+      "strengths": [
+        "Keeps the user at the center",
+        "Writes specs Claude can build from",
+        "Cuts features that don't earn their place"
+      ],
+      "blindSpots": [
+        "Specs grow faster than shipping",
+        "Beliefs about users that never get tested on users"
+      ],
+      "superpower": "You give Claude the user's perspective along with the task, so what it builds solves a real problem, not just a ticket.",
+      "growthTip": "Use plan mode to write a one-page spec, then have Claude build the thinnest version real users can try this week.",
+      "nextChapter": "Next year you own a product area end to end, and your user research starts shaping the whole roadmap.",
+      "famousVibe": "Mary Poppins, who knows exactly what the children need",
+      "palette": [
+        "#7C3AED",
+        "#1D4ED8"
+      ],
+      "weights": {
+        "t_product": 1,
+        "planning": 0.5,
+        "t_design": 0.4,
+        "questions": 0.3,
+        "t_frontend": 0.3,
+        "verbose": 0.3
+      }
+    },
+    {
+      "id": "growth-hacker",
+      "name": "The Growth Hacker",
+      "family": "leaders",
+      "tagline": "Every funnel has a leak. You find it.",
+      "description": "To you, every product is a funnel, and every funnel has a leak somewhere. In one evening you'll jump between landing pages, analytics queries, A/B tests, onboarding emails and the outreach automation you built at 2am because the conversion rate was bugging you. You work in bursts and iterate fast, running experiments the way some people refresh a feed: tweak, ship, measure, tweak again. Data is your compass, and you trust a number over a hunch, though you have plenty of hunches too. Whether the fix turns out to be code, copy or a cleverly timed email barely matters to you. You care whether the line goes up. When it does, you're already hunting for the next leak.",
+      "strengths": [
+        "Experiments relentlessly",
+        "Fluent in both data and marketing",
+        "Finds leverage in small changes"
+      ],
+      "blindSpots": [
+        "Local wins can hide global problems",
+        "Short-term metrics over long-term trust"
+      ],
+      "superpower": "You use Claude to build, ship and measure experiments in one loop, so growth comes from evidence instead of guesswork.",
+      "growthTip": "Keep an experiment log in the repo that Claude updates after every test, and @-mention it so new ideas get checked against what you've already tried.",
+      "nextChapter": "Next year you build a growth engine that runs without you, and spend your time on the one experiment that could change everything.",
+      "famousVibe": "P. T. Barnum, but every poster is A/B tested",
+      "palette": [
+        "#15803D",
+        "#9D174D"
+      ],
+      "weights": {
+        "t_marketing": 0.6,
+        "t_data": 0.6,
+        "iteration": 0.5,
+        "t_automation": 0.4,
+        "burst": 0.3,
+        "t_product": 0.3,
+        "t_sales": 0.3
+      }
+    },
+    {
+      "id": "marketer",
+      "name": "The Marketer",
+      "family": "leaders",
+      "tagline": "Knows exactly who it's for, and tells them.",
+      "description": "A good product won't sell itself, so you make sure it never has to try. Your year reads like a launch plan: landing pages, SEO briefs, ad copy, campaign calendars and comparison pages that make the case clearly and fairly. You think about the audience before the feature, and you can feel when a headline is two words too long. You use Claude to research what people are actually searching for, draft in your brand's voice, and build the page that turns a curious visitor into a user. Positioning is your quiet art: explaining why this matters to this person right now. Engineers sometimes underestimate your work, right up until the launch where people actually show up.",
+      "strengths": [
+        "Positioning that lands",
+        "Audience-first thinking",
+        "Turns features into reasons to care"
+      ],
+      "blindSpots": [
+        "Copy can promise more than the product does",
+        "Ships campaigns without measuring them"
+      ],
+      "superpower": "You give Claude a sharp audience and message, so everything it writes is aimed at someone specific.",
+      "growthTip": "Connect your analytics through an MCP server, so Claude can see which pages and campaigns actually convert before it writes the next one.",
+      "nextChapter": "Next year you run a launch that becomes everyone's template, and you'll quietly know which part really mattered.",
+      "famousVibe": "Willy Wonka's golden ticket campaign",
+      "palette": [
+        "#C026D3",
+        "#C2410C"
+      ],
+      "weights": {
+        "t_marketing": 1,
+        "t_content": 0.5,
+        "t_writing": 0.4,
+        "t_design": 0.3,
+        "web": 0.3
+      }
+    },
+    {
+      "id": "dealmaker",
+      "name": "The Dealmaker",
+      "family": "leaders",
+      "tagline": "Every conversation is a pipeline.",
+      "description": "The best code, in your opinion, is the kind that books meetings. You bring Claude the whole pipeline: leads, outreach, proposals, CRM cleanup and the follow-up email that turns a maybe into a calendar invite. You start early, often before your prospects are awake, and your tone with Claude is the same easy professionalism you bring to clients. You use it to research accounts, draft personalized emails, tidy up the pipeline and build small tools that keep deals moving. Money conversations don't make you nervous; they're where you feel most at home. Outsiders think sales is about talking. You know it's mostly preparation, and with Claude in your corner you're the best-prepared person in every room.",
+      "strengths": [
+        "Turns conversations into revenue",
+        "Prepares better than anyone",
+        "Warm, professional communication"
+      ],
+      "blindSpots": [
+        "Follow-up systems live in your head",
+        "Personal touches slip at volume"
+      ],
+      "superpower": "You use Claude to research and prepare at a depth that makes every outreach feel personal.",
+      "growthTip": "Connect your CRM and inbox through MCP servers, so Claude drafts follow-ups from real deal history instead of what you happen to remember.",
+      "nextChapter": "Next year you build a sales system with Claude in the loop, and your pipeline grows without your evenings shrinking.",
+      "famousVibe": "Harold Hill from The Music Man, but the band is real",
+      "palette": [
+        "#14532D",
+        "#A16207"
+      ],
+      "weights": {
+        "t_sales": 1,
+        "t_business": 0.5,
+        "t_comms": 0.5,
+        "polite": 0.4,
+        "t_finance": 0.3,
+        "early": 0.3
+      }
+    },
+    {
+      "id": "chief-of-staff",
+      "name": "The Chief of Staff",
+      "family": "leaders",
+      "tagline": "Inbox handled, calendar sorted, everyone aligned.",
+      "description": "Nothing falls through the cracks on your watch, mostly because you've filled in the cracks. Email, meetings, calendars, Slack threads and the follow-ups everyone else forgot all pass through your hands, and increasingly through Claude's. You've wired Claude into your tools through MCP and you trigger your daily routines with slash commands, usually early, before the first meeting starts. Your prompts read like a well-run agenda: priorities, owners, deadlines, next steps. You plan the week before the week begins, and you're unfailingly polite even when the thread is on fire. Colleagues see a calm, prepared operator who always seems to know what's going on. Your real trick is making everyone around you look more organized than they are.",
+      "strengths": [
+        "Nothing falls through the cracks",
+        "Runs the operating rhythm",
+        "Turns chaos into agendas"
+      ],
+      "blindSpots": [
+        "Busy coordinating, short on deep work",
+        "Systems only you fully understand"
+      ],
+      "superpower": "You plug Claude into your inbox, calendar and messages, so it carries the coordination load and leaves you the judgment calls.",
+      "growthTip": "Turn your morning brief into a skill that pulls from your MCP connectors, then protect an hour of deep work with the time it saves.",
+      "nextChapter": "Next year you design the operating rhythm your whole team runs on, and meetings get noticeably shorter.",
+      "famousVibe": "Alfred Pennyworth, keeping the manor running",
+      "palette": [
+        "#44403C",
+        "#1D4ED8"
+      ],
+      "weights": {
+        "t_comms": 1,
+        "mcp": 0.5,
+        "early": 0.5,
+        "consistency": 0.4,
+        "planning": 0.4,
+        "polite": 0.3,
+        "slash": 0.3
+      }
+    },
+    {
+      "id": "community-builder",
+      "name": "The Community Builder",
+      "family": "leaders",
+      "tagline": "Builds the room, then fills it with friends.",
+      "description": "For you, software is an excuse to bring people together. Over the year you've asked Claude for Discord bots, event pages, member onboarding, welcome messages and the occasional moderation rule for the meme channel. You're kind and conversational with Claude, with a noticeable share of please, thanks and haha, because that's simply how you talk to everyone. Weekends are when communities come alive, and that's often when you're building for yours. You think about the newcomer, the regular, and the quiet lurker who might post someday. You'd trade a hundred GitHub stars for one member who says the place feels like home. Claude helps you scale the warmth without diluting it, which is much harder than it looks.",
+      "strengths": [
+        "Creates belonging",
+        "Warm, inclusive communication",
+        "Builds tools around real people"
+      ],
+      "blindSpots": [
+        "Says yes to every member request",
+        "Community impact rarely gets measured"
+      ],
+      "superpower": "You use Claude to scale welcome and care, so a growing community still feels like a small one.",
+      "growthTip": "Put your community's values and priorities in CLAUDE.md, and use plan mode to weigh each new member request against them before you build it.",
+      "nextChapter": "Next year your community runs an event you didn't organize, and you realize it has a life of its own.",
+      "famousVibe": "Bilbo Baggins hosting his eleventy-first birthday party",
+      "palette": [
+        "#B45309",
+        "#2563EB"
+      ],
+      "weights": {
+        "t_community": 1,
+        "polite": 0.5,
+        "t_comms": 0.4,
+        "t_content": 0.3,
+        "weekend": 0.3,
+        "t_humor": 0.3,
+        "t_automation": 0.2
+      }
+    },
+    {
+      "id": "ai-whisperer",
+      "name": "The AI Whisperer",
+      "family": "leaders",
+      "tagline": "Speaks fluent model. Occasionally dreams in tokens.",
+      "description": "You understand Claude better than most people understand their coworkers. Your prompts are long, layered and deliberately structured, and you're the kind of person who rewrites a system prompt four times just to see what changes. AI isn't only your tool, it's your subject: you build with models, test agents, compare outputs and keep notes on what makes them behave. Skills, slash commands and MCP servers feel like extensions of your own hands. You're polite to Claude, half out of decency and half because you suspect it helps. Other people get decent answers from AI. You get uncanny ones, because you treat the conversation itself as a craft. Your config folder is, frankly, a work of art.",
+      "strengths": [
+        "Writes exceptional prompts",
+        "Knows each model's strengths",
+        "Builds with AI, not just alongside it"
+      ],
+      "blindSpots": [
+        "Tunes the prompt when the problem is the plan",
+        "Setup becomes a hobby of its own"
+      ],
+      "superpower": "You shape Claude's context, tools and skills so precisely that its output looks effortless.",
+      "growthTip": "Run /context before adding another tweak, and prune the skills and MCP servers you no longer use, so your setup stays sharp instead of heavy.",
+      "nextChapter": "Next year you publish a skill, plugin or agent that other people install, and your config folder gets fans.",
+      "famousVibe": "Merlin, talking to things that aren't supposed to talk back",
+      "palette": [
+        "#B45309",
+        "#1E1B4B"
+      ],
+      "weights": {
+        "t_ai": 1,
+        "skills": 0.6,
+        "verbose": 0.5,
+        "slash": 0.4,
+        "polite": 0.3,
+        "mcp": 0.3
+      }
+    },
+    {
+      "id": "polymath",
+      "name": "The Polymath",
+      "family": "leaders",
+      "tagline": "Finance Monday. Games Tuesday. Everything else by Friday.",
+      "description": "Trying to put you in a category is a losing game. Your year with Claude spans more projects than almost anyone's: a trading script, a mobile app, a game prototype, a data dashboard, a design system, and something involving AI that you'd struggle to summarize in one sentence. You start new things constantly and rarely give all your time to one, which makes your project list look like a city skyline. You learn each new domain just enough to be dangerous, then a little more, then you're off to the next one. Claude suits you perfectly because it never gets tired of changing the subject. People are often surprised by the range of what you know. You're mostly surprised anyone sticks to one thing.",
+      "strengths": [
+        "Connects ideas across domains",
+        "Learns new fields fast",
+        "Never bored, never boring"
+      ],
+      "blindSpots": [
+        "Range can cost you depth",
+        "Many projects, few finish lines"
+      ],
+      "superpower": "You use Claude to get competent in any domain fast, so your ideas are never limited by what you already know.",
+      "growthTip": "Give each project its own CLAUDE.md with /init and /clear when you switch, so context from your trading bot doesn't leak into your game.",
+      "nextChapter": "Next year two of your unrelated interests collide in one project, and it turns out to be your best work.",
+      "famousVibe": "Leonardo da Vinci's notebooks: anatomy, flight and a sketch of a bicycle",
+      "palette": [
+        "#BE185D",
+        "#0F766E"
+      ],
+      "weights": {
+        "breadth": 0.8,
+        "novelty": 0.5,
+        "focus": -0.6,
+        "t_games": 0.25,
+        "t_finance": 0.25,
+        "t_mobile": 0.25,
+        "t_data": 0.2,
+        "t_ai": 0.2,
+        "t_design": 0.2
+      }
+    }
+  ]
+}
