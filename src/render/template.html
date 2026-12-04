@@ -133,6 +133,7 @@
   .chart rect.peak { fill: var(--bar); }
   .chart text { fill: currentColor; opacity: .62; }
   .heat rect { fill: var(--bar); }
+  .heats { display: flex; flex-direction: column; gap: 10px; }
 
   .nav { position: absolute; z-index: 6; bottom: max(14px, env(safe-area-inset-bottom)); left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
   .nav button { pointer-events: auto; border: 0; background: var(--ink); color: var(--bg); cursor: pointer; display: grid; place-items: center; transition: transform .14s var(--ease-out), opacity .15s ease; }
@@ -339,7 +340,7 @@ const DATA = "__WRAPPED_DATA__";
     F.automated?.sessions ? rise(h('p', { class: 'small' }, `Plus ${fmt(F.automated.sessions)} background sessions that plugins ran for you automatically (not counted above).`)) : null,
   ]);
 
-  // 4. Heatmap
+  // 4. Heatmap, in two rows of half a year so the days are big enough to read
   add({ name: 'calendar', theme: 'cream', art: 'dots' }, () => {
     const daily = F.daily;
     const end = new Date(F.window.to); end.setHours(12, 0, 0, 0);
@@ -347,7 +348,7 @@ const DATA = "__WRAPPED_DATA__";
     const vals = Object.values(daily).sort((a, b) => a - b);
     const q = (p) => vals[Math.floor(p * (vals.length - 1))] || 1;
     const levels = [q(.25), q(.5), q(.75), q(.92)];
-    const cell = 11, gap = 3, weeks = Math.ceil((end - start) / 86400000 / 7) + 1, perRow = weeks;
+    const cell = 11, gap = 3, weeks = Math.ceil((end - start) / 86400000 / 7) + 1, perRow = Math.ceil(weeks / 2);
     const row = (w0) => {
       const svg = h('svg:svg', { class: 'heat', viewBox: `0 0 ${perRow * (cell + gap) - gap} ${7 * (cell + gap) + 11}`, role: 'img', 'aria-label': 'Activity calendar' });
       const d = new Date(start); d.setDate(d.getDate() + w0 * 7);
@@ -375,7 +376,7 @@ const DATA = "__WRAPPED_DATA__";
     return [
       kick('Day by day'),
       title('xl', 'You showed up on', hl(`${fmt(F.totals.activeDays)} days.`)),
-      rise(h('div', { class: 'card' }, row(0))),
+      rise(h('div', { class: 'card heats' }, row(0), row(perRow))),
       span ? rise(h('p', { class: 'lead' }, `That is ${pct(F.totals.activeDays / span)} of the ${fmt(span)} days since your first prompt.`)) : null,
       F.busiestDay ? rise(h('p', {}, `Your biggest day was ${dShort(F.busiestDay.date)}: ${fmt(F.busiestDay.prompts)} prompts${F.busiestDay.topProject ? `, mostly on ${F.busiestDay.topProject}` : ''}.`)) : null,
     ];
