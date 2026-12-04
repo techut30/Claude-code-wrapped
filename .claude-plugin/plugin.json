@@ -1,0 +1,7 @@
+{
+  "name": "cc-wrapped",
+  "version": "0.1.0",
+  "description": "Your year in Claude Code: a personal Wrapped with your personality type (1 of 50), predicted goals, MCP connectors, habits and coaching. Everything is read locally.",
+  "license": "MIT",
+  "keywords": ["wrapped", "year-in-review", "stats", "personality"]
+}

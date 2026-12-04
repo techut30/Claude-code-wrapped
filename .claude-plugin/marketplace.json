@@ -1,0 +1,14 @@
+{
+  "name": "cc-wrapped",
+  "owner": {
+    "name": "cc-wrapped"
+  },
+  "plugins": [
+    {
+      "name": "cc-wrapped",
+      "source": "./",
+      "description": "Your year in Claude Code: personality type, predicted goals, connectors, habits and coaching."
+    }
+  ],
+  "description": "Claude Code Wrapped: a personal year-in-review built from your local Claude Code data."
+}
