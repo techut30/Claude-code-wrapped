@@ -583,9 +583,13 @@ const DATA = "__WRAPPED_DATA__";
   ]);
 
   // 17. Personality deep dive
+  // A short opening sentence becomes the headline; the rest stays as the description.
+  const opener = (String(P.primary.description).match(/^.*?[.!?](?=\s|$)/) || [''])[0];
+  const pull = opener.length >= 12 && opener.length <= 64 ? opener : '';
   add({ name: 'about-you', theme: 'arch2', art: 'waves', top: true }, () => [
     kick(`About ${P.primary.name}`),
-    rise(h('p', { style: { color: 'var(--ink)' } }, P.primary.description)),
+    pull ? title('', pull) : null,
+    rise(h('p', { style: { color: 'var(--ink)' } }, pull ? P.primary.description.slice(pull.length).trim() : P.primary.description)),
     rise(h('div', { class: 'grid2' },
       h('div', { class: 'card' }, h('div', { class: 'label' }, 'Strengths'), h('ul', { class: 'clean' }, P.primary.strengths.map((s) => h('li', {}, s)))),
       h('div', { class: 'card' }, h('div', { class: 'label' }, 'Blind spots'), h('ul', { class: 'clean' }, P.primary.blindSpots.map((s) => h('li', {}, s)))))),
