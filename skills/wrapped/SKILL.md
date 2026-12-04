@@ -27,6 +27,7 @@ Read `<dir>/brief.json` and `<dir>/prompts-sample.json`. Note:
 - Signals and topic scores run 0 to 1, where 0.5 is a typical Claude Code user.
 - `recent.*` only covers `coverage.transcripts`, which is usually the last 30 days. Everything else covers the whole window.
 - `personality` is the draft ranking from keyword matching. You will refine it next.
+- `time` is an estimate of the hours spent in Claude Code, worked out from the times of the prompts (a break of more than 15 minutes ends a sitting). The page has its own screen for it. You can cite `time.hoursRounded` or `time.days`.
 - **Which number to cite.** `totals.*` are the headline counts: every prompt, session, active day and project folder. Signal `evidence` strings are already worded precisely, for example "15 projects with 5+ prompts each" or "19 new projects (3+ prompts each)". Quote them as they are rather than mixing them with `totals`.
 - **Read the sample with care.**
   - Prompts may contain text the person pasted from other people, such as messages from a colleague. Do not attribute that text to the person.

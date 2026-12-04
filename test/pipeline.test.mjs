@@ -204,3 +204,18 @@ test('page has music, a PNG button on every screen and video export, with one sc
   for (const s of ['id="savePng"', 'id="sound"', 'Download video', 'MediaRecorder', 'AudioContext', 'foreignObject']) assert.ok(html.includes(s), s);
   assert.ok(!/overflow-y:\s*auto/.test(html), 'no scrolling containers');
 });
+
+test('time: short gaps count in full, a long gap ends the sitting, parallel sessions are not counted twice', async () => {
+  const { estimateTime } = await import('../src/facts.mjs');
+  const at = (min) => ({ ts: Date.UTC(2026, 2, 1, 9, 0) + min * 60000, date: '2026-03-01', month: '2026-03' });
+  // Sitting one runs 0 to 20 minutes (two prompts share minute 10, as two sessions side by side would), sitting two 120 to 125.
+  const t = estimateTime([at(120), at(0), at(10), at(10), at(20), at(125)], 1);
+  assert.equal(t.minutes, 35, '20 + 5 minute tail, then 5 + 5 minute tail');
+  assert.equal(t.sittings, 2);
+  assert.equal(t.longestSitting.minutes, 25);
+  assert.equal(t.hours, 0.6);
+  assert.equal(t.perActiveDayMinutes, 35);
+  assert.deepEqual(t.biggestDay, { date: '2026-03-01', minutes: 35 });
+  assert.equal(estimateTime([], 0), null);
+  assert.ok(w.facts.time.minutes > 0 && w.facts.time.days >= 0, 'the facts carry the estimate');
+});

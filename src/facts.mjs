@@ -38,6 +38,49 @@ export function prettyServer(server) {
 
 const cleanConnector = (n) => n.replace(/^claude\.ai\s+/i, '');
 
+// Time on Claude Code, estimated from prompt times alone (the only record that covers the whole year).
+// Prompts less than IDLE apart count as one sitting, and each sitting gets TAIL for the reply to its
+// last prompt. Sessions running side by side share one timeline, so an hour is never counted twice.
+const IDLE_MIN = 15;
+const TAIL_MIN = 5;
+export function estimateTime(prompts, activeDays = 0) {
+  const list = prompts.filter((p) => Number.isFinite(p.ts)).sort((a, b) => a.ts - b.ts);
+  if (!list.length) return null;
+  const idle = IDLE_MIN * 60000;
+  const tail = TAIL_MIN * 60000;
+  const byDate = {};
+  const byMonth = {};
+  let total = 0, sittings = 0, start = list[0], longest = { ms: 0, date: null };
+  const credit = (p, ms) => { total += ms; inc(byDate, p.date, ms); inc(byMonth, p.month, ms); };
+  list.forEach((p, i) => {
+    const next = list[i + 1];
+    const gap = next ? next.ts - p.ts : Infinity;
+    if (gap <= idle) return credit(p, gap);
+    credit(p, tail);
+    sittings++;
+    const ms = p.ts - start.ts + tail;
+    if (ms > longest.ms) longest = { ms, date: start.date };
+    start = next;
+  });
+  const min = (ms) => Math.round(ms / 60000);
+  const hours = total / 3600000;
+  const biggest = topN(byDate, 1)[0];
+  return {
+    minutes: min(total),
+    hours: +hours.toFixed(1),
+    hoursRounded: Math.round(hours),
+    days: +(hours / 24).toFixed(1),
+    workWeeks: +(hours / 40).toFixed(1),
+    sittings,
+    longestSitting: { minutes: min(longest.ms), date: longest.date },
+    biggestDay: biggest ? { date: biggest.name, minutes: min(biggest.count) } : null,
+    perActiveDayMinutes: activeDays ? min(total / activeDays) : 0,
+    byMonth: Object.fromEntries(Object.entries(byMonth).sort().map(([m, ms]) => [m, +(ms / 3600000).toFixed(1)])),
+    idleMinutes: IDLE_MIN,
+    tailMinutes: TAIL_MIN,
+  };
+}
+
 export function computeFacts({ window, history, transcripts, ledgerSessions, sessions, statsCache, config, plansCount, projectChecks }) {
   const prompts = history.prompts;
   const nonSlash = prompts.filter((p) => !p.isSlash);
@@ -274,6 +317,7 @@ export function computeFacts({ window, history, transcripts, ledgerSessions, ses
     hours,
     weekdays,
     streak: { longest: longest.length, from: longest.from, to: longest.to, current },
+    time: estimateTime(prompts, activeDates.length),
     busiestDay,
     busiestMonth: busiestMonth ? { month: busiestMonth.name, prompts: busiestMonth.count } : null,
     projects: projects.slice(0, 15),

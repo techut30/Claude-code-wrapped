@@ -118,6 +118,7 @@ function brief(w) {
     coverage: f.coverage,
     totals: f.totals,
     streak: f.streak,
+    time: f.time,
     busiestDay: f.busiestDay,
     busiestMonth: f.busiestMonth,
     sessionStats: f.sessionStats,
