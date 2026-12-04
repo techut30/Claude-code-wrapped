@@ -124,7 +124,9 @@ export function fallbackNarrative(w) {
   return {
     version: 1,
     source: 'fallback',
-    headline: `${fmtInt(f.totals.prompts)} prompts. ${fmtInt(f.totals.activeDays)} days. One very particular way of working.`,
+    headline: f.time?.hoursRounded >= 1
+      ? `${fmtInt(f.totals.prompts)} prompts. ${fmtInt(f.time.hoursRounded)} ${f.time.hoursRounded === 1 ? 'hour' : 'hours'}. One very particular year.`
+      : `${fmtInt(f.totals.prompts)} prompts. ${fmtInt(f.totals.activeDays)} days. One very particular year.`,
     chapters,
     wordsBlurb: topWords.length ? `${topWords.join(', ')}: the words you kept coming back to.` : 'You let your code do the talking.',
     styleBlurb: `A typical prompt of yours is ${Math.round(f.style.medianWords)} words, and you were most alive around ${((peak + 11) % 12) + 1}${peak < 12 ? 'am' : 'pm'}.`,
