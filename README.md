@@ -6,12 +6,13 @@ Everything is read from files on your computer. Nothing is uploaded.
 
 ## What you get
 
-Up to 21 screens. Each one is scaled to fit your screen, so there is no scrolling and no cut-off text.
+Up to 23 screens. Each one is scaled to fit your screen, so there is no scrolling and no cut-off text.
 
 | Screen | What it shows | Built from |
 |---|---|---|
 | Intro | A one-line headline for your year | Everything |
 | The year in numbers | Prompts, sessions, active days, projects, words typed | Prompt history |
+| **Time on the clock** | Hours spent in Claude Code, converted to days and 40-hour work weeks, plus your longest day | Times of your prompts |
 | Day by day | A heatmap of the year and your biggest day | Prompt history |
 | Streaks and big days | Longest and current streak, busiest month, longest session | Prompt history |
 | When you work | Prompts by hour and weekday, night owl or early bird | Prompt history |
@@ -24,11 +25,20 @@ Up to 21 screens. Each one is scaled to fit your screen, so there is no scrollin
 | Models and tokens | Tokens by model, words Claude wrote, API-equivalent cost | Recent transcripts |
 | What Claude did for you | Tool calls, lines added and removed, subagent runs | Recent transcripts |
 | Moments only you would know | Your first prompt of the year and your latest-night prompt | Prompt history |
-| **Your personality** | 1 of 50 types, match %, the evidence, badges and a gentle roast | All of the above |
-| About your type | Description, strengths, blind spots, superpower, runners-up | The archetype |
+| **Your personality** | 1 of 50 types, match %, badges and a gentle roast | All of the above |
+| Why this type | The evidence in your own numbers, and your two closest other types | All of the above |
+| About your type | Description, strengths, blind spots and superpower | The archetype |
 | **Where you're heading** | 3 predicted goals, each with a first step in Claude Code | What grew in your last 90 days |
 | **Use Claude Code better** | 5 tips triggered by your own habits, over two screens | All of the above |
 | Share it | A share card, plus video and image downloads | Your type and counts |
+
+### The look
+
+Every screen has its own color scheme, big condensed type and a moving backdrop: rotating rings of text, rolling waves, sunbursts, drifting shapes and giant tone-on-tone type. A color sweep carries you from one screen to the next, and the personality screens take their colors from your type. The backdrop is drawn on a canvas by one painter, so the page, the PNGs and the video all show the same picture. If your system asks for reduced motion, the backdrop holds still and screens simply fade.
+
+### How the hours are counted
+
+Claude Code does not record time spent, so it is estimated from the times of your prompts. All sessions are laid on one timeline, so two sessions running side by side are not counted twice. A gap of up to 15 minutes between prompts counts in full. A longer gap ends the sitting, and each sitting gets 5 extra minutes for reading the last answer. On the machine this was built on, that came within 1% of the activity measured from a month of full transcripts.
 
 ### Music
 
@@ -41,7 +51,7 @@ An original loop is generated live in your browser, so there are no audio files.
 ### Save and share
 
 - **PNG on every screen.** The PNG button in the bottom bar saves the current screen at 1080×1920, which is story size.
-- **The reel.** On the last screen, **Download video** records every screen as a story with crossfades, a progress bar and the music. It takes about 1.5 minutes because it records in real time, so keep the tab open. Chrome, Edge and Safari save MP4; Firefox saves WebM.
+- **The reel.** On the last screen, **Download video** records every screen as a story with moving backdrops, color sweeps, a progress bar and the music. It takes about 1.5 minutes because it records in real time, so keep the tab open. Chrome, Edge and Safari save MP4; Firefox saves WebM.
 - **The share card.** A PNG with only your type, counts, heatmap and badges. This is the one that is safe to post anywhere.
 
 The screen PNGs and the video show everything on the screens, including quotes from your prompts and your project names. Look them over before you post them, or build with `--redact`.
@@ -183,7 +193,7 @@ test/                  node:test suites
 ## Development
 
 ```bash
-npm test                          # 26 tests: parsers, privacy, injection, coaching, narrative checks, personality
+npm test                          # 27 tests: parsers, privacy, injection, coaching, narrative checks, personality
 node src/cli.mjs stats --explain
 claude plugin validate .
 ```
