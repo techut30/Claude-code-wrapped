@@ -72,6 +72,11 @@
   .hl { background: var(--accent); color: var(--accent-ink); padding: .05em .16em 0; border-radius: .14em; }
 
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .grid3 .card { padding: 12px; }
+  .grid3 .card .label { font-size: 10px; letter-spacing: .06em; }
+  .grid3 .card .value { font-size: 30px; }
+  .grid3 .card .small { font-size: 12px; }
   /* Inside a card the ink variables switch to the card's own colors, so every child follows. */
   .card { --bg: var(--card); --ink: var(--card-ink); --ink-2: var(--card-ink-2); --ink-3: var(--card-ink-3); --track: var(--card-track); --chip: var(--card-chip); --bar: var(--accent); background: var(--card); color: var(--card-ink); border-radius: 20px; padding: 14px 16px; }
   .card.pop2 { --card: var(--accent); --card-ink: var(--accent-ink); --card-ink-2: var(--accent-ink-2); --card-ink-3: var(--accent-ink-3); --card-track: var(--accent-track); --card-chip: var(--accent-track); --bar: var(--accent-ink); }
@@ -340,6 +345,23 @@ const DATA = "__WRAPPED_DATA__";
     F.automated?.sessions ? rise(h('p', { class: 'small' }, `Plus ${fmt(F.automated.sessions)} background sessions that plugins ran for you automatically (not counted above).`)) : null,
   ]);
 
+  // 3. Hours, turned into days
+  const TM = F.time;
+  if (TM && TM.minutes >= 60) add({ name: 'time', theme: 'cobalt', art: 'clock', ring: 'Hours with Claude Code' }, () => {
+    const days = TM.days >= 100 ? fmt(TM.days) : String(TM.days);
+    return [
+      kick('Time on the clock'),
+      dial(TM.hoursRounded, TM.hoursRounded === 1 ? 'hour' : 'hours'),
+      TM.days >= 1 ? title('xl', "That's", hl(`${days} ${TM.days === 1 ? 'day' : 'days'}`), 'straight.') : title('xl', 'Not even', hl('one full day.'), 'Yet.'),
+      rise(h('p', { class: 'lead' }, TM.days >= 1 ? 'No sleep. No lunch. Just you and Claude.' : 'Give it time. These things add up.')),
+      rise(h('div', { class: 'grid3' },
+        card('Work weeks', String(TM.workWeeks), 'at 40 hours'),
+        card('Typical day', hm(TM.perActiveDayMinutes), 'when active'),
+        TM.biggestDay ? card('Longest day', hm(TM.biggestDay.minutes), dShort(TM.biggestDay.date)) : null)),
+      rise(h('div', { class: 'note' }, `Estimated from the times of your prompts. A break of more than ${TM.idleMinutes} minutes ends a sitting.`)),
+    ];
+  });
+
   // 4. Heatmap, in two rows of half a year so the days are big enough to read
   add({ name: 'calendar', theme: 'cream', art: 'dots' }, () => {
     const daily = F.daily;
@@ -597,7 +619,7 @@ const DATA = "__WRAPPED_DATA__";
   add({ name: 'share', theme: 'arch', art: 'share' }, () => {
     const canvas = h('canvas', { class: 'share', width: 1080, height: 1920, 'aria-label': 'Your shareable Wrapped card' });
     requestAnimationFrame(() => drawShareCard(canvas));
-    const shareText = `My ${YEAR} in Claude Code: ${fmt(F.totals.prompts)} prompts, ${F.totals.activeDays} active days, a ${F.streak.longest}-day streak. I'm ${P.primary.name} (${P.primary.percent}% match).`;
+    const shareText = `My ${YEAR} in Claude Code: ${fmt(F.totals.prompts)} prompts, ${TM ? `${fmt(TM.hoursRounded)} hours, ` : ''}${F.totals.activeDays} active days, a ${F.streak.longest}-day streak. I'm ${P.primary.name} (${P.primary.percent}% match).`;
     const copy = (e) => { navigator.clipboard?.writeText(shareText).then(() => { e.target.textContent = 'Copied'; }); };
     const btn = (label, ghost, fn) => h('button', { class: 'btn' + (ghost ? ' ghost' : ''), onclick: (e) => { e.stopPropagation(); fn(e); } }, label);
     return [
@@ -664,7 +686,7 @@ const DATA = "__WRAPPED_DATA__";
     while (size > 52 && layout(false) > 404 * u) size -= 6;
     let y = Math.max(layout(true) + 26 * u, 424 * u);
     // Stats
-    const stats = [['Prompts', fmt(F.totals.prompts)], ['Peak hour', hourLabel(M.peakHour)], ['Active days', fmt(F.totals.activeDays)], ['Longest streak', `${F.streak.longest} days`]];
+    const stats = [['Prompts', fmt(F.totals.prompts)], TM ? ['Hours', fmt(TM.hoursRounded)] : ['Peak hour', hourLabel(M.peakHour)], ['Active days', fmt(F.totals.activeDays)], ['Longest streak', `${F.streak.longest} days`]];
     const cw2 = (CW - 10 * u) / 2, ch = 78 * u;
     stats.forEach(([l, v], i) => {
       const x = X + (i % 2) * (cw2 + 10 * u), yy = y + Math.floor(i / 2) * (ch + 10 * u);
@@ -701,7 +723,7 @@ const DATA = "__WRAPPED_DATA__";
 
   // ---------- Music: an original loop generated live with the Web Audio API ----------
   // Tempo and key follow the personality family; the arpeggio pattern comes from the archetype.
-  const SCENE = { intro: 0, numbers: 1, calendar: 1, streaks: 2, rhythm: 2, chapters: 1, 'chapters-2': 1, projects: 2, words: 2, style: 2, commands: 2, connectors: 2, models: 2, tools: 2, moments: 1, personality: 3, 'why-you': 2, 'about-you': 2, goals: 2, tips: 1, 'tips-2': 1, share: 3 };
+  const SCENE = { intro: 0, numbers: 1, time: 2, calendar: 1, streaks: 2, rhythm: 2, chapters: 1, 'chapters-2': 1, projects: 2, words: 2, style: 2, commands: 2, connectors: 2, models: 2, tools: 2, moments: 1, personality: 3, 'why-you': 2, 'about-you': 2, goals: 2, tips: 1, 'tips-2': 1, share: 3 };
   const levelOf = (i) => SCENE[slides[i]?.opts.name] ?? 1;
   const Music = (() => {
     const FAM = {

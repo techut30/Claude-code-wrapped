@@ -201,7 +201,7 @@ test('narrative check flags text that is too long for a screen', async () => {
 test('page has music, a PNG button on every screen and video export, with one script tag', () => {
   const html = renderHtml(w, fallbackNarrative(w));
   assert.equal((html.match(/<\/script>/g) || []).length, 1);
-  for (const s of ['id="savePng"', 'id="sound"', 'Download video', 'MediaRecorder', 'AudioContext', 'foreignObject', 'id="art"', 'prefers-reduced-motion']) assert.ok(html.includes(s), s);
+  for (const s of ['id="savePng"', 'id="sound"', 'Download video', 'MediaRecorder', 'AudioContext', 'foreignObject', 'id="art"', "name: 'time'", 'prefers-reduced-motion']) assert.ok(html.includes(s), s);
   assert.ok(!/overflow-y:\s*auto/.test(html), 'no scrolling containers');
 });
 
